@@ -104,7 +104,8 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 }
 
 /* ===== Titres de section ===== */
-.section-title { margin-bottom: 56px; }
+.section-title { margin-bottom: 56px; max-width: 760px; }
+.section-title h2 { text-wrap: balance; }
 /* « Quelques-Uns De Mes Projets » : la majuscule à chaque mot n'est pas l'usage en français */
 .section-title h2 { text-transform: none; }
 .section-title p { color: var(--muted-color); }
@@ -120,11 +121,12 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   padding: 32px 24px;
   border: 1px solid #E6E8EC;
 }
-/* Au survol, le gabarit passait le fond en noir et le texte en noir : texte illisible */
+/* Au survol, le gabarit passait le fond en noir et le texte en noir : texte illisible.
+   Les cartes ne mènent nulle part : aucun effet de survol, pour ne pas suggérer un clic. */
 .single-feature:hover {
   background: #fff;
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(13, 13, 13, 0.08);
+  transform: none;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05);
 }
 .single-feature:hover .feature-title { color: var(--heading-color); }
 .single-feature:hover .feature-desc { color: var(--body-color); opacity: 1; }
@@ -289,7 +291,6 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   html { scroll-behavior: auto; }
   .wow { visibility: visible !important; animation: none !important; }
   *, *::before, *::after { transition: none !important; }
-  .single-feature:hover { transform: none; }
 }
 
 /* ===== Correctifs de mise en page ===== */

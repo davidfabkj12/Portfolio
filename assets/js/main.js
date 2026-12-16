@@ -16,7 +16,7 @@
   // ===== Lien actif selon la section visible
   function onScrollActive() {
     var pos = window.pageYOffset + 100;
-    var current = links[0];
+    var current = null; // dans l'accueil, aucune section du menu n'est active
     links.forEach(function (link) {
       var target = document.querySelector(link.getAttribute("href"));
       if (target && target.offsetTop <= pos) current = link;
