@@ -15,6 +15,21 @@
 body { color: var(--body-color); }
 p { color: var(--body-color); }
 
+/* ===== Police locale =====
+   Sora (licence SIL OFL 1.1, voir assets/fonts/sora/OFL.txt), servie par le site
+   au lieu de Google Fonts : pas de requête vers un tiers, pas d'adresse IP des
+   visiteurs envoyée à Google, et le texte ne dépend plus d'un autre serveur.
+   Un seul fichier variable couvre les graisses 400 à 700 ; sous-ensemble latin,
+   qui contient tous les caractères du site (é, à, ç, «, », ’, ©). */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/sora/sora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 html { scroll-behavior: smooth; }
 
 /* ===== Accessibilité ===== */
