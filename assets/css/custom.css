@@ -329,69 +329,8 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .single-faq .faq-content { display: flex; flex-direction: column; align-self: stretch; }
 .single-faq .faq-content .project-access { margin-top: auto !important; padding-top: 4px; }
 
-/* ===== Scène spatiale de l'accueil ===== */
-.hero {
-  overflow: hidden;
-  background: #06050c;          /* repli si le canvas n'est pas dessiné */
-  min-height: min(860px, 100vh);
-  display: flex;
-  align-items: center;
-}
-.hero > .container { position: relative; z-index: 2; width: 100%; }
-.espace {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  image-rendering: pixelated;   /* pixels nets à l'agrandissement */
-  image-rendering: crisp-edges;
-  opacity: 0;
-  transition: opacity 0.8s ease-out;
-}
-.espace.is-ready { opacity: 1; }
-/* Voile sombre derrière le texte : garde le contraste quelle que soit la scène */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(6, 5, 12, 0.92) 0%, rgba(6, 5, 12, 0.75) 38%, rgba(6, 5, 12, 0) 62%);
-}
-.hero-content { margin: 0; }
+/* Précision discrète dans un bouton : « (PDF, 163 Ko) » */
 .btn-meta { font-weight: 400; opacity: 0.75; font-size: 0.85em; }
-
-.espace-pause {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  min-height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(6, 5, 12, 0.7);
-  color: #fff;
-  font-size: 13px;
-  cursor: pointer;
-}
-.espace-pause:hover { background: rgba(6, 5, 12, 0.9); border-color: #fff; }
-
-@media (max-width: 991px) {
-  .hero {
-    display: block;
-    min-height: 0;
-    padding-bottom: 300px;     /* place pour la Terre et l'astronaute sous le texte */
-  }
-  .hero::before {
-    background: linear-gradient(180deg, rgba(6, 5, 12, 0.85) 0%, rgba(6, 5, 12, 0.7) 62%, rgba(6, 5, 12, 0) 80%);
-  }
-  .espace-pause .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .espace-pause { padding: 0; width: 40px; height: 40px; justify-content: center; }
-}
 
 /* ===== Carte du stage : liste des réalisations ===== */
 .points { margin: 2px 0 14px; padding-left: 0; }

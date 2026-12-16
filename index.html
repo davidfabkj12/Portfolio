@@ -55,7 +55,6 @@
     <main id="contenu">
       <!-- ====== Accueil ====== -->
       <section class="hero" id="home">
-        <canvas id="espace" class="espace" aria-hidden="true"></canvas>
         <div class="container">
           <div class="row align-items-center">
             <div class="col-md-10 col-lg-6 col-xl-6">
@@ -71,11 +70,13 @@
                 </div>
               </div>
             </div>
+            <div class="col-lg-6 col-xl-6">
+              <div class="hero-image wow fadeInUp" data-wow-delay=".25s">
+                <img src="assets/images/david-pixel.jpg" alt="" width="736" height="736" />
+              </div>
+            </div>
           </div>
         </div>
-        <button class="espace-pause" id="espace-pause" type="button" aria-pressed="false">
-          <i class="lni lni-pause" aria-hidden="true"></i><span class="label">Mettre l’animation en pause</span>
-        </button>
       </section>
 
       <!-- ====== Compétences ====== -->
@@ -387,6 +388,5 @@
 
     <script src="assets/js/wow.min.js"></script>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/espace.js" defer></script>
   </body>
 </html>
