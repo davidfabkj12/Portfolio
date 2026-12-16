@@ -301,3 +301,29 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .footer .row { align-items: flex-start; }
 /* Accueil sur mobile : le gabarit garde 80 px de marge droite sur le texte */
 @media (max-width: 991px) { .hero-content .hero-desc { padding-right: 0; } }
+
+/* ===== Accès aux projets (lot 1 de l'audit) =====
+   Chaque carte dit où mène le lien, ou pourquoi il n'y en a pas. */
+.project-access {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0 !important;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+.project-access a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.project-access a:hover { color: #000; text-decoration-thickness: 2px; }
+.project-access .lni { font-size: 18px; text-decoration: none; }
+.project-access.is-private { color: var(--muted-color); font-weight: 400; }
+/* La carte en colonne place la ligne d'accès en bas, alignée d'une carte à l'autre */
+.single-faq .faq-content { display: flex; flex-direction: column; align-self: stretch; }
+.single-faq .faq-content .project-access { margin-top: auto !important; padding-top: 4px; }
