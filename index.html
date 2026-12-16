@@ -1,156 +1,337 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Fabrizi, ingénieur logiciel</title>
-  <meta name="description" content="David Fabrizi, ingénieur logiciel à Lubumbashi : backend, mobile et infrastructure. Alerte Géo, VillaGo et autres projets.">
-  <meta property="og:title" content="David Fabrizi, ingénieur logiciel">
-  <meta property="og:description" content="Backend, mobile et infrastructure, pensés pour un réseau qui coupe.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://davidfabkj12.github.io/Portfolio/">
-  <meta name="theme-color" content="#0F6B4F">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230F6B4F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23F2F4F1' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>David Fabrizi, ingénieur logiciel</title>
+    <meta name="description" content="David Fabrizi, ingénieur logiciel à Lubumbashi : backend, mobile et infrastructure. Alerte Géo, VillaGo et autres projets." />
+    <meta property="og:title" content="David Fabrizi, ingénieur logiciel" />
+    <meta property="og:description" content="Backend, mobile et infrastructure, pensés pour un réseau qui coupe." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://davidfabkj12.github.io/Portfolio/" />
+    <meta property="og:image" content="https://davidfabkj12.github.io/Portfolio/assets/images/david-pixel.jpg" />
+    <meta name="theme-color" content="#0D0D0D" />
+    <link rel="icon" type="image/jpeg" href="assets/images/david-pixel.jpg" />
 
-  <header class="top">
-    <a class="name" href="#">David Fabrizi</a>
-    <nav aria-label="Sections">
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/lineicons.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <main id="contenu">
-    <section class="hero" aria-labelledby="titre">
-      <h1 id="titre">Je construis des applications qui continuent de fonctionner quand le réseau lâche.</h1>
-      <p class="lede">Ingénieur logiciel à Lubumbashi. Je travaille sur le backend, le mobile et l’infrastructure&nbsp;: des API Django et Node.js, des applications Android et React Native, des déploiements Docker sur serveur. Mon mémoire de licence portait sur un système d’alerte d’urgence conçu pour le réseau mobile instable de la ville.</p>
-      <p class="links">
-        <a href="mailto:davidfabrizi.dev@gmail.com">davidfabrizi.dev@gmail.com</a>
-        <a href="https://github.com/davidfabkj12">GitHub</a>
-        <a href="https://www.linkedin.com/in/david-fabrizi-99b759353">LinkedIn</a>
-      </p>
+    <!-- ====== En-tête ====== -->
+    <header class="header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="navbar-wrapper">
+              <nav class="navbar navbar-expand-lg" aria-label="Navigation principale">
+                <a class="navbar-brand" href="#home">David Fabrizi</a>
 
-      <figure class="bench" aria-describedby="bench-result">
-        <figcaption>
-          <strong>Test de résilience du mémoire Alerte Géo.</strong>
-          100 alertes envoyées en 50 secondes, une toutes les demi-secondes, avec une coupure réseau de 10 secondes au milieu.
-        </figcaption>
+                <button class="navbar-toggler" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
 
-        <fieldset class="modes">
-          <legend class="sr">Configuration du serveur MQTT</legend>
-          <label><input type="radio" name="mode" value="persist" checked> Session persistante (QoS 1)</label>
-          <label><input type="radio" name="mode" value="clean"> Session propre</label>
-        </fieldset>
-
-        <div class="strip-wrap">
-          <div class="cut-label" aria-hidden="true">coupure de 10 s</div>
-          <div class="strip" id="strip" aria-hidden="true"></div>
-          <div class="axis" aria-hidden="true"><span>0 s</span><span>25 s</span><span>50 s</span></div>
+                <div class="navbar-collapse" id="nav-menu">
+                  <ul id="nav" class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="menu-scroll active" href="#home">Accueil</a></li>
+                    <li class="nav-item"><a class="menu-scroll" href="#features">Compétences</a></li>
+                    <li class="nav-item"><a class="menu-scroll" href="#faq">Projets</a></li>
+                    <li class="nav-item"><a class="menu-scroll" href="#team">À propos</a></li>
+                    <li class="nav-item"><a class="menu-scroll" href="#contact">Contact</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+          </div>
         </div>
-        <p class="mobile-hint" aria-hidden="true">Une ligne représente 10 secondes. La troisième, teintée, correspond à la coupure.</p>
+      </div>
+    </header>
 
-        <p class="result" id="bench-result" aria-live="polite"></p>
-
-        <ul class="legend" aria-hidden="true">
-          <li><i class="dot is-ok"></i> livrée</li>
-          <li><i class="dot is-wait"></i> en attente sur le serveur</li>
-          <li><i class="dot is-lost"></i> perdue</li>
-        </ul>
-        <p class="note">Banc local avec le broker Mosquitto et une coupure simulée par tc/NetEm, moyenne de trois essais.</p>
-      </figure>
-    </section>
-
-    <section id="projets" aria-labelledby="projets-titre">
-      <h2 id="projets-titre">Projets</h2>
-
-      <article class="feature" aria-labelledby="ag">
-        <div class="feature-text">
-          <h3 id="ag">Alerte Géo</h3>
-          <p>À Lubumbashi, on signale encore une urgence par un appel vocal, sur un réseau mobile souvent coupé. Alerte Géo envoie l’alerte avec la position du citoyen au secouriste disponible le plus proche, puis garde chaque incident en base pour dessiner les zones à risque.</p>
-          <p>J’ai conçu et développé tout le système&nbsp;: deux applications Android en Kotlin (citoyen et secouriste), un backend Node.js avec Express, la messagerie temps réel en MQTT et une base PostgreSQL avec PostGIS pour les calculs de distance et les cartes de risque.</p>
-          <p class="meta">Mémoire de licence, Université Nouveaux Horizons, soutenu en 2026. Code non public pour le moment.</p>
+    <main id="contenu">
+      <!-- ====== Accueil ====== -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-10 col-lg-6 col-xl-6">
+              <div class="hero-content wow fadeInUp" data-wow-delay=".2s">
+                <p class="hero-kicker">David Fabrizi, ingénieur logiciel à Lubumbashi</p>
+                <h1 class="hero-title">Je construis des applications qui continuent de fonctionner quand le réseau lâche.</h1>
+                <p class="hero-desc">
+                  Backend, mobile et infrastructure : des API Django et Node.js, des applications Android et React Native, des déploiements Docker sur serveur.
+                </p>
+                <div class="hero-actions">
+                  <a class="main-btn" href="#faq">Voir mes projets</a>
+                  <a class="main-btn main-btn--ghost" href="#contact">Me contacter</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 col-xl-6">
+              <div class="hero-image wow fadeInUp" data-wow-delay=".25s">
+                <img src="assets/images/david-pixel.jpg" alt="" width="736" height="736" />
+              </div>
+            </div>
+          </div>
         </div>
-        <table class="results">
-          <caption>Résultats mesurés</caption>
-          <tbody>
-            <tr><th scope="row">Alerte de bout en bout, entre deux téléphones réels</th><td>210&nbsp;ms <span>médiane sur 30 essais</span></td></tr>
-            <tr><th scope="row">Perte de 15&nbsp;% des paquets</th><td>100&nbsp;% <span>des alertes livrées</span></td></tr>
-            <tr><th scope="row">Coupure réseau de 10&nbsp;s</th><td>100&nbsp;% <span>livrées, contre 81&nbsp;% sans session persistante</span></td></tr>
-            <tr><th scope="row">Tests automatisés du backend</th><td>136 <span>tous au vert</span></td></tr>
-          </tbody>
-        </table>
-      </article>
+      </section>
 
-      <article class="feature feature--plain" aria-labelledby="vg">
-        <div class="feature-text">
-          <h3 id="vg">VillaGo</h3>
-          <p>Une plateforme de location de logements en RDC. Propriétaires, agences et commissionnaires y publient leurs biens&nbsp;; les locataires recherchent, réservent et gèrent leur location au même endroit, sur le web ou sur mobile.</p>
-          <p>J’en suis le responsable technique&nbsp;: une API Django REST avec Django Channels pour le temps réel, un site React en TypeScript, une application mobile React Native avec Expo, le tout déployé avec Docker Compose sur un serveur VPS.</p>
-          <p class="meta">En préparation du lancement.</p>
+      <!-- ====== Compétences ====== -->
+      <section id="features" class="features">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="section-title mx-auto text-center">
+                <h2>Mes compétences</h2>
+                <p>Ce que j’utilise au quotidien, du serveur au téléphone.</p>
+              </div>
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".1s">
+                <img src="assets/images/certificat-web.jpg" alt="Certificat Web Development de SoloLearn au nom de David Fabrizi" class="feature-img feature-img--photo" width="640" height="452" loading="lazy" />
+                <h3 class="feature-title">Développement web</h3>
+                <p class="feature-desc">Interfaces et serveurs web, de la page au proxy.</p>
+                <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PHP</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".15s">
+                <img src="assets/images/certificat-python.jpg" alt="Certificat Python Developer de SoloLearn au nom de David Fabrizi" class="feature-img feature-img--photo" width="640" height="452" loading="lazy" />
+                <h3 class="feature-title">Backend Python</h3>
+                <p class="feature-desc">API REST, temps réel et tâches de fond.</p>
+                <ul class="tags"><li>Django</li><li>DRF</li><li>Channels</li><li>FastAPI</li><li>Flask</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+                <img src="assets/images/mobile.png" alt="" class="feature-img" width="256" height="256" loading="lazy" />
+                <h3 class="feature-title">Mobile</h3>
+                <p class="feature-desc">Applications natives et multiplateformes.</p>
+                <ul class="tags"><li>Kotlin</li><li>React Native</li><li>Expo</li><li>Flutter</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".25s">
+                <span class="feature-glyph" aria-hidden="true"><i class="lni lni-database"></i></span>
+                <h3 class="feature-title">Bases de données</h3>
+                <p class="feature-desc">Modèles relationnels et calculs géographiques.</p>
+                <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL Server</li><li>MongoDB</li><li>SQLite</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".1s">
+                <span class="feature-glyph" aria-hidden="true"><i class="lni lni-cloud"></i></span>
+                <h3 class="feature-title">DevOps et infrastructure</h3>
+                <p class="feature-desc">Conteneurs, intégration continue et serveurs Linux.</p>
+                <ul class="tags"><li>Docker</li><li>Compose</li><li>GitHub Actions</li><li>VPS</li><li>MQTT</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".15s">
+                <span class="feature-glyph" aria-hidden="true"><i class="lni lni-shield"></i></span>
+                <h3 class="feature-title">Sécurité</h3>
+                <p class="feature-desc">Chiffrement et contrôle d’accès côté serveur.</p>
+                <ul class="tags"><li>AES</li><li>RSA</li><li>JWT</li><li>Permissions</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+                <img src="assets/images/ia.png" alt="" class="feature-img" width="128" height="128" loading="lazy" />
+                <h3 class="feature-title">Intelligence artificielle</h3>
+                <p class="feature-desc">Classification d’images par réseau de neurones.</p>
+                <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>Python</li></ul>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6 col-sm-9">
+              <div class="single-feature wow fadeInUp" data-wow-delay=".25s">
+                <img src="assets/images/uml.png" alt="" class="feature-img" width="128" height="128" loading="lazy" />
+                <h3 class="feature-title">Conception</h3>
+                <p class="feature-desc">Modéliser avant de coder, prouver par des tests.</p>
+                <ul class="tags"><li>UML</li><li>Tests automatisés</li><li>Mesures</li></ul>
+              </div>
+            </div>
+          </div>
         </div>
-      </article>
+      </section>
 
-      <h3 class="list-title">Autres projets</h3>
-      <dl class="projects">
-        <div>
-          <dt>Archivage et suivi des courriers</dt>
-          <dd>Gestion électronique des courriers pour le secrétariat administratif du Gouvernorat du Haut-Katanga. Trois services Django (courriers, administration, notifications par e-mail et SMS), SQL Server, Docker Compose.</dd>
-        </div>
-        <div>
-          <dt><a href="https://github.com/davidfabkj12/RSA-Handshake">Poignée de main RSA</a></dt>
-          <dd>Un client et un serveur ouvrent une session par échange de clés RSA, puis chiffrent leurs messages en AES-256-GCM. Python, FastAPI, Docker.</dd>
-        </div>
-        <div>
-          <dt><a href="https://github.com/davidfabkj12/AES">Chiffrement AES</a></dt>
-          <dd>Application Windows qui chiffre et déchiffre du texte ou des fichiers en AES 128, 192 ou 256 bits, en modes ECB, CBC, CFB et CTR, et affiche la matrice d’état. C#, .NET 8, WinForms.</dd>
-        </div>
-        <div>
-          <dt><a href="https://dreamcode-hub-frontend.vercel.app">Dreamcode Hub</a></dt>
-          <dd>Outil de gestion interne&nbsp;: clients, projets, finances, stock, réunions et journal d’audit. React et API Python.</dd>
-        </div>
-        <div>
-          <dt><a href="https://github.com/davidfabkj12/projet-IA">Détecteur d’images générées</a></dt>
-          <dd>Un réseau de neurones convolutif qui classe une image comme photo réelle ou image générée par IA, servi par une petite application web. TensorFlow, Keras, Flask.</dd>
-        </div>
-      </dl>
-    </section>
+      <!-- ====== Projets ====== -->
+      <section id="faq" class="faq">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="section-title mx-auto text-center">
+                <h2>Quelques-uns de mes projets</h2>
+                <p>Des systèmes conçus pour les conditions réelles de la RDC.</p>
+              </div>
+            </div>
+          </div>
 
-    <section id="competences" aria-labelledby="competences-titre">
-      <h2 id="competences-titre">Compétences</h2>
-      <dl class="skills">
-        <div><dt>Backend</dt><dd>Python (Django, Django REST Framework, Channels, FastAPI, Flask), Node.js avec Express, PHP</dd></div>
-        <div><dt>Mobile</dt><dd>Android natif en Kotlin, React Native avec Expo, Flutter</dd></div>
-        <div><dt>Web</dt><dd>React, TypeScript, JavaScript</dd></div>
-        <div><dt>Données</dt><dd>PostgreSQL et PostGIS, SQL Server, MongoDB, SQLite</dd></div>
-        <div><dt>Infrastructure</dt><dd>Docker et Docker Compose, CI/CD avec GitHub Actions, serveurs Linux, MQTT (Mosquitto, HiveMQ)</dd></div>
-        <div><dt>Sécurité</dt><dd>Chiffrement AES et RSA, authentification par jeton (JWT)</dd></div>
-        <div><dt>Méthode</dt><dd>Modélisation UML, tests automatisés, mesures chiffrées plutôt qu’impressions</dd></div>
-      </dl>
-    </section>
+          <div class="row">
+            <div class="col-12">
+              <article class="single-faq project project--featured wow fadeInUp" data-wow-delay=".1s">
+                <img src="assets/images/alerte-geo.webp" alt="Écran de l’application citoyenne Alerte Géo : choix du type d’incident et bouton SOS" class="project-shot" width="405" height="900" loading="lazy" />
+                <div class="faq-content">
+                  <h3>Alerte Géo</h3>
+                  <p>À Lubumbashi, on signale encore une urgence par un appel vocal, sur un réseau mobile souvent coupé. Alerte Géo envoie l’alerte avec la position du citoyen au secouriste disponible le plus proche, puis garde chaque incident en base pour dessiner les zones à risque.</p>
+                  <p>J’ai conçu et développé tout le système : deux applications Android en Kotlin (citoyen et secouriste), un backend Node.js avec Express, la messagerie temps réel en MQTT et une base PostgreSQL avec PostGIS.</p>
+                  <ul class="stats">
+                    <li><strong>210 ms</strong> médiane d’une alerte entre deux téléphones réels (30 essais)</li>
+                    <li><strong>100 %</strong> des alertes livrées malgré une coupure réseau de 10 s</li>
+                    <li><strong>136</strong> tests automatisés du backend, tous au vert</li>
+                  </ul>
+                  <ul class="tags"><li>Kotlin</li><li>Node.js</li><li>MQTT</li><li>PostgreSQL</li><li>PostGIS</li></ul>
+                  <p class="project-meta">Mémoire de licence, Université Nouveaux Horizons, soutenu en 2026. Code non public pour le moment.</p>
+                </div>
+              </article>
+            </div>
 
-    <section id="contact" class="contact" aria-labelledby="contact-titre">
-      <h2 id="contact-titre">Contact</h2>
-      <p>Licence en sciences informatiques, option génie logiciel. Je cherche des projets où la fiabilité compte&nbsp;: un service qui doit tourner sur un réseau difficile, une API à rendre solide, une application à mettre en production proprement.</p>
-      <p class="links">
-        <a href="mailto:davidfabrizi.dev@gmail.com">davidfabrizi.dev@gmail.com</a>
-        <a href="https://github.com/davidfabkj12">GitHub</a>
-        <a href="https://www.linkedin.com/in/david-fabrizi-99b759353">LinkedIn</a>
-      </p>
-    </section>
-  </main>
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
+                <img src="assets/images/villago.webp" alt="Écran de l’application VillaGo : fiche d’une villa à louer à Lubumbashi" class="project-shot" width="506" height="900" loading="lazy" />
+                <div class="faq-content">
+                  <h3>VillaGo</h3>
+                  <p>Plateforme de location de logements en RDC. Propriétaires, agences et commissionnaires publient leurs biens ; les locataires cherchent, demandent une visite et suivent leur location, sur le web ou sur mobile.</p>
+                  <p>Responsable technique du projet.</p>
+                  <ul class="tags"><li>Django REST</li><li>Channels</li><li>React</li><li>React Native</li><li>Docker</li></ul>
+                  <p class="project-meta">En préparation du lancement.</p>
+                </div>
+              </article>
+            </div>
 
-  <footer class="foot">
-    <p>David Fabrizi, Lubumbashi, 2026</p>
-  </footer>
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".15s">
+                <img src="assets/images/detecteur-ia.webp" alt="Interface du détecteur : une image analysée avec le verdict « image générée par IA »" class="project-shot project-shot--wide" width="900" height="454" loading="lazy" />
+                <div class="faq-content">
+                  <h3><a href="https://github.com/davidfabkj12/projet-IA">Détecteur d’images générées</a></h3>
+                  <p>Mon premier modèle d’IA : un réseau de neurones convolutif qui classe une image comme photo réelle ou image générée par IA, servi par une petite application web.</p>
+                  <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>Flask</li></ul>
+                </div>
+              </article>
+            </div>
 
-  <script src="assets/site.js" defer></script>
-</body>
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-archive"></i></span>
+                <div class="faq-content">
+                  <h3>Archivage et suivi des courriers</h3>
+                  <p>Gestion électronique des courriers pour le secrétariat administratif du Gouvernorat du Haut-Katanga : trois services (courriers, administration, notifications par e-mail et SMS).</p>
+                  <ul class="tags"><li>Django</li><li>SQL Server</li><li>Docker Compose</li></ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".15s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-dashboard"></i></span>
+                <div class="faq-content">
+                  <h3><a href="https://dreamcode-hub-frontend.vercel.app">Dreamcode Hub</a></h3>
+                  <p>Outil de gestion interne : clients, projets, finances, stock, réunions et journal d’audit.</p>
+                  <ul class="tags"><li>React</li><li>API Python</li></ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-key"></i></span>
+                <div class="faq-content">
+                  <h3><a href="https://github.com/davidfabkj12/RSA-Handshake">Poignée de main RSA</a></h3>
+                  <p>Un client et un serveur ouvrent une session par échange de clés RSA, puis chiffrent leurs messages en AES-256-GCM.</p>
+                  <ul class="tags"><li>Python</li><li>FastAPI</li><li>Docker</li></ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".15s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-lock"></i></span>
+                <div class="faq-content">
+                  <h3><a href="https://github.com/davidfabkj12/AES">Chiffrement AES</a></h3>
+                  <p>Application Windows qui chiffre et déchiffre du texte ou des fichiers en AES 128, 192 ou 256 bits (ECB, CBC, CFB, CTR) et affiche la matrice d’état.</p>
+                  <ul class="tags"><li>C#</li><li>.NET 8</li><li>WinForms</li></ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== À propos ====== -->
+      <section id="team" class="team">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="section-title mx-auto text-center">
+                <h2>À propos</h2>
+              </div>
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="single-team about-card wow fadeInUp" data-wow-delay=".2s">
+                <div class="team-image-wrapper">
+                  <div class="team-image">
+                    <img src="assets/images/david-pixel.jpg" alt="Avatar de David Fabrizi en pixel art" width="736" height="736" loading="lazy" />
+                  </div>
+                </div>
+                <div class="team-info">
+                  <h3>David Fabrizi</h3>
+                  <p class="about-role">Licence en sciences informatiques, option génie logiciel</p>
+                  <p>J’aime surtout le backend et ce qui se passe après la mise en ligne : une API qui tient la charge, un déploiement reproductible, une application qui supporte un réseau instable. Je préfère ce qui se vérifie : des tests automatisés, des mesures chiffrées, des décisions écrites.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====== Contact ====== -->
+    <footer class="footer" id="contact">
+      <div class="footer-widgets">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="widget">
+                <h2 class="widget-title">Travaillons ensemble</h2>
+                <p class="footer-text">Un service qui doit tourner sur un réseau difficile, une API à rendre solide, une application à mettre en production : écrivez-moi.</p>
+                <a class="footer-mail" href="mailto:davidfabrizi.dev@gmail.com">davidfabrizi.dev@gmail.com</a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+              <div class="widget">
+                <h2 class="widget-title">Sur cette page</h2>
+                <ul class="widget-links">
+                  <li><a href="#features">Compétences</a></li>
+                  <li><a href="#faq">Projets</a></li>
+                  <li><a href="#team">À propos</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+              <div class="widget">
+                <h2 class="widget-title">Ailleurs</h2>
+                <ul class="widget-socials">
+                  <li><a href="https://github.com/davidfabkj12" aria-label="GitHub"><i class="lni lni-github-original" aria-hidden="true"></i></a></li>
+                  <li><a href="https://www.linkedin.com/in/david-fabrizi-99b759353" aria-label="LinkedIn"><i class="lni lni-linkedin-original" aria-hidden="true"></i></a></li>
+                  <li><a href="https://www.facebook.com/share/19As3YRvzL/" aria-label="Facebook"><i class="lni lni-facebook-filled" aria-hidden="true"></i></a></li>
+                  <li><a href="https://www.instagram.com/david__fabz_" aria-label="Instagram"><i class="lni lni-instagram-filled" aria-hidden="true"></i></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="footer-copy">© 2026 David Fabrizi, Lubumbashi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>

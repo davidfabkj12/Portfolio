@@ -1,0 +1,303 @@
+/*
+  Corrections et améliorations du gabarit d'origine (styles.css).
+  styles.css reste intact : tout ce qui change est ici, pour pouvoir
+  revenir en arrière règle par règle.
+*/
+
+:root {
+  /* #A5A5A5 et #C0C0C0 sur blanc ne passent pas le contraste WCAG (2,4:1 et 1,8:1) */
+  --body-color: #4B5563;      /* 7,5:1 sur blanc */
+  --muted-color: #5B6472;     /* 6:1 sur blanc */
+  --light-bg: #F5F6F8;
+  --tag-bg: #EEF0F3;
+}
+
+body { color: var(--body-color); }
+p { color: var(--body-color); }
+
+html { scroll-behavior: smooth; }
+
+/* ===== Accessibilité ===== */
+/* Le gabarit retire tout contour de focus : on le rend visible au clavier */
+a:focus-visible,
+button:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 3px solid #F5B942;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: #fff;
+  color: #0D0D0D;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.skip-link:focus { left: 16px; }
+
+/* Les ancres ne passent plus sous l'en-tête collant */
+section[id], footer[id] { scroll-margin-top: 80px; }
+
+/* ===== En-tête ===== */
+.navbar-brand {
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
+.navbar-brand:hover { color: #fff; }
+.sticky .navbar-brand { color: var(--heading-color); }
+.sticky .navbar-wrapper { background-color: rgba(255, 255, 255, 0.92); }
+.navbar-nav .nav-item > a { opacity: 0.8; }
+.navbar-nav .nav-item > a:hover,
+.navbar-nav .nav-item > a.active { opacity: 1; }
+.navbar-nav .nav-item > a.active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 18px;
+  height: 2px;
+  background: currentColor;
+}
+@media (max-width: 991px) {
+  .navbar { padding: 10px 20px; }
+  .navbar-nav .nav-item > a { opacity: 1; }
+  .navbar-nav .nav-item > a.active::after { display: none; }
+  .navbar-nav .nav-item > a.active { font-weight: 600; }
+}
+
+/* ===== Accueil ===== */
+.hero { padding-bottom: 150px; }
+.hero-kicker {
+  color: #fff;
+  opacity: 0.75;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+.hero-content .hero-title {
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+@media (max-width: 1199px) { .hero-content .hero-title { font-size: 38px; } }
+@media (max-width: 767px) { .hero-content .hero-title { font-size: 28px; line-height: 1.25; } }
+.hero-content .hero-desc { opacity: 0.85; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.main-btn--ghost,
+.hero-content .main-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.hero-content .main-btn--ghost:hover {
+  background: #fff;
+  color: var(--primary-color);
+}
+@media (max-width: 991px) {
+  .hero { padding-bottom: 60px; }
+  .hero-image { aspect-ratio: 4 / 3; }
+}
+
+/* ===== Titres de section ===== */
+.section-title { margin-bottom: 56px; }
+/* « Quelques-Uns De Mes Projets » : la majuscule à chaque mot n'est pas l'usage en français */
+.section-title h2 { text-transform: none; }
+.section-title p { color: var(--muted-color); }
+
+/* ===== Compétences ===== */
+.features { background: var(--light-bg); }
+.single-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100% - 30px);
+  margin-bottom: 30px;
+  padding: 32px 24px;
+  border: 1px solid #E6E8EC;
+}
+/* Au survol, le gabarit passait le fond en noir et le texte en noir : texte illisible */
+.single-feature:hover {
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13, 13, 13, 0.08);
+}
+.single-feature:hover .feature-title { color: var(--heading-color); }
+.single-feature:hover .feature-desc { color: var(--body-color); opacity: 1; }
+.feature-img {
+  height: 88px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 22px;
+}
+.feature-img--photo {
+  height: auto;
+  width: 100%;
+  max-width: 220px;
+  border-radius: 8px;
+  border: 1px solid #E6E8EC;
+}
+.feature-glyph {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  font-size: 72px;
+  color: var(--primary-color);
+}
+.single-feature .feature-title {
+  font-size: 19px;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+.single-feature .feature-desc { font-size: 15px; line-height: 23px; margin-bottom: 16px; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.single-feature .tags { justify-content: center; }
+.tags li {
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--heading-color);
+}
+
+/* ===== Projets ===== */
+.faq { background: #fff; }
+.project {
+  height: calc(100% - 30px);
+  box-shadow: 0 12px 40px rgba(33, 43, 54, 0.08);
+  border-color: #E6E8EC;
+}
+.single-faq .faq-content {
+  margin-left: 24px;
+  text-align: left;        /* le texte long centré se lit mal */
+  min-width: 0;
+}
+.single-faq .faq-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-bottom: 10px;
+}
+.single-faq .faq-content h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.single-faq .faq-content h3 a:hover { color: #000; text-decoration-thickness: 2px; }
+.single-faq .faq-content p { font-size: 15px; line-height: 24px; margin-bottom: 12px; }
+.single-faq .faq-content .tags { margin: 4px 0 12px; }
+.project-meta { color: var(--muted-color); font-size: 14px !important; margin-bottom: 0 !important; }
+.single-faq .faq-icon { flex: 0 0 50px; margin: 6px 0 0 6px; }
+
+.project-shot {
+  flex: 0 0 150px;
+  width: 150px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #E6E8EC;
+}
+.project-shot--wide { flex-basis: 200px; width: 200px; }
+
+.project--featured { padding: 36px; }
+.project--featured .project-shot { flex-basis: 220px; width: 220px; }
+.project--featured .faq-content { margin-left: 36px; max-width: 720px; }
+.project--featured .faq-content h3 { font-size: 26px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 6px 0 16px;
+}
+.stats li {
+  background: var(--light-bg);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted-color);
+}
+.stats strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--heading-color);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 767px) {
+  .single-faq { flex-direction: column; padding: 24px; }
+  .single-faq .faq-content,
+  .project--featured .faq-content { margin: 18px 0 0; }
+  .project-shot,
+  .project--featured .project-shot { width: 100%; max-width: 240px; flex-basis: auto; }
+  .project-shot--wide { max-width: 100%; }
+  .single-faq .faq-icon { margin: 0; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ===== À propos ===== */
+.team { background: var(--light-bg); }
+.about-card { padding: 30px 40px 36px; }
+.single-team .team-info { margin-bottom: 0; }
+.single-team .team-info h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+.about-role { color: var(--muted-color); font-size: 15px; margin-bottom: 16px !important; }
+.single-team .team-info p:last-child { max-width: 560px; margin: 0 auto; line-height: 27px; }
+@media (max-width: 767px) { .about-card { padding: 30px 20px; } }
+
+/* ===== Contact ===== */
+.footer { padding-top: 90px; }
+.widget .widget-title { font-size: 18px; margin-bottom: 24px; }
+.footer-text { color: #fff; opacity: 0.8; max-width: 440px; margin: 0 auto 18px; }
+.footer-mail {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.footer-mail:hover { color: #fff; text-decoration-thickness: 2px; }
+.widget .widget-links a,
+.widget .widget-socials a { opacity: 0.75; }
+.widget .widget-socials { justify-content: center; }
+.widget .widget-socials a { margin: 0 10px; font-size: 30px; }
+.footer-copy {
+  color: #fff;
+  opacity: 0.6;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 24px 0 32px;
+}
+
+/* ===== Mouvement réduit ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wow { visibility: visible !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
+  .single-feature:hover { transform: none; }
+}
+
+/* ===== Correctifs de mise en page ===== */
+/* Avatar : le gabarit fixe la largeur à 100 % mais pas la hauteur ;
+   l'attribut height="736" (anti-décalage au chargement) étirait l'image. */
+.single-team .team-image { width: 100%; height: 100%; overflow: hidden; border: 5px solid #fff; }
+.single-team .team-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Pied de page : les colonnes s'alignent en haut, pas au centre */
+.footer .row { align-items: flex-start; }
+/* Accueil sur mobile : le gabarit garde 80 px de marge droite sur le texte */
+@media (max-width: 991px) { .hero-content .hero-desc { padding-right: 0; } }
