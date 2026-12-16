@@ -55,6 +55,7 @@
     <main id="contenu">
       <!-- ====== Accueil ====== -->
       <section class="hero" id="home">
+        <canvas id="espace" class="espace" aria-hidden="true"></canvas>
         <div class="container">
           <div class="row align-items-center">
             <div class="col-md-10 col-lg-6 col-xl-6">
@@ -66,17 +67,15 @@
                 </p>
                 <div class="hero-actions">
                   <a class="main-btn" href="#faq">Voir mes projets</a>
-                  <a class="main-btn main-btn--ghost" href="#contact">Me contacter</a>
+                  <a class="main-btn main-btn--ghost" href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf" download>Télécharger mon CV <span class="btn-meta">(PDF, 163&nbsp;Ko)</span></a>
                 </div>
-              </div>
-            </div>
-            <div class="col-lg-6 col-xl-6">
-              <div class="hero-image wow fadeInUp" data-wow-delay=".25s">
-                <img src="assets/images/david-pixel.jpg" alt="" width="736" height="736" />
               </div>
             </div>
           </div>
         </div>
+        <button class="espace-pause" id="espace-pause" type="button" aria-pressed="false">
+          <i class="lni lni-pause" aria-hidden="true"></i><span class="label">Mettre l’animation en pause</span>
+        </button>
       </section>
 
       <!-- ====== Compétences ====== -->
@@ -96,7 +95,7 @@
                 <img src="assets/images/certificat-web.jpg" alt="Certificat Web Development de SoloLearn au nom de David Fabrizi" class="feature-img feature-img--photo" width="640" height="452" loading="lazy" />
                 <h3 class="feature-title">Développement web</h3>
                 <p class="feature-desc">Interfaces et serveurs web, de la page au proxy.</p>
-                <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PHP</li></ul>
+                <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PHP</li><li>htmx</li><li>Bootstrap</li></ul>
               </div>
             </div>
             <div class="col-xl-3 col-md-6 col-sm-9">
@@ -110,9 +109,9 @@
             <div class="col-xl-3 col-md-6 col-sm-9">
               <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
                 <img src="assets/images/mobile.png" alt="" class="feature-img" width="256" height="256" loading="lazy" />
-                <h3 class="feature-title">Mobile</h3>
-                <p class="feature-desc">Applications natives et multiplateformes.</p>
-                <ul class="tags"><li>Kotlin</li><li>React Native</li><li>Expo</li><li>Flutter</li></ul>
+                <h3 class="feature-title">Mobile et objets connectés</h3>
+                <p class="feature-desc">Applications Android et multiplateformes, objets pilotés par Bluetooth.</p>
+                <ul class="tags"><li>Kotlin</li><li>Java</li><li>React Native</li><li>Flutter</li><li>Arduino</li><li>GPS</li></ul>
               </div>
             </div>
             <div class="col-xl-3 col-md-6 col-sm-9">
@@ -120,7 +119,7 @@
                 <span class="feature-glyph" aria-hidden="true"><i class="lni lni-database"></i></span>
                 <h3 class="feature-title">Bases de données</h3>
                 <p class="feature-desc">Modèles relationnels et calculs géographiques.</p>
-                <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL Server</li><li>MongoDB</li><li>SQLite</li></ul>
+                <ul class="tags"><li>PostgreSQL</li><li>PostGIS</li><li>SQL Server</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Procédures stockées</li></ul>
               </div>
             </div>
             <div class="col-xl-3 col-md-6 col-sm-9">
@@ -128,7 +127,7 @@
                 <span class="feature-glyph" aria-hidden="true"><i class="lni lni-cloud"></i></span>
                 <h3 class="feature-title">DevOps et infrastructure</h3>
                 <p class="feature-desc">Conteneurs, intégration continue et serveurs Linux.</p>
-                <ul class="tags"><li>Docker</li><li>Compose</li><li>GitHub Actions</li><li>VPS</li><li>MQTT</li></ul>
+                <ul class="tags"><li>Docker</li><li>Compose</li><li>GitHub Actions</li><li>Linux</li><li>VPS</li><li>MQTT</li></ul>
               </div>
             </div>
             <div class="col-xl-3 col-md-6 col-sm-9">
@@ -142,9 +141,9 @@
             <div class="col-xl-3 col-md-6 col-sm-9">
               <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
                 <img src="assets/images/ia.png" alt="" class="feature-img" width="128" height="128" loading="lazy" />
-                <h3 class="feature-title">Intelligence artificielle</h3>
-                <p class="feature-desc">Classification d’images par réseau de neurones.</p>
-                <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>Python</li></ul>
+                <h3 class="feature-title">IA et vision</h3>
+                <p class="feature-desc">Classification d’images et suivi d’objets sur vidéo.</p>
+                <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>OpenCV</li><li>YOLO</li></ul>
               </div>
             </div>
             <div class="col-xl-3 col-md-6 col-sm-9">
@@ -152,7 +151,7 @@
                 <img src="assets/images/uml.png" alt="" class="feature-img" width="128" height="128" loading="lazy" />
                 <h3 class="feature-title">Conception</h3>
                 <p class="feature-desc">Modéliser avant de coder, prouver par des tests.</p>
-                <ul class="tags"><li>UML</li><li>Tests automatisés</li><li>Mesures</li></ul>
+                <ul class="tags"><li>Analyse du besoin</li><li>UML</li><li>Modèle physique de données</li><li>Documentation</li><li>Tests automatisés</li></ul>
               </div>
             </div>
           </div>
@@ -191,6 +190,25 @@
               </article>
             </div>
 
+            <div class="col-12">
+              <article class="single-faq project project--featured wow fadeInUp" data-wow-delay=".1s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-archive"></i></span>
+                <div class="faq-content">
+                  <h3>Archivage et suivi du courrier</h3>
+                  <p class="project-meta">Stage de développeur, Division DTIC du Gouvernorat du Haut-Katanga, mai à juin 2026.</p>
+                  <p>Le secrétariat administratif suivait son courrier à la main. J’ai conçu et livré le système qui le numérote, le classe par département et suit chaque dossier jusqu’à son archivage.</p>
+                  <ul class="points">
+                    <li>Analyse du circuit du courrier, puis diagrammes de séquence, diagramme de classes et modèle physique des données.</li>
+                    <li>Application Django avec Bootstrap&nbsp;5 et htmx, base SQL Server&nbsp;2016 interrogée par procédures stockées.</li>
+                    <li>Rôles d’encodage et de consultation, notifications automatiques par e-mail et SMS.</li>
+                    <li>Conteneurisation Docker, versionnement Git et plan de déploiement.</li>
+                  </ul>
+                  <ul class="tags"><li>Django</li><li>htmx</li><li>SQL Server</li><li>Docker</li></ul>
+                  <p class="project-access is-private"><i class="lni lni-lock" aria-hidden="true"></i> Code privé</p>
+                </div>
+              </article>
+            </div>
+
             <div class="col-lg-6">
               <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
                 <img src="assets/images/villago.webp" alt="Écran de l’application VillaGo&nbsp;: fiche d’une villa à louer à Lubumbashi" class="project-shot" width="506" height="900" loading="lazy" />
@@ -217,14 +235,39 @@
               </article>
             </div>
 
+
             <div class="col-lg-6">
               <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
-                <span class="faq-icon" aria-hidden="true"><i class="lni lni-archive"></i></span>
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-eye"></i></span>
                 <div class="faq-content">
-                  <h3>Archivage et suivi des courriers</h3>
-                  <p>Gestion électronique des courriers pour le secrétariat administratif du Gouvernorat du Haut-Katanga&nbsp;: trois services (courriers, administration, notifications par e-mail et SMS).</p>
-                  <ul class="tags"><li>Django</li><li>SQL Server</li><li>Docker Compose</li></ul>
-                  <p class="project-access is-private"><i class="lni lni-lock" aria-hidden="true"></i> Code privé</p>
+                  <h3>Reconnaissance d’objets en temps réel</h3>
+                  <p>Détection et suivi d’objets sur un flux vidéo, à partir d’une caméra ordinaire.</p>
+                  <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO</li></ul>
+                  <p class="project-access"><a href="https://github.com/davidfabkj12/vision" aria-label="Code sur GitHub&nbsp;: Reconnaissance d’objets en temps réel"><i class="lni lni-github-original" aria-hidden="true"></i> Code sur GitHub</a></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".15s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-android-original"></i></span>
+                <div class="faq-content">
+                  <h3>Robot piloté par un smartphone recyclé</h3>
+                  <p>Un ancien téléphone sert d’unité de calcul et de caméra, et commande les moteurs par Bluetooth.</p>
+                  <ul class="tags"><li>Android</li><li>Arduino</li><li>Bluetooth</li></ul>
+                  <p class="project-access is-private"><i class="lni lni-lock" aria-hidden="true"></i> Code non publié</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="single-faq project wow fadeInUp" data-wow-delay=".1s">
+                <span class="faq-icon" aria-hidden="true"><i class="lni lni-package"></i></span>
+                <div class="faq-content">
+                  <h3>Gestion d’articles sur Android</h3>
+                  <p>Gestion de stock hors ligne&nbsp;: articles, catégories, alertes de seuil, stockage local.</p>
+                  <ul class="tags"><li>Kotlin</li><li>SQLite</li></ul>
+                  <p class="project-access is-private"><i class="lni lni-lock" aria-hidden="true"></i> Code non publié</p>
                 </div>
               </article>
             </div>
@@ -288,9 +331,24 @@
                 </div>
                 <div class="team-info">
                   <h3>David Fabrizi</h3>
-                  <p class="about-role">Licence en sciences informatiques, option génie logiciel</p>
+                  <p class="about-role">Licence en génie logiciel, grande distinction (81&nbsp;%)</p>
                   <p>J’aime surtout le backend et ce qui se passe après la mise en ligne&nbsp;: une API qui tient la charge, un déploiement reproductible, une application qui supporte un réseau instable. Je préfère ce qui se vérifie&nbsp;: des tests automatisés, des mesures chiffrées, des décisions écrites.</p>
                 </div>
+                <dl class="parcours">
+                  <div>
+                    <dt><i class="lni lni-graduation" aria-hidden="true"></i> Formation</dt>
+                    <dd>Licence en génie logiciel, grande distinction (81&nbsp;%), Université Nouveaux Horizons, 2022 à 2026</dd>
+                  </div>
+                  <div>
+                    <dt><i class="lni lni-briefcase" aria-hidden="true"></i> Expérience</dt>
+                    <dd>Stagiaire développeur, Division DTIC, Gouvernorat du Haut-Katanga, mai à juin 2026</dd>
+                  </div>
+                  <div>
+                    <dt><i class="lni lni-world" aria-hidden="true"></i> Langues</dt>
+                    <dd>Français et swahili courants, anglais niveau B2</dd>
+                  </div>
+                </dl>
+                <a class="main-btn about-cv" href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf" download><i class="lni lni-download" aria-hidden="true"></i> Télécharger mon CV <span class="btn-meta">(PDF, 163&nbsp;Ko)</span></a>
               </div>
             </div>
           </div>
@@ -329,5 +387,6 @@
 
     <script src="assets/js/wow.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/espace.js" defer></script>
   </body>
 </html>
