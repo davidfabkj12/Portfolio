@@ -382,3 +382,49 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .parcours dd { margin: 0; font-size: 14px; line-height: 21px; color: var(--body-color); }
 .about-cv { display: inline-flex; gap: 8px; }
 @media (max-width: 767px) { .parcours { grid-template-columns: minmax(0, 1fr); } }
+
+/* Palette du terminal DF */
+:root {
+  --primary-color: #100f21;
+  --heading-color: #211932;
+  --light-bg: #f6f4fa;
+  --tag-bg: #e2f7f4;
+  --coral: #ff687b;
+  --screen: #acfff1;
+}
+.hero { padding: 128px 0 82px; background: radial-gradient(ellipse at 80% 55%, #4b1939, transparent 48%), var(--primary-color); }
+.hero-image {
+  position: relative;
+  width: min(100%, 444px);
+  aspect-ratio: 1;
+  height: auto;
+  margin: auto;
+  border: 4px solid #362343;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 #84213e;
+}
+.hero-image img { display: block; image-rendering: pixelated; }
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 52.78% auto auto 63.89%;
+  width: 4.86%;
+  height: 2.78%;
+  background: #1c5060;
+  animation: cursor-blink 1.2s steps(2,end) 4;
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-image::after { animation: none; opacity: 0; } }
+.hero-kicker { color: var(--coral); font: bold 15px monospace; text-transform: uppercase; letter-spacing: .09em; opacity: 1; }
+.hero-content .hero-title { font-size: clamp(36px, 4.5vw, 70px); letter-spacing: -.04em; line-height: 1.06; }
+.hero-content .main-btn:not(.main-btn--ghost) { background: var(--screen); color: var(--primary-color); }
+.hero-content .main-btn:not(.main-btn--ghost):hover { background: var(--coral); }
+.navbar-brand::before { content: ">_ "; color: var(--coral); font-family: monospace; }
+.sticky .navbar-brand::before { color: #a11e48; }
+.section-title h2::after { content: ""; display: block; width: 36px; height: 5px; margin: 16px auto; background: #db345b; }
+.project-access a { color: #92214a; }
+@media(max-width:991px) {
+  .hero { padding: 110px 0 60px; }
+  .hero-image { width: min(88%, 340px); margin-top: 32px; }
+}
