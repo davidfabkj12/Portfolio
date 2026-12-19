@@ -405,17 +405,7 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   box-shadow: 8px 8px 0 #84213e;
 }
 .hero-image img { display: block; image-rendering: pixelated; }
-.hero-image::after {
-  content: "";
-  position: absolute;
-  inset: 52.78% auto auto 63.89%;
-  width: 4.86%;
-  height: 2.78%;
-  background: #1c5060;
-  animation: cursor-blink 1.2s steps(2,end) 4;
-}
-@keyframes cursor-blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .hero-image::after { animation: none; opacity: 0; } }
+.hero-image picture { display: block; height: 100%; }
 .hero-kicker { color: var(--coral); font: bold 15px monospace; text-transform: uppercase; letter-spacing: .09em; opacity: 1; }
 .hero-content .hero-title { font-size: clamp(36px, 4.5vw, 70px); letter-spacing: -.04em; line-height: 1.06; }
 .hero-content .main-btn:not(.main-btn--ghost) { background: var(--screen); color: var(--primary-color); }
