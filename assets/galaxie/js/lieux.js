@@ -5,7 +5,7 @@ import { planeteVillago, planeteCourrier, planeteVision, asteroides, constellati
 import { chambre } from './chambre.js';
 
 export const LIEUX = [
-  { id: 'lushisure', nom: 'Lushisûre', position: [26, 5, -135], rayon: 14, objet: planeteLushisure },
+  { id: 'lushisure', nom: 'Alerte Géo', position: [26, 5, -135], rayon: 14, objet: planeteLushisure },
   { id: 'villago', nom: 'VillaGo', position: [-72, -10, -205], rayon: 13, objet: planeteVillago },
   { id: 'courrier', nom: 'Suivi du courrier', position: [98, 26, -250], rayon: 10, objet: planeteCourrier },
   { id: 'vision', nom: 'IA et vision', position: [-14, 44, -325], rayon: 12, objet: planeteVision },
