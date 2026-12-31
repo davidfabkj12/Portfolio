@@ -17,53 +17,68 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0c1a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ff9d8a' d='M2 1h4v1h1v2H1V2h1z'/%3E%3Cpath fill='%23ff5a6e' d='M1 5h6v1H1zM2 7h4v1H2z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/galaxie/style.css">
+<link rel="stylesheet" href="assets/galaxie/orbite.css">
 <script type="importmap">{"imports":{"three":"./assets/galaxie/lib/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 
 <header>
-  <span class="nom">David Fabrizi</span>
+  <a class="nom" href="./" aria-label="David Fabrizi · Accueil"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle fill="#ff7b81" cx="22" cy="22" r="13"/><ellipse cx="22" cy="22" rx="22" ry="6" fill="none" stroke="#aeffed" stroke-width="2" transform="rotate(-32 22 22)"/></svg>DF</a>
+  <button class="ouvrir-atlas" type="button">Projets</button>
   <nav aria-label="Destinations">
     <button id="ouvrir-carte" type="button" aria-expanded="false" aria-controls="carte" hidden>Destinations</button>
     <ul id="carte" hidden></ul>
   </nav>
-  <a class="simple" href="simple/">Version simple</a>
+  <a class="simple" href="simple/">Version simple ↗</a>
 </header>
 
+<button id="arriver" type="button" hidden>Passer le vol →</button>
 <div id="reperes"></div>
 <div id="voile" aria-hidden="true"></div>
 <p id="aide" role="status" hidden></p>
 
 <main id="accueil">
-  <h1>David Mpungu Fabrizi</h1>
-  <p>Développeur web et mobile. Mes projets sont des planètes : allez les voir de près.</p>
-  <button id="partir" type="button">Partir explorer</button>
+  <div class="surtitre">Portfolio · Développeur logiciel</div>
+  <h1>David Mpungu<br><em>Fabrizi.</em></h1>
+  <p>Je crée des applications web et mobiles. Chaque planète raconte un projet.</p>
+  <button id="partir" type="button">Explorer la galaxie <span>↗</span></button>
+  <button class="ouvrir-atlas" type="button">Voir les projets</button>
+  <a class="direct" href="projets/alerte-geo/">À la une · Alerte Géo →</a>
   <p class="commandes" id="commandes"></p>
 </main>
 
+<dialog id="atlas" class="atlas" aria-labelledby="atlas-titre">
+  <button data-dismiss aria-label="Fermer la carte">×</button>
+  <h2 id="atlas-titre">Les planètes</h2>
+  <p class="guide">Volez vers une planète ou ouvrez directement le projet.</p>
+  <div class="destinations"></div>
+</dialog>
 <section id="fiche" aria-live="polite" tabindex="-1" hidden>
 <button id="fermer" type="button">Fermer</button>
 <article data-lieu="lushisure" hidden>
-  <h2>Lushisûre</h2>
+  <h2>Alerte Géo · Lushisûre</h2>
+  <p><a class="action" href="projets/alerte-geo/">Explorer le projet →</a></p>
   <p>Si la connexion se coupe au moment d’envoyer un SOS, le téléphone garde l’alerte et la transmet dès que la connexion revient. Le secouriste reçoit la position de la personne à aider.</p>
   <p class="legende">Regardez la planète : le signal rouge part, attend pendant la coupure, puis arrive au secouriste.</p>
   <dl>
     <div><dt>210 ms</dt><dd>médiane d’une alerte entre deux téléphones réels (30 essais)</dd></div>
-    <div><dt>100 %</dt><dd>des alertes livrées malgré une coupure réseau de 10 s</dd></div>
-    <div><dt>136</dt><dd>tests automatisés du backend, tous au vert</dd></div>
+    <div><dt>100 %</dt><dd>des alertes livrées en essai malgré une coupure réseau de 10 s</dd></div>
+    <div><dt>326</dt><dd>tests serveur réussis en décembre 2026</dd></div>
   </dl>
   <p>Deux applications Android en Kotlin. Un serveur Express avec MQTT pour le suivi en temps réel et PostGIS pour repérer les zones où se concentrent les incidents.</p>
   <p class="outils">Kotlin, Node.js, MQTT, PostgreSQL, PostGIS</p>
 </article>
 <article data-lieu="villago" hidden>
   <h2>VillaGo</h2>
+  <p><a class="action" href="projets/villago/">Explorer le projet →</a></p>
   <p>Les propriétaires et les agences publient leurs logements sur VillaGo. Les locataires peuvent demander une visite et suivre leur dossier sur le web ou sur mobile.</p>
   <p>Je suis responsable technique du projet, en préparation du lancement.</p>
   <p class="outils">Django REST, Channels, React, React Native, Docker</p>
 </article>
 <article data-lieu="courrier" hidden>
   <h2>Archivage et suivi du courrier</h2>
+  <p><a class="action" href="projets/courrier/">Explorer le projet →</a></p>
   <p>Le secrétariat administratif suivait son courrier à la main. J’ai conçu et livré le système qui le numérote, le classe par département et suit chaque dossier jusqu’à son archivage.</p>
   <ul>
     <li>Analyse du circuit du courrier, puis diagrammes et modèle physique des données.</li>
@@ -75,6 +90,7 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 </article>
 <article data-lieu="vision" hidden>
   <h2>IA et vision</h2>
+  <p><a class="action" href="projets/vision/">Explorer le projet →</a></p>
   <h3>Détecteur d’images générées</h3>
   <p>Mon premier modèle d’IA : un réseau de neurones convolutif qui classe une image comme photo réelle ou image générée par IA, servi par une petite application web.</p>
   <p class="outils">TensorFlow, Keras, Flask</p>

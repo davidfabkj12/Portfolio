@@ -1,3 +1,4 @@
+import {portal} from './espace.js';
 // La chambre de l'avatar : point de départ, puis page « À propos » flottant dans l'espace.
 import * as T from 'three';
 import { cubes, hasard, k, tourner } from './cubes.js';
@@ -8,7 +9,7 @@ export const ECRAN = new T.Vector3(0, 1.95, -3.05);
 export function chambre() {
   const g = new T.Group(), r = hasard(31), m = [], l = [];
   // Sol, murs, plinthe
-  m.push(k(0, -2.1, -1.6, 17, .5, 9, '#4a1a34'), k(0, 2.9, -6.1, 17, 10, .4, '#6a2038'), k(-8.4, 2.9, -2.6, .4, 10, 7, '#561a33'), k(8.4, 2.9, -2.6, .4, 10, 7, '#561a33'), k(0, -1.7, -5.8, 16.6, .35, .3, '#3b132b'));
+  m.push(k(0, -2.1, -1.6, 17, .5, 9, '#4a1a34'), k(0, 2.9, -6.1, 17, 10, .4, '#392144'), k(-8.4, 2.9, -2.6, .4, 10, 7, '#201937'), k(8.4, 2.9, -2.6, .4, 10, 7, '#201937'), k(0, -1.7, -5.8, 16.6, .35, .3, '#3b132b'));
   for (let i = 0; i < 9; i++) m.push(k(0, -1.83, 2.4 - i, 16.6, .03, .06, '#5d2340'));
   // Bureau, tiroirs, unité centrale
   m.push(k(0, -.62, -2.75, 15, .28, 3.1, '#c2485a'), k(0, -.62, -1.17, 15, .3, .1, '#ff8a86'));
@@ -16,7 +17,11 @@ export function chambre() {
   m.push(k(6.2, -1.25, -2.4, 1.6, 1.2, 2.2, '#26304f'), k(6.2, -.95, -1.27, 1.1, .16, .06, '#151b33')); l.push(k(5.7, -1.4, -1.27, .12, .12, .08, '#adfff1'));
   // Grand écran, comme sur l'avatar
   m.push(k(0, 1.95, -3.4, 5.1, 3.5, .55, '#7a2238'), k(0, 1.95, -3.14, 4.8, 3.2, .12, '#3a1530'), k(0, -.1, -3.5, 1.2, .8, .5, '#4a1a34'), k(0, -.43, -3.3, 2.6, .12, 1.2, '#4a1a34'));
-  l.push(k(ECRAN.x, ECRAN.y, ECRAN.z, 4.4, 2.8, .06, '#cfeee6'), k(ECRAN.x, ECRAN.y + 1.33, ECRAN.z + .01, 4.4, .14, .06, '#a9d9d2'));
+  const orrery = portal(T);
+  orrery.position.copy(ECRAN);
+  orrery.position.z += .02;
+  orrery.scale.z = .44;
+  g.add(orrery);
   // Fenêtre : la ville la nuit derrière un store
   m.push(k(1.2, 4.9, -5.88, 8.4, 5.2, .12, '#10162f'));
   for (let i = 0; i < 90; i++) { const b = r() * 8 - 2.8, h = r(); l.push(k(b, 2.7 + h * h * 3.4, -5.8, .1 + r() * .22, .1, .04, ['#7fb7d6', '#adfff1', '#ff9d8a', '#ffd2b0', '#4d6fa8'][Math.floor(r() * 5)])); }
@@ -39,11 +44,12 @@ export function chambre() {
   for (let i = 0; i < 9; i++) m.push(k(4.4 + i * .18, -1 - Math.sin(i / 8 * 3.14) * .5, -1.35, .2, .07, .07, '#1b0e1e'));
   g.add(cubes(m), cubes(l, true));
 
-  const lueur = new T.PointLight('#bff5ea', 26, 11); lueur.position.set(0, 2, -1.9); g.add(lueur);
+  const lueur = new T.PointLight('#8dfbea', 26, 11); lueur.position.set(0, 2, -1.9); g.add(lueur);
   const lampe = new T.PointLight('#ff9a6a', 30, 10); lampe.position.set(-3.5, .8, -2.2); g.add(lampe);
   const assis = personnage(); assis.userData.flammes.forEach(f => { f.visible = false; }); g.add(assis);
   g.userData.assis = assis;
   g.userData.animer = (t, dt, { face, depart }) => {
+    orrery.userData.update(t);
     lueur.intensity = 26 + Math.sin(t * 7) * 1.2;
     if (assis.visible) assis.position.y = Math.sin(t * 1.8) * .02;
     if (depart) g.rotation.y = 0; else if (face !== null) tourner(g, face, dt);
