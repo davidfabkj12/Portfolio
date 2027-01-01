@@ -1,23 +1,17 @@
 // Le guichet en cubes : décor, lettre, tampon, tiroirs, téléphone, registre et écran.
 // Ce fichier montre ; le déroulé de la partie est dans partie.js.
 import * as T from 'three';
+import { V, doux, ecrire, plateau, toile, zone } from '../plateau.js';
 import { cubes, hasard, k } from '../../assets/galaxie/js/cubes.js';
 
-// Petits caractères en points, lisibles à très basse définition
-const LETTRES = { 0: ['111', '101', '101', '101', '111'], 2: ['111', '001', '111', '100', '111'], 4: ['101', '101', '111', '001', '001'], N: ['1001', '1101', '1011', '1001', '1001'], '°': ['11', '11'], ' ': ['0'] };
-function ecrire(x, texte, gauche, haut, e, couleur) {
-  x.fillStyle = couleur;
-  for (const c of texte) { LETTRES[c].forEach((l, j) => [...l].forEach((v, i) => +v && x.fillRect(gauche + i * e, haut + j * e, e, e))); gauche += (LETTRES[c][0].length + 1) * e; }
-}
-function toile(l, h) {
-  const c = document.createElement('canvas'); c.width = l; c.height = h;
-  const texture = new T.CanvasTexture(c); texture.magFilter = texture.minFilter = T.NearestFilter; texture.generateMipmaps = false; texture.colorSpace = T.SRGBColorSpace;
-  return { x: c.getContext('2d'), texture };
-}
 const TIROIRS = { sante: [-2.9, '#5fb7a6'], travaux: [0, '#e59a4c'], finances: [2.9, '#9a86d8'] };
 
 export function guichet(canvas, calme) {
-  const rendu = new T.WebGLRenderer({ canvas, alpha: true, antialias: false }), scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, .1, 100);
+  // ---------- Objets à viser ----------
+  const objets = { tampon: { point: V(1.85, 1.75, 1.9), zone: [zone(1.85, 1.6, 1.7, 1.2, 1.3, .9), zone(-.35, 2.08, 2.1, 2.8, 1.9, .3)] }, telephone: { point: V(2.85, 1.85, 1.7), zone: [zone(2.85, 1.8, 1.5, 1, 1.7, .6)] }, registre: { point: V(-3.55, 1.6, 1.5), zone: [zone(-3.55, 1.4, 1.3, 2.6, .9, 1.7)] }, ordi: { point: V(4.25, 2.1, .9), zone: [zone(4.25, 2, .7, 2, 1.8, .9)] } };
+  for (const [nom, [x]] of Object.entries(TIROIRS)) objets[nom] = { point: V(x, 4.82, -1.9), zone: [zone(x, 3.7, -2.2, 2.7, 2.1, .6)] };
+  const cadre = (camera, loin, x, y) => { camera.position.set(x * .9, 4.1 - y * .4, loin(10.9, 7.1) + 1.5); camera.lookAt(0, 2.95, 0); };
+  const p = plateau(canvas, calme, { objets, cadre, vivre: t => vivre(t) }), { scene } = p;
   scene.add(new T.HemisphereLight('#ffe0c2', '#3a1f3c', 1.9)); const soleil = new T.DirectionalLight('#ffd2a0', 2.3); soleil.position.set(-4, 7, 8); scene.add(soleil);
   const r = hasard(42), decor = [];
   // Mur, sol et comptoir
@@ -76,10 +70,8 @@ export function guichet(canvas, calme) {
 
   // ---------- Mouvements ----------
   let sonne = false;
-  const doux = q => q * q * (3 - 2 * q), anime = new Set();
-  /** Joue f de 0 à 1 ; d'un coup si les animations sont réduites. */
-  const jouer = (ms, f) => new Promise(fin => { if (calme) { f(1); return fin(); } let t = 0; const pas = dt => { t = Math.min(1, t + dt * 1000 / ms); f(t); if (t === 1) { anime.delete(pas); fin(); } }; anime.add(pas); });
-  const V = (...a) => new T.Vector3(...a), base = { lettre: V(...PLACES.lettre), flotte: 1 };
+  const { jouer } = p;
+  const base = { lettre: V(...PLACES.lettre) };
   /** Déplace la lettre en cloche, avec changement de taille. */
   function voler(vers, taille, ms, cloche = 1) { const a = base.lettre.clone(), e = lettre.scale.x; return jouer(ms, q => { const d = doux(q); base.lettre.lerpVectors(a, vers, d); base.lettre.y += Math.sin(d * Math.PI) * cloche; lettre.scale.setScalar(e + (taille - e) * d); }); }
   const tirer = (nom, z, ms = 260) => { const t = tiroirs[nom], a = t.position.z; return jouer(ms, q => { t.position.z = a + (z - a) * doux(q); }); };
@@ -111,34 +103,9 @@ export function guichet(canvas, calme) {
     async retrouver() { afficher(4); await tirer('travaux', -.7, 200); base.lettre.set(0, HAUT, -1.5); lettre.scale.setScalar(.74); imprimer({ numero: true, valide: true }); lettre.visible = true; await voler(V(...PLACES.lettre), GRANDE, 520, 1.6); await tirer('travaux', -2.2); },
   };
 
-  // ---------- Objets à viser ----------
-  const zone = (x, y, z, l, h, e) => new T.Box3(V(x - l / 2, y - h / 2, z - e / 2), V(x + l / 2, y + h / 2, z + e / 2));
-  const objets = { tampon: { point: V(1.85, 1.75, 1.9), zone: [zone(1.85, 1.6, 1.7, 1.2, 1.3, .9), zone(-.35, 2.08, 2.1, 2.8, 1.9, .3)] }, telephone: { point: V(2.85, 1.85, 1.7), zone: [zone(2.85, 1.8, 1.5, 1, 1.7, .6)] }, registre: { point: V(-3.55, 1.6, 1.5), zone: [zone(-3.55, 1.4, 1.3, 2.6, .9, 1.7)] }, ordi: { point: V(4.25, 2.1, .9), zone: [zone(4.25, 2, .7, 2, 1.8, .9)] } };
-  for (const [nom, [x]] of Object.entries(TIROIRS)) objets[nom] = { point: V(x, 4.82, -1.9), zone: [zone(x, 3.7, -2.2, 2.7, 2.1, .6)] };
-  const lanceur = new T.Raycaster(), v = new T.Vector3(), v2 = new T.Vector2(), souris = { x: 0, y: 0 };
-  const api = {
-    ...actions,
-    /** Position d'un objet dans la toile, en pixels CSS. */
-    projeter(nom) { v.copy(objets[nom].point).project(camera); return [(v.x + 1) / 2 * canvas.clientWidth, (1 - v.y) / 2 * canvas.clientHeight]; },
-    sous(x, y, parmi) { lanceur.setFromCamera(v2.set(x / canvas.clientWidth * 2 - 1, 1 - y / canvas.clientHeight * 2), camera); return parmi.filter(n => objets[n].zone.some(z => lanceur.ray.intersectsBox(z))).sort((a, b) => objets[b].point.z - objets[a].point.z)[0]; },
-    regarder(x, y) { souris.x = x; souris.y = y; },
-    apresImage: () => {},
-  };
-
-  function cadrer() {
-    const l = canvas.clientWidth, h = canvas.clientHeight; if (!l || !h) return;
-    rendu.setPixelRatio(1); const gros = l < 600 ? 1.25 : 1.6; rendu.setSize(Math.ceil(l / gros), Math.ceil(h / gros), false); camera.aspect = l / h; camera.updateProjectionMatrix();
+  function vivre(t) {
+    lettre.position.copy(base.lettre); lettre.position.y += Math.sin(t * 1.7) * .05; lettre.rotation.z = Math.sin(t * 1.2) * .02;
+    telephone.rotation.z = sonne && t % 1.1 < .55 ? Math.sin(t * 60) * .06 : 0;
   }
-  new ResizeObserver(cadrer).observe(canvas); cadrer();
-  let visible = true, avant = 0, cx = 0, cy = 0; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
-  function image(ms) {
-    requestAnimationFrame(image); const dt = Math.min(.05, (ms - avant) / 1000), t = ms / 1000; avant = ms; if (!visible || document.hidden) return;
-    for (const pas of [...anime]) pas(dt);
-    lettre.position.copy(base.lettre); if (!calme) { lettre.position.y += Math.sin(t * 1.7) * .05; lettre.rotation.z = Math.sin(t * 1.2) * .02; cx += (souris.x - cx) * .06; cy += (souris.y - cy) * .06; }
-    telephone.rotation.z = sonne && !calme && t % 1.1 < .55 ? Math.sin(t * 60) * .06 : 0;
-    const d = Math.max(7.1, 10.9 / camera.aspect) / (2 * Math.tan(Math.PI / 10)); camera.position.set(cx * .9, 4.1 - cy * .4, d + 1.5); camera.lookAt(0, 2.95, 0); camera.updateMatrixWorld();
-    rendu.render(scene, camera); api.apresImage();
-  }
-  requestAnimationFrame(image);
-  return api;
+  return Object.assign(p, actions);
 }
