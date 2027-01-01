@@ -5,7 +5,7 @@
 <title>Suivi du courrier — David Mpungu Fabrizi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0c1a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ff9d8a' d='M2 1h4v1h1v2H1V2h1z'/%3E%3Cpath fill='%23ff5a6e' d='M1 5h6v1H1zM2 7h4v1H2z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../planetes.css">
-<link rel="stylesheet" href="guichet.css">
+<link rel="stylesheet" href="../jeu.css">
 <link rel="stylesheet" href="../../assets/galaxie/voyage.css">
 <script src="../../assets/galaxie/planete-pixel.js"></script>
 <script src="../../assets/galaxie/atterrissage.js"></script>
@@ -13,6 +13,8 @@
 <script type="importmap">{"imports":{"three":"../../assets/galaxie/lib/three.module.min.js"}}</script>
 <link rel="modulepreload" href="../../assets/galaxie/lib/three.module.min.js">
 <link rel="modulepreload" href="guichet.js">
+<link rel="modulepreload" href="../jeu.js">
+<link rel="modulepreload" href="../plateau.js">
 <body class="courrier">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header><a href="../../#planete-courrier">← Galaxie</a><a href="../../simple/">Version simple</a></header>
@@ -23,12 +25,12 @@
 <a href="../../projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
 </nav>
 <main id="contenu">
-<div class="hero">
+<div class="hero joue">
 <div>
 <h1>Suivi du courrier</h1><strong>Du dépôt aux archives.</strong>
 <div class="david"><i aria-hidden="true"></i><div class="parole"><div><p role="status">J’ai remplacé le registre papier par un suivi par service, avec notifications par SMS et e-mail.</p></div></div></div></div>
-<div class="guichet">
-<div class="comptoir"><canvas aria-hidden="true"></canvas><div class="cibles" role="group" aria-label="Le guichet"></div><div class="fallback"><figure><div class="paper"><small>Registre / Exemple fictif</small><strong>N° 0042</strong><hr>Service administratif<hr>Demande de document<hr><em>Archivé</em></div></figure></div></div>
+<div class="jeu">
+<div class="plateau"><canvas aria-hidden="true"></canvas><div class="cibles" role="group" aria-label="Le guichet"></div><div class="fallback"><figure><div class="paper"><small>Registre / Exemple fictif</small><strong>N° 0042</strong><hr>Service administratif<hr>Demande de document<hr><em>Archivé</em></div></figure></div></div>
 <ol class="suivi" aria-label="Parcours de la lettre"><li>Reçue</li><li>Classée</li><li>Lue</li><li>Retrouvée</li></ol>
 <p class="note"><span>Exemple fictif</span><button type="button" data-rejouer hidden>Rejouer</button></p>
 </div>
