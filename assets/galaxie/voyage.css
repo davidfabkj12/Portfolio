@@ -1,9 +1,4 @@
 @charset "UTF-8";
-@media (prefers-reduced-motion:no-preference) { @view-transition { navigation: auto; } }
-::view-transition-old(root) { animation: 560ms cubic-bezier(.25,.1,.25,1) both vt-old; }
-::view-transition-new(root) { animation: 560ms cubic-bezier(.25,.1,.25,1) both vt-new; }
-@keyframes vt-old { 0% { transform: scale(1); opacity: 1; filter: blur(0); } 100% { transform: scale(1.02); opacity: 0; filter: blur(2px); } }
-@keyframes vt-new { 0% { transform: scale(1.01); opacity: 0; filter: blur(2px); } 100% { transform: scale(1); opacity: 1; filter: blur(0); } }
 nav.orbits i { width:28px; height:28px; border-radius:50%; background:radial-gradient(circle at 30% 30%,var(--tone),color-mix(in srgb,var(--tone) 60%,#000) 70%); box-shadow:inset -4px -4px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05); position:relative; flex-shrink:0; }
 nav.orbits a:nth-child(3) i::after { content:""; position:absolute; top:50%; left:50%; width:40px; height:40px; border:3px solid var(--ring); border-radius:50%; transform:translate(-50%,-50%) rotateX(65deg) rotateZ(-15deg) scaleX(1.4); opacity:.6; filter:blur(.5px); }
 html{background:#080c1b}
@@ -103,3 +98,6 @@ nav.orbits a:focus-visible{outline:2px solid white}
  body:not(:has(#scene)) > nav.orbits a{padding:7px 0 3px;gap:4px;font-size:12px}
  body:not(:has(#scene)) > nav.orbits::before{top:21px}
 }
+
+/* Passage en pixels entre la galaxie et un projet (atterrissage.js). */
+.atterrissage{position:fixed;inset:0 auto auto 0;z-index:2147483647;touch-action:none}

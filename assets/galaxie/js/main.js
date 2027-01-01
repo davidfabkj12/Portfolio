@@ -300,10 +300,19 @@ if (retour) {
   history.replaceState(null, '', location.pathname + location.search);
 }
 
-let dernier = performance.now(), t = 0;
+/** Disque occupé à l'écran par la planète d'un projet : l'atterrissage part de là et y revient. */
+window.planeteAEcran = nom => {
+  const lieu = LIEUX[projets.findIndex(p => p.href.includes('/' + nom + '/'))];
+  if (!lieu || etat.phase !== 'vol') return null;
+  tmp.copy(lieu.position).project(camera);
+  const r = lieu.rayon / (camera.position.distanceTo(lieu.position) * Math.tan(camera.fov * Math.PI / 360)) * innerHeight / 2;
+  return tmp.z < 1 && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 ? { x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, r } : null;
+};
+
+let dernier = performance.now(), t = 0, affichees = 0;
 function boucle(maintenant) {
   const brut = (maintenant - dernier) / 1000, dt = borne(brut, 0, .05); dernier = maintenant; t += dt;
-  if ($('atlas').open) { requestAnimationFrame(boucle); return; }
+  if ($('atlas').open || window.atterrissage?.depart) { requestAnimationFrame(boucle); return; }
   if (etat.phase === 'vol') {
     piloter(dt);
     if (!etat.fiche) {
@@ -319,6 +328,7 @@ function boucle(maintenant) {
   $('arriver').hidden = !etat.auto;
   reperer();
   rendu.render(scene, camera); if (brut < .5) surveiller(brut);
+  if (++affichees === 3) window.atterrissage?.pret();
   requestAnimationFrame(boucle);
 }
 requestAnimationFrame(boucle);

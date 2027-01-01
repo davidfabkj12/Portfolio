@@ -118,7 +118,10 @@ export function exhibit(T, build, host, eye) {
     update(phase, prefersReduced ? 0 : sec);
     renderer.render(scene, cam);
 
-    if (!host.classList.contains('ready')) host.classList.add('ready');
+    if (!host.classList.contains('ready')) {
+      host.classList.add('ready');
+      requestAnimationFrame(() => window.atterrissage?.pret());
+    }
     dirty = false;
   }
 

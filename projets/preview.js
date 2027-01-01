@@ -55,5 +55,6 @@ export function preview(stage, setView, freeze) {
       startDemo();
     }
   }, {threshold: [0,.4]});
-  observer.observe(stage);
+  // La démonstration commence une fois la planète atteinte.
+  Promise.resolve(window.atterrissage?.fini).then(() => observer.observe(stage));
 }
