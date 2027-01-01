@@ -17,7 +17,8 @@
 .note span{grid-column:2;grid-row:1}
 .villago .plateau canvas{mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000),linear-gradient(#0000,#000 5%,#000 96%,#0000);mask-composite:intersect}
 .note button{white-space:nowrap;grid-row:1;justify-self:start;border-color:var(--accent);color:var(--accent);font-size:14px}
-.note [data-capture]{justify-self:end}
+.note [data-capture]{grid-column:1;justify-self:end}
+.note [data-rejouer]{grid-column:3}
 .joue .david .parole p{min-height:5.68em;display:grid;align-content:center}
 @media(max-width:820px){
  .hero.joue{grid-template-columns:100%}
