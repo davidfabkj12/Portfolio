@@ -20,12 +20,12 @@ export function nebula(T) {
         float n=warp(d*3.0);
         float filaments=pow(smoothstep(0.45,0.65,n),2.5);
         // Color Palette: Raspberry, Indigo, Turquoise
-        vec3 raspberry=vec3(0.85,0.15,0.45);
-        vec3 indigo=vec3(0.15,0.1,0.4);
+        vec3 raspberry=vec3(0.38,0.24,0.56);
+        vec3 indigo=vec3(0.1,0.18,0.38);
         vec3 turquoise=vec3(0.05,0.6,0.7);
         vec3 nebCol=mix(indigo,raspberry,smoothstep(0.0,1.0,n));
         nebCol=mix(nebCol,turquoise,smoothstep(0.5,1.0,n)*0.6);
-        col+=nebCol*filaments*.83;
+        col+=nebCol*filaments*.67;
         // Milky Way Band (Diagonal: y + .34*x -.12)
         float mw=abs(d.y + 0.34*d.x - 0.12);
         float band=(1.-smoothstep(.02,.18,mw))*pow((1.-smoothstep(.0,.18,mw)),3.0);

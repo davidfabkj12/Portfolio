@@ -1,32 +1,29 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2242%22%20viewBox%3D%220%200%2040%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23ee3725%22%20d%3D%22M20%2043Q3%2024%203%2018a17%2017%200%201%201%2034%200Q37%2024%2020%2043%22/%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M17%208h6v7h7v6h-7v7h-6v-7h-7v-6h7z%22/%3E%3C/svg%3E">
 <title>Alerte Géo — David Fabrizi</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="nuit.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="style.css?v=map2"><link rel="stylesheet" href="nuit.css"><link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="experience.css?v=6">
+<link rel="stylesheet" href="../../assets/galaxie/voyage.css">
+<script src="../../assets/galaxie/planete-pixel.js"></script>
+<script src="../../assets/galaxie/atterrissage.js"></script>
+<script defer src="../../assets/galaxie/escales.js"></script>
 <header class="mast" id="haut"><a class="logo brand" href="#haut"><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#ee3725" d="M20 43Q3 24 3 18a17 17 0 1 1 34 0Q37 24 20 43"/><path fill="white" d="M17 8h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/></svg>Alerte Géo</a>
-<nav><a href="#histoire">Le projet</a><a href="#parcours">Simulation</a><a href="#evolution">Évolution</a><a href="#tech">Technique</a></nav>
+
+<nav class="orbits" aria-label="Planètes des projets">
+<a href="../../projets/alerte-geo/" style="--tone:#ff928b" aria-current="page"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
+<a href="../../projets/villago/" style="--tone:#77e4ce"><i aria-hidden="true"></i><span>VillaGo</span></a>
+<a href="../../projets/courrier/" style="--tone:#f6c77e"><i aria-hidden="true"></i><span>Courrier</span></a>
+<a href="../../projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
+</nav>
 <a class="return" href="../../#planete-lushisure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11.5" ry="3" transform="rotate(-30 12 12)"/></svg>Galaxie</a></header>
+
 <main><section id="projet">
 <div class="copy intro"><small class="kicker"><i></i> Lubumbashi · RD Congo</small>
 <h1>Alerte <br><span>Géo.</span></h1>
-<p>Le réseau coupe au moment du SOS. Comment l’alerte rejoint-elle les secours ?</p>
-<button data-start class="primary"><svg width="15" height="18" viewBox="0 0 15 18"><path fill="currentColor" d="M1 1L14 9 1 17Z"/></svg>Suivre un SOS</button><a class="secondary" href="#histoire">Le projet ↓</a></div>
-<section class="relay" hidden aria-label="Simulation de coupure">
-<small>Simulation · Envoi du SOS</small>
-<h2>Le réseau coupe<span>.</span></h2>
-<ol><li>Téléphone</li><li>Serveur</li><li>Secouriste</li></ol>
-<p data-result role="status"></p>
-<button data-connect></button><button data-back>Retour</button>
-</section>
-<section class="ride" hidden aria-label="Trajet simulé">
-<strong>En route · Simulation</strong><progress max="1" value="0" aria-label="Trajet"></progress>
-<button data-hold>Pause</button><button data-skip>Passer →</button></section>
-<div class="viewer" hidden>
-<img class="screen" width="1080" height="2400" alt="">
-<div class="narration"><div aria-live="polite"><span class="count"></span><small class="role"></small><h2 class="caption"></h2><p class="note"></p></div>
-<div class="strip" role="group" aria-label="Les sept écrans"></div><div class="actions"><button data-prev aria-label="Précédent">←</button><button data-next>Suivant →</button><button data-close aria-label="Fermer la visite">×</button></div>
-<p class="credit">Captures Android · Exercices distincts<br>Parcours illustré, sans envoi réel.</p></div></div>
+<p>Sans réseau, le téléphone garde le SOS et l’envoie dès la reconnexion.</p>
+<button data-start disabled class="primary"><svg width="15" height="18" viewBox="0 0 15 18"><path fill="currentColor" d="M1 1L14 9 1 17Z"/></svg>Simuler un SOS</button></div>
 <div class="map" role="group" aria-label="Illustration en relief d’un quartier fictif. Un trajet rouge relie un centre de secours au lieu du SOS.">
-<canvas width="1600" height="1240"></canvas>
+<canvas class="map-fallback" aria-hidden="true" width="1600" height="1240"></canvas>
 <svg class="pin" viewBox="0 0 110 146"><defs><linearGradient id="paint" x2=".8" y2="1"><stop stop-color="#ff6446"/><stop offset=".6" stop-color="#f22f1e"/><stop offset="1" stop-color="#ae130d"/></linearGradient></defs><path fill="url(#paint)" d="M55 144C46 126 3 87 3 55a52 52 0 1 1 104 0c0 32-42 74-52 89"/><circle cx="55" cy="55" r="32" fill="#fff"/><path fill="#ed3624" d="M49 34h12v15h15v12H61v15H49V61H34V49h15z"/></svg>
 <div class="controls">
 <button data-expand aria-label="Agrandir la carte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
@@ -38,67 +35,36 @@
 </div>
 </div></section>
 <aside><div><small>Conception</small>David Fabrizi</div><div><small>Domaine</small>Sécurité civile</div><div><small>Plateformes</small>Mobile & Web</div><div><small>Statut</small><b><i></i>Prototype en test</b></div></aside>
-<article id="histoire"><small>01 / Le projet</small><h2>« Envoyé » ne suffit pas<span>.</span></h2>
-<div class="cols"><p>À Lubumbashi, une connexion instable peut interrompre un appel à l’aide. J’ai conçu Alerte Géo autour d’une question simple. Quand le réseau tombe, que peut-on encore promettre à la personne qui vient de lancer un SOS ?</p><p>Dans Lushisûre, j’ai séparé trois confirmations. La première indique que le téléphone garde la demande. La deuxième vient du serveur. La troisième n’apparaît que lorsqu’un secouriste accepte la mission.</p></div></article>
-<article class="preuve">
+
+<article class="preuve" id="histoire">
 <div class="phones"><img loading="lazy" src="ecrans/2-ouverture2g.png" alt="Citoyenne, choix de l’urgence et bouton SOS"><img loading="lazy" src="ecrans/2-alerte.png" alt="Secouriste, proposition de mission médicale"></div>
 <div><small>Transmission · 30 essais sur deux téléphones</small><h2>210 ms<span>.</span></h2>
-<p>C’est le délai médian que j’ai mesuré entre l’envoi du SOS sur un téléphone et sa réception sur l’autre. Le temps d’arrivée des secours reste à mesurer sur le terrain.</p>
-<p>J’ai aussi coupé le réseau pendant dix secondes. Dans cette série d’essais, toutes les alertes ont été livrées après la reconnexion.</p></div></article>
-<article id="parcours"><small>02 / Simulation interactive</small><h2>Le SOS est-il reçu ?<br>Faites le test<span>.</span></h2>
-<p>Scénario fictif. Aucune position collectée, aucun SOS envoyé.</p>
-<div id="steps"></div>
-<div id="trajet" aria-hidden="true" data-step="0" style="grid-template-columns:60px 1fr 60px 1fr 60px;">
-  <div class="node">
-    <svg viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><rect x="5" y="5" width="14" height="14" rx="1"/></svg>
-    <span>Mobile</span>
-  </div>
-  <div class="link"><span class="dot"></span><span class="cut">×</span></div>
-  <div class="node">
-    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1"/><rect x="4" y="5" width="16" height="5" rx="1"/><rect x="4" y="12" width="16" height="8" rx="1"/></svg>
-    <span>Serveur</span>
-  </div>
-  <div class="link"><span class="dot"></span></div>
-  <div class="node">
-    <svg viewBox="0 0 24 24"><rect x="2" y="10" width="20" height="10" rx="1"/><rect x="5" y="6" width="14" height="8" rx="1"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M11 10v-4h2v4"/></svg>
-    <span>Secours</span>
-  </div>
-</div>
-<div aria-live="polite"><h3 id="state"></h3><div class="cols"><div><small>Citoyenne · Awa</small><p id="citizen"></p></div><div><small>Secouriste · Didier</small><p id="rescue"></p></div></div></div>
-<button class="action" id="next"></button></article>
-<article id="evolution"><small>03 / Évolution</small><h2>Du SOS aux proches<span>.</span></h2>
-<details open><summary>Le premier SOS sur Android</summary><p>Deux applications Kotlin séparent les rôles. L’une conserve l’alerte pendant une coupure. L’autre permet d’accepter ou de refuser une intervention. Les essais ont couvert la reconnexion et le redémarrage du téléphone.</p></details>
+<p>Délai médian entre l’envoi et la réception du SOS, hors temps d’intervention.</p></div></article>
+<article id="evolution"><small>Évolution</small><h2>Du SOS aux proches<span>.</span></h2>
+<details><summary>Le premier SOS sur Android</summary><p>Deux applications Kotlin séparent les rôles. L’une conserve l’alerte pendant une coupure. L’autre permet d’accepter ou de refuser une intervention. Les essais ont couvert la reconnexion et le redémarrage du téléphone.</p></details>
 <details><summary>Un socle mobile partagé</summary><p>La migration vers React Native et Expo permet de partager les règles entre Citoyenne et Secouriste. La version de test propose un exercice local sans serveur. Les essais Android ne suffisent pas à valider le comportement sur iPhone.</p></details>
 <details><summary>Les disparitions à l’échelle de la ville</summary><p>Le signalement et la consultation des disparitions ont rejoint l’application mobile. En décembre 2026, le projet a intégré la notification à l’échelle de la ville, y compris lorsque l’application est fermée.</p></details>
 <details><summary>Les proches · en développement</summary><p>Deux personnes peuvent accepter de se prévenir mutuellement. Les essais sur émulateur Android en 2G simulée ont couvert une invitation sans réseau, un retrait et une notification silencieuse côté victime en cas d’agression. Les notifications rapprochées peuvent perdre leur son sur Android. Les modifications ont été proposées pour intégration fin décembre 2026.</p></details></article>
-<article id="tech"><small>04 / Fiche technique</small><h2>Comment le SOS circule<span>.</span></h2>
+<article id="tech"><small>Fiche technique</small><details><summary>Architecture et tests</summary>
 <div class="cols"><div><h3>Sur le téléphone</h3><p>Android natif en Kotlin, puis migration vers React Native, Expo et TypeScript. Le téléphone garde la demande en attente si la connexion manque.</p></div><div><h3>Entre les appareils</h3><p>Le serveur recherche un secouriste disponible. MQTT transporte les événements en temps réel. L’application peut relire l’état de l’alerte par HTTP après une interruption.</p></div></div>
-<p>Lors des essais de décembre 2026, 267 tests de l’application et 326 tests du serveur ont réussi. Ces tests portent sur le fonctionnement du logiciel.</p></article></main>
-<footer><a href="../../simple/#faq">Tous les projets</a><a href="../villago/">VillaGo →</a> <a href="#haut">Retour en haut ↑</a></footer>
-<script src="city.js"></script><script>
-const stages=[
-['Coupure','Le SOS attend sur le téléphone','J’ai maintenu le bouton SOS. Sans réseau, ma demande reste sur mon téléphone.','Je n’ai reçu aucune demande.','Rétablir le réseau'],
-['Réception','Le serveur confirme la réception','Mon SOS a été reçu par le serveur. Personne n’a encore accepté.','Le serveur cherche un secouriste disponible. Je n’ai pas encore de proposition.','Proposer à Didier'],
-['Proposition','Didier reçoit la demande','J’attends toujours la confirmation d’un secouriste.','Je vois la proposition sur mon téléphone. Je peux accepter ou refuser.','Accepter la mission'],
-['Acceptation','Didier accepte la mission','Je vois que Didier a accepté de venir. Il n’est pas encore sur place.','J’ai confirmé ma disponibilité. Je peux suivre le trajet vers Awa.','Rejouer la simulation']]
-const byId=id=>document.getElementById(id)
-let step=0
-function show(index){
- step=index
- byId('trajet').dataset.step=index
- const [,title,first,second,action]=stages[index]
- byId('state').textContent=title
- byId('citizen').textContent=first
- byId('rescue').textContent=second
- byId('next').textContent=action+' →'
- Array.from(byId('steps').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index))
-}
-stages.forEach(([label],i)=>{
- const btn=document.createElement('button')
- btn.textContent=(i+1)+' · '+label
- btn.onclick=()=>show(i)
- byId('steps').append(btn)
-})
-byId('next').onclick=()=>show((step+1)%4)
-show(0)
-</script><script type="module" src="tour.js"></script><script type="module" src="visite.js"></script></html>
+<p>Lors des essais de décembre 2026, 267 tests de l’application et 326 tests du serveur ont réussi. Ces tests portent sur le fonctionnement du logiciel.</p></details></article></main>
+<dialog class="experience" aria-labelledby="scene-title">
+  <div class="demo-bar"><span>Simulation · Aucun envoi réel</span><button data-exit aria-label="Fermer la simulation">×</button></div>
+  <div class="demo-body">
+    <div class="visual">
+      <div class="device"><img alt="" width="1080" height="2400"><button data-phone></button></div>
+      <div class="offline" hidden><span>SOS</span><output></output></div>
+      <div class="trip" hidden></div>
+    </div>
+    <div class="brief">
+      <div class="signal" data-phase="0" aria-hidden="true"><span>Mobile</span><span>Serveur</span><span>Secours</span></div>
+      <div aria-live="polite"><h2 id="scene-title" tabindex="-1"></h2><p data-hint></p></div>
+      <progress aria-label="Trajet" max="1" value="0" hidden></progress>
+      <div class="choices"><button data-prev hidden>Annuler</button><button data-next></button>
+      <button data-hold hidden>Pause</button><button data-skip hidden>Passer</button></div>
+    </div>
+  </div>
+</dialog>
+
+<footer><a href="../../simple/#faq">Tous les projets</a> <a href="#haut">Retour en haut ↑</a></footer>
+<script src="city.js"></script><script type="module" src="tour.js?v=6"></script><script type="module" src="visite.js"></script></html>

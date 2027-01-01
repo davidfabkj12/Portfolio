@@ -32,7 +32,7 @@ export function atlas(root, items, onChoose) {
     art.appendChild(flyBtn);
 
     const link = document.createElement('a');
-    link.textContent = 'Ouvrir ↗';
+    link.textContent = 'Ouvrir →';
     link.href = item.href;
     flyBtn.setAttribute('aria-label', 'Voyager vers '+item.title);
     link.setAttribute('aria-label', 'Ouvrir le projet '+item.title);

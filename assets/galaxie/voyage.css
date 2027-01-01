@@ -1,0 +1,110 @@
+@charset "UTF-8";
+nav.orbits i { width:28px; height:28px; border-radius:50%; background:radial-gradient(circle at 30% 30%,var(--tone),color-mix(in srgb,var(--tone) 60%,#000) 70%); box-shadow:inset -4px -4px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05); position:relative; flex-shrink:0; }
+nav.orbits a:nth-child(3) i::after { content:""; position:absolute; top:50%; left:50%; width:40px; height:40px; border:3px solid var(--ring); border-radius:50%; transform:translate(-50%,-50%) rotateX(65deg) rotateZ(-15deg) scaleX(1.4); opacity:.6; filter:blur(.5px); }
+html{background:#080c1b}
+nav.orbits{
+ --ring:#ffe4a7;
+ position:relative;isolation:isolate;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ width:min(100%,600px);margin:0 auto;
+ font:500 14px/1.3 system-ui,sans-serif;
+}
+nav.orbits::before{content:"";position:absolute;top:29px;left:12.5%;right:12.5%;border-top:1px dashed #94a9da55;z-index:-1}
+nav.orbits a{
+ min-height:48px;display:flex;align-items:center;justify-content:start;flex-direction:column;
+ padding:15px 0 10px;gap:8px;color:#c2cbe0;text-decoration:none;white-space:nowrap;
+}
+nav.orbits a:is(:hover,:focus-visible,[aria-current]){color:var(--tone)}
+nav.orbits a:is(:hover,[aria-current]) i{outline:1px solid var(--tone);outline-offset:4px;box-shadow:inset -5px -5px 9px #060b20aa,0 0 24px color-mix(in srgb,var(--tone) 45%,transparent)}
+nav.orbits [aria-current] span{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+nav.orbits a:focus-visible{outline:2px solid white}
+#scene~.orbits{display:none}
+.en-vol #scene~.orbits{display:grid;position:fixed;z-index:3;inset:auto 0 0;width:min(100%,600px);background:#080c1bf2;border-radius:22px 22px 0 0;border:1px solid #ffffff21;padding-bottom:env(safe-area-inset-bottom)}
+#voile{background:radial-gradient(ellipse at center,#273655,#080c1b 80%)}
+#aide,#arriver{bottom:calc(100px + env(safe-area-inset-bottom));max-width:92vw;text-align:center}
+#fiche{max-height:calc(100dvh - 205px);background:#0a1023f5}
+#fiche .legende,#fiche dt{color:var(--accent)}
+@media(max-width:760px){
+ .en-vol:has(#fiche:not([hidden])) #scene~.orbits{display:none}
+ #fiche{max-height:49dvh}
+}
+@media(max-width:500px){
+ nav.orbits{font-size:clamp(11px,3.25vw,13px)}
+ nav.orbits a{padding-top:12px}
+ nav.orbits::before{top:26px}
+}
+@media(max-height:510px){
+ .en-vol #scene~.orbits{display:none}
+ #aide,#arriver{bottom:10px}
+ #fiche{max-height:calc(100dvh - 102px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #fiche:not([hidden]),.en-vol .orbits{animation:arrivee .48s ease-out both}
+ @keyframes arrivee{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+}
+.orbits [data-visited] i::before{
+ content:"✓";position:absolute;z-index:1;right:-6px;bottom:-3px;
+ width:15px;height:15px;line-height:15px;text-align:center;font-size:11px;
+ background:var(--tone);color:#080c1b;border-radius:50%;font-style:normal;font-weight:bold
+}
+@media(max-width:760px){
+ .en-vol #scene~.orbits{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:760px){
+ .en-vol header .simple{display:none}
+ .en-vol header .nom{display:flex}
+ .en-vol header .ouvrir-atlas{margin-left:auto}
+ .en-vol header nav{margin-left:0}
+}
+
+@media(max-width:760px){#fiche #suivant{position:static;box-shadow:none}}
+
+#accueil .orbits{margin:24px 0;width:min(44vw,490px)}
+#accueil .orbits a{font-size:15px;gap:14px}
+#accueil .orbits i{width:44px;height:44px}
+#accueil .orbits::before{top:37px}
+#accueil .orbits a:nth-child(3) i::after{width:58px;height:58px}
+#accueil #partir{background:transparent;color:#bcfff4;border:1px solid #bcfff467;min-height:48px}
+#fiche:has(article:nth-of-type(-n+4):not([hidden])){top:auto;bottom:108px}
+@media(max-width:760px){
+ #accueil .orbits{width:100%;margin:12px 0 20px}
+ #accueil .orbits a{font-size:clamp(11px,3.35vw,15px)}
+ #accueil .orbits i{width:34px;height:34px}
+ #accueil .orbits::before{top:29px}
+ #accueil .orbits a:nth-child(3) i::after{width:43px;height:43px}
+ #fiche:has(article:nth-of-type(-n+4):not([hidden])){bottom:12px}
+}
+
+/* Garde le bureau et ses raccourcis dans le même champ en paysage. */
+@media (orientation:landscape) and (max-height:610px){
+ body:has(#scene) header{padding:4px 5%}
+ #accueil{top:55%;bottom:auto;max-height:none;overflow:visible;transform:translateY(-50%);width:46%;right:auto}
+ #accueil::before{inset:-80vh auto -80vh -10vw;width:65vw;background:linear-gradient(90deg,#080718 10%,#080718de 54%,transparent)}
+ #accueil h1{font-size:min(6vw,11vh);line-height:1}
+ #accueil .surtitre{font-size:10px;margin:0 0 8px}
+ #accueil .orbits{width:100%;margin:6px 0}
+ #accueil .orbits a{font-size:clamp(10px,1.5vw,14px);padding:9px 0;gap:6px}
+ #accueil .orbits i{width:26px;height:26px}
+ #accueil .orbits::before{top:22px}
+ #accueil .orbits a:nth-child(3) i::after{width:36px;height:36px}
+ #accueil #partir{padding:0 15px}
+}
+@media (max-height:610px) and (orientation:portrait){
+ #accueil{top:auto;bottom:12px;max-height:none;overflow:visible}
+ #accueil .orbits{margin:4px 0 10px}
+}
+@media (orientation:landscape) and (max-height:510px){
+ body:not(:has(#scene)) > nav.orbits{position:absolute;top:0;left:50%;transform:translateX(-50%);width:48%;z-index:8}
+ body:not(:has(#scene)) > nav.orbits a{padding:7px 0 3px;gap:4px;font-size:12px}
+ body:not(:has(#scene)) > nav.orbits::before{top:21px}
+}
+
+/* Passage en pixels entre la galaxie et un projet (atterrissage.js). */
+.atterrissage{position:fixed;inset:0 auto auto 0;z-index:2147483647;touch-action:none}
+
+/* Ce que dit David : la même bulle dans la chambre et sur les pages projet. */
+.parole{position:relative}
+.parole>div{padding:14px 18px;background:#fff6ee;color:#1a1530;--c:4px;
+ clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.parole::before{content:"";position:absolute;left:-12px;top:45%;width:12px;height:16px;background:#fff6ee;clip-path:polygon(100% 0,100% 100%,66% 100%,66% 75%,33% 75%,33% 50%,0 50%,0 25%,66% 25%,66% 0)}
+.parole p{margin:0;text-wrap:balance;font-size:16px;line-height:1.42;font-weight:600}

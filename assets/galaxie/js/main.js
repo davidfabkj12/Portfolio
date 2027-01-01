@@ -1,5 +1,7 @@
+import { showcase } from './showcase.js';
 import {warp} from './espace.js';
 import {atlas} from './atlas.js';
+import { rencontre } from './rencontre.js';
 // Pilotage, caméra et interface.
 import * as T from 'three';
 import { personnage } from './personnage.js';
@@ -16,7 +18,7 @@ $('commandes').textContent = tactile
 const projets = LIEUX.slice(0,4).map((l,i)=>({
   title:l.nom,
   category:['Urgences · Mobile','Immobilier · Web et mobile','Archivage · Web','Intelligence artificielle'][i],
-  color:['#ff827a','#78f9d9','#ffcf78','#d2a6ff'][i],
+  color:['#ff928b', '#77e4ce', '#f6c77e', '#bda6ff'][i],
   href:document.querySelector('[data-lieu="'+l.id+'"] .action').getAttribute('href')
 }));
 const afficherAtlas = atlas($('atlas'),projets,i=>{
@@ -30,6 +32,14 @@ document.querySelectorAll('.ouvrir-atlas').forEach(btn=>btn.addEventListener('cl
   $('ouvrir-carte').setAttribute('aria-expanded','false');
   afficherAtlas();
 }));
+const routes = [...document.querySelectorAll('body > .orbits a')];
+routes.forEach((link, index) => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    voyager(LIEUX[index]);
+  });
+});
 let rendu;
 try { rendu = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); }
 catch {
@@ -40,12 +50,22 @@ catch {
 }
 
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(58, 1, .3, 2000);
-scene.add(new T.HemisphereLight('#b9a5ff', '#40204a', 1.5));
+const ciel0 = new T.HemisphereLight('#b9a5ff', '#40204a', 1.5); scene.add(ciel0);
 const soleil = new T.DirectionalLight('#ffc0a0', 2.6); soleil.position.set(-330, 160, 120); scene.add(soleil);
 const appoint = new T.DirectionalLight('#ffd9e0', 1.5); scene.add(appoint, appoint.target); // éclaire ce que la caméra regarde
 
 const vitesse = warp(T); camera.add(vitesse); scene.add(camera);
 const maison = LIEUX.find(l => l.id === 'apropos');
+const monitor = showcase(T, maison.objet, ECRAN, document.querySelectorAll('#accueil .orbits a'), [
+  'projets/alerte-geo/ecrans/2-ouverture2g.png', 'assets/images/villago.webp', null,
+  'assets/images/detecteur-ia.webp', 'projets/alerte-geo/ecrans/2-alerte.png'
+], projets.map(item => item.color));
+maison.objet.userData.portal.visible = false;
+const chezDavid = rencontre({ T, camera, canvas, piece: maison.objet, ecran: monitor, projets, calme, enChambre: () => etat.phase === 'chambre' });
+function showPortal() {
+  monitor(false);
+  maison.objet.userData.portal.visible = true;
+}
 const ciel = lointain(rendu), grains = poussiere(), joueur = new T.Group(), david = personnage();
 joueur.add(david); scene.add(ciel, spirale(), grains, rochers(LIEUX), joueur, ...LIEUX.map(l => l.objet)); joueur.visible = false;
 
@@ -97,17 +117,20 @@ addEventListener('keyup', e => touches.delete(e.code));
 let finAide;
 function aider(texte, duree = 7000) { clearTimeout(finAide); $('aide').textContent = texte; $('aide').hidden = false; finAide = setTimeout(() => { $('aide').hidden = true; }, duree); }
 $('partir').addEventListener('click', () => {
-  etat.phase = 'plongee'; $('accueil').classList.add('parti'); $('accueil').inert = true; $('partir').blur();
+  chezDavid.quitter(); showPortal(); etat.phase = 'plongee'; $('accueil').classList.add('parti'); $('accueil').inert = true; $('partir').blur();
 });
 function sortir() {
-  etat.phase = 'vol'; joueur.visible = true; maison.objet.userData.assis.visible = false; $('ouvrir-carte').hidden = false; decalX = decalY = 0;
+  etat.phase = 'vol'; joueur.visible = true; appoint.intensity = ciel0.intensity = 1.5; soleil.intensity = 2.6; maison.objet.userData.assis.visible = false; $('ouvrir-carte').hidden = false; decalX = decalY = 0;
   document.body.classList.add('en-vol');
   if(etat.destination){voyager(etat.destination); etat.destination=null; return;}
-  aider(tactile ? 'Gardez le doigt appuyé pour avancer' : 'Maintenez le clic pour avancer');
+  aider('Choisissez une planète', 3200);
 }
 
 $('arriver').onclick=()=>{if(etat.auto)voyager(etat.auto,true);};
 function voyager(lieu, direct=calme) {
+  $('aide').hidden = true;
+  if (etat.fiche === lieu) { $("fiche").focus({ preventScroll: true }); return; }
+
   if(direct){
     if(etat.fiche) fermer();
     etat.ecartee=null;
@@ -121,10 +144,14 @@ function voyager(lieu, direct=calme) {
   }
    if (etat.fiche) fermer(); etat.auto = lieu; etat.ecartee = null; deplier(false); $('aide').hidden=true; $('arriver').textContent = 'Vers '+lieu.nom+' · Passer le vol →'; }
 function ouvrir(lieu) {
+  routes.forEach((link,i) => {
+    if (LIEUX[i] === lieu) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
   etat.fiche = lieu; lieu.vu = true; $('aide').hidden = true;
   document.querySelectorAll('#fiche article').forEach(a => { a.hidden = a.dataset.lieu !== lieu.id; });
   const n = LIEUX.indexOf(lieu), suite = [...LIEUX.slice(n + 1), ...LIEUX.slice(0, n)].find(l => !l.vu);
-  $('suivant').hidden = !suite; $('suivant').onclick = () => voyager(suite); if (suite) $('suivant').textContent = `Aller à : ${suite.nom}`;
+  $('suivant').hidden = !suite; $('suivant').onclick = () => voyager(suite); if (suite) $('suivant').textContent = `Vol vers ${suite.nom} →`;
   lieu.bouton.querySelector('.vu').textContent = 'vu';
   $('fiche').style.setProperty('--accent', projets[LIEUX.indexOf(lieu)]?.color || '#adfff1');
   $('fiche').hidden = false; $('fiche').scrollTop = 0; $('fiche').focus({ preventScroll: true });
@@ -192,7 +219,7 @@ function piloter(dt) {
 const DUREE = 2.1, dansChambre = v => v.add(maison.objet.position);
 function filmerChambre(dt, t) {
   if (etat.phase === 'vol') return false;
-  const portrait = innerWidth <= 760, u = etat.plongee, s = u * u * (3 - 2 * u), recul = portrait ? 15.5 : 13.5;
+  const portrait = innerHeight >= innerWidth, u = etat.plongee, s = u * u * (3 - 2 * u), recul = (portrait ? 15.5 : 12.8 + Math.max(0, 1.65 - innerWidth / innerHeight) * 7) - chezDavid.approche();
   if (etat.phase === 'plongee') etat.plongee = calme ? 1 : Math.min(1, u + dt / DUREE);
   const bouge = calme ? 0 : 1 - s, x = bouge * (Math.sin(t * .3) * .5 + (tactile ? 0 : vise.x * .7)), y = bouge * (tactile ? 0 : -vise.y * .35);
   // Courbe qui passe au-dessus de la tête avant d'entrer dans l'écran
@@ -202,8 +229,8 @@ function filmerChambre(dt, t) {
   const cote = calme ? 1 : 1 - s;
   camera.setViewOffset(innerWidth, innerHeight, (portrait ? 0 : -.2) * cote * innerWidth, (portrait ? .22 : 0) * cote * innerHeight, innerWidth, innerHeight);
   camera.up.set(0, 1, 0); camera.lookAt(regard); camera.updateMatrixWorld();
-  ciel.position.copy(camera.position); grains.userData.suivre(camera.position); appoint.position.copy(camera.position); appoint.target.position.copy(regard);
-  $('voile').style.opacity = etat.phase === 'plongee' ? borne((u - .72) / .22, 0, 1) : 0;
+  ciel.position.copy(camera.position); grains.userData.suivre(camera.position); appoint.position.copy(camera.position); appoint.target.position.copy(regard); appoint.intensity = ciel0.intensity = 1.5 * maison.objet.userData.ambiance(); soleil.intensity = 2.6 * maison.objet.userData.ambiance();
+  $('voile').style.opacity = etat.phase === 'plongee' ? borne((u - .65) / .33, 0, 1) : 0;
   if (etat.plongee >= 1) { sortir(); if (calme) return false; }
   return true;
 }
@@ -242,7 +269,7 @@ function reperer() {
     r.hidden = false; r.classList.toggle('discret', !!l.vu && l !== guide);
     const libelle = `${l.nom}, ${Math.max(0, Math.round((l.distance - l.rayon) / 5) * 5)} m`, texte = r.lastChild, fleche = r.firstChild; if (texte.textContent !== libelle) texte.textContent = libelle;
     fleche.style.display = l.dehors ? '' : 'none'; fleche.style.transform = `rotate(${Math.atan2(y, x)}rad)`;
-    const w = r.offsetWidth, h = r.offsetHeight, px = borne((x + 1) / 2 * innerWidth - w / 2, 12, innerWidth - w - 12), py = borne((y + 1) / 2 * innerHeight - h / 2, 76, innerHeight - h - 16);
+    const w = r.offsetWidth, h = r.offsetHeight, px = borne((x + 1) / 2 * innerWidth - w / 2, 12, innerWidth - w - 12), py = borne((y + 1) / 2 * innerHeight - h / 2, 76, innerHeight - h - 106);
     // Une étiquette lointaine s'efface devant une plus proche
     if (places.some(p => px < p[0] + p[2] + 6 && p[0] < px + w + 6 && py < p[1] + p[3] + 6 && p[1] < py + h + 6)) { r.hidden = true; continue; }
     places.push([px, py, w, h]); r.style.transform = `translate(${px}px,${py}px)`;
@@ -264,20 +291,35 @@ function surveiller(dt) {
 // Retour d’une page projet, directement devant sa planète.
 const retour = LIEUX.find(l => location.hash === '#planete-' + l.id);
 if (retour) {
+  chezDavid.quitter(); showPortal();
   $('accueil').classList.add('parti');
   $('accueil').inert = true;
   sortir();
+  proche = 1; decalX = innerWidth > 760 ? .17 : 0; decalY = innerWidth <= 760 ? .24 : 0;
   joueur.position.copy(retour.position);
   joueur.position.z += retour.rayon * 2.75;
   ouvrir(retour);
   history.replaceState(null, '', location.pathname + location.search);
-}
+} else chezDavid.accueillir();
 
-let dernier = performance.now(), t = 0;
+/** Disque occupé à l'écran par la planète d'un projet : l'atterrissage part de là et y revient. */
+window.planeteAEcran = nom => {
+  const lieu = LIEUX[projets.findIndex(p => p.href.includes('/' + nom + '/'))];
+  if (!lieu || etat.phase !== 'vol') return null;
+  tmp.copy(lieu.position).project(camera);
+  const r = lieu.rayon / (camera.position.distanceTo(lieu.position) * Math.tan(camera.fov * Math.PI / 360)) * innerHeight / 2;
+  return tmp.z < 1 && Math.abs(tmp.x) < 1 && Math.abs(tmp.y) < 1 ? { x: (tmp.x + 1) / 2 * innerWidth, y: (1 - tmp.y) / 2 * innerHeight, r } : null;
+};
+
+let dernier = performance.now(), t = 0, affichees = 0;
 function boucle(maintenant) {
   const brut = (maintenant - dernier) / 1000, dt = borne(brut, 0, .05); dernier = maintenant; t += dt;
-  if ($('atlas').open) { requestAnimationFrame(boucle); return; }
-  if (etat.phase === 'vol') { piloter(dt); $('voile').style.opacity = Math.max(0, $('voile').style.opacity - dt * 1.8); }
+  if ($('atlas').open || window.atterrissage?.depart) { requestAnimationFrame(boucle); return; }
+  if (etat.phase === 'vol') {
+    piloter(dt);
+    if (!etat.fiche) {
+      for (const link of routes) if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+    } $('voile').style.opacity = Math.max(0, $('voile').style.opacity - dt * 1.4); }
   vitesse.userData.update(t, calme ? 0 : borne((etat.vitesse-12)/55,0,1));
   david.userData.animer(calme ? 0 : t, poussee);
   for (const l of LIEUX) {
@@ -285,9 +327,11 @@ function boucle(maintenant) {
     l.objet.userData.animer(calme ? 0 : t, dt, { face: pres ? Math.atan2(joueur.position.x - l.position.x, joueur.position.z - l.position.z) : null, joueur: joueur.position, depart: etat.phase !== 'vol' });
   }
   if (!filmerChambre(dt, t)) cadrer(dt, t);
+  if (etat.phase === 'chambre') chezDavid.image(dt, t);
   $('arriver').hidden = !etat.auto;
   reperer();
   rendu.render(scene, camera); if (brut < .5) surveiller(brut);
+  if (++affichees === 3) window.atterrissage?.pret();
   requestAnimationFrame(boucle);
 }
 requestAnimationFrame(boucle);

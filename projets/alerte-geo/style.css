@@ -110,7 +110,7 @@ p{font-size:17px}footer{font-size:14px}
 @media (max-width:400px){#trajet{gap:4px;padding:8px 4px}#trajet .node span{font-size:11px}#trajet .node svg{width:24px;height:24px}}
 
 
-.map .controls,.map:not(.ready) .webgl,.map.ready .pin,.map.ready canvas:first-child{display:none}
+.map .controls,.map:not(.ready) .webgl,.map.ready .pin,.map.ready canvas.map-fallback{display:none}
 .map:not(.ready) .webgl{display:block;visibility:hidden}
 .map .webgl{position:absolute;inset:0;width:100%;height:100%;mask-image:none;pointer-events:auto;cursor:grab}
 .map .webgl:active{cursor:grabbing}
@@ -122,3 +122,6 @@ p{font-size:17px}footer{font-size:14px}
 @media(min-width:761px){.map:has(.webgl){width:59%;right:-5%}#projet:has(.webgl){min-height:max(535px,41vw);max-height:740px}}
 @media(min-width:1650px){#projet:has(.webgl){min-height:740px}}
 @media(max-width:760px){.map:has(.webgl){margin:0 -6% 42px}.map.ready .controls{bottom:-25px}}
+
+.map canvas.map-fallback{display:block;width:100%;height:100%;object-fit:contain}
+.map.ready canvas.map-fallback{display:none}

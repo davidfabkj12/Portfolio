@@ -169,6 +169,7 @@ export function mount(THREE, buildCity, container) {
 try {
   mount(THREE, buildCity, document.querySelector('.map'));
   immersion(document.querySelector('.map'));
+  requestAnimationFrame(() => window.atterrissage?.pret());
 } catch (error) {
   console.warn('Illustration statique conservée', error);
 }

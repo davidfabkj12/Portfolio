@@ -34,7 +34,7 @@ function alerte(rayon, A, B, decalage) {
 export function planeteLushisure(rayon) {
   const g = new T.Group(), monde = new T.Group(), r = hasard(243), batis = [], lumieres = [];
   g.add(monde);
-  monde.add(new T.Mesh(new T.IcosahedronGeometry(rayon, 5), new T.MeshLambertMaterial({ color: '#4a2f6b', flatShading: true })));
+  monde.add(new T.Mesh(new T.IcosahedronGeometry(rayon, 5), new T.MeshLambertMaterial({ color: '#452d45', flatShading: true })));
   const N = 640, q = new T.Quaternion(), tour = new T.Quaternion();
   const reperes = versDir(.95, 2.6);
   for (let i = 0; i < N; i++) {
@@ -43,7 +43,7 @@ export function planeteLushisure(rayon) {
     if (quartier < -.75 || d.distanceTo(reperes) < .3) continue;
     q.setFromUnitVectors(HAUT, d).multiply(tour.setFromAxisAngle(HAUT, Math.floor(r() * 4) * .785));
     const h = .5 + r() * .8 + (quartier > .9 ? r() * 2.3 : 0), l = .62 + r() * .55, e = .62 + r() * .55;
-    batis.push({ p: d.clone().multiplyScalar(rayon + h / 2 - .15).toArray(), t: [l, h, e], q: q.clone(), c: ['#7a4a96', '#96509a', '#5f4690', '#b8527f'][i & 3] });
+    batis.push({ p: d.clone().multiplyScalar(rayon + h / 2 - .15).toArray(), t: [l, h, e], q: q.clone(), c: ['#b35e59', '#df8268', '#834354', '#b8527f'][i & 3] });
     for (let n = 0; n < 1 + Math.floor(h * 1.4); n++) if (r() < .75) {
       const cote = Math.floor(r() * 4), v = new T.Vector3(cote === 0 ? l / 2 : cote === 1 ? -l / 2 : (r() - .5) * l * .5, .25 + n * .52, cote === 2 ? e / 2 : cote === 3 ? -e / 2 : (r() - .5) * e * .5);
       lumieres.push({ p: v.applyQuaternion(q).addScaledVector(d, rayon - .1).toArray(), t: [.3, .34, .3], q: q.clone(), c: r() < .82 ? '#ffc58a' : '#adfff1' });
@@ -57,7 +57,7 @@ export function planeteLushisure(rayon) {
   monde.add(cubes(batis), cubes(lumieres, true));
   const alertes = [[.42, -.62, .5, .62, 0], [-.3, 1.75, .15, 2.55, 2.7], [.1, 3.6, -.25, 4.4, 5.2]].map(([a, b, c, d, t]) => alerte(rayon, versDir(a, b), versDir(c, d), t));
   monde.add(...alertes);
-  g.add(new T.Mesh(new T.SphereGeometry(rayon * 1.2, 24, 16), new T.MeshBasicMaterial({ color: '#ff5a8a', transparent: true, opacity: .09, side: T.BackSide, depthWrite: false })));
+  g.add(new T.Mesh(new T.SphereGeometry(rayon * 1.2, 24, 16), new T.MeshBasicMaterial({ color: '#ff866c', transparent: true, opacity: .09, side: T.BackSide, depthWrite: false })));
   // De loin la planète tourne ; de près elle présente l'alerte au visiteur.
   g.userData.animer = (t, dt, { face }) => {
     if (face === null) monde.rotation.y += dt * .05;

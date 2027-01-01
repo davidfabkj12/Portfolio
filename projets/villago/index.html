@@ -3,21 +3,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VillaGo — David Mpungu Fabrizi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0c1a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ff9d8a' d='M2 1h4v1h1v2H1V2h1z'/%3E%3Cpath fill='%23ff5a6e' d='M1 5h6v1H1zM2 7h4v1H2z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../planetes.css">
+<link rel="stylesheet" href="../../assets/galaxie/voyage.css">
+<script src="../../assets/galaxie/planete-pixel.js"></script>
+<script src="../../assets/galaxie/atterrissage.js"></script>
+<script defer src="../../assets/galaxie/escales.js"></script>
+<link rel="modulepreload" href="../../assets/galaxie/lib/three.module.min.js">
+<link rel="modulepreload" href="../viewer.js">
+<link rel="modulepreload" href="../preview.js">
+<link rel="modulepreload" href="../detail.js">
+<link rel="modulepreload" href="../villa.js">
 <body class="villago">
-<header><a href="../../#planete-villago">← Galaxie</a><a href="../../simple/#faq">Tous les projets</a></header>
-<main>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a href="../../#planete-villago">← Galaxie</a><a href="../../simple/">Version simple</a></header>
+<nav class="orbits" aria-label="Planètes des projets">
+<a href="../../projets/alerte-geo/" style="--tone:#ff928b"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
+<a href="../../projets/villago/" style="--tone:#77e4ce" aria-current="page"><i aria-hidden="true"></i><span>VillaGo</span></a>
+<a href="../../projets/courrier/" style="--tone:#f6c77e"><i aria-hidden="true"></i><span>Courrier</span></a>
+<a href="../../projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
+</nav>
+<main id="contenu">
 <div class="hero">
-<div><small>Planète 02 / 04 · Habitat · Web & mobile</small>
-<h1>VillaGo</h1><strong>Trouver un logement et suivre sa demande de visite au même endroit.</strong>
-<p>Je pilote la partie technique de VillaGo. Les propriétaires et les agences publient leurs offres. Les locataires retrouvent leur dossier sur le web et sur mobile. Le lancement est en préparation.</p></div>
-<figure><img src="../../assets/images/villago.webp" alt="Fiche de location d’une villa dans VillaGo"></figure>
+<div>
+<h1>VillaGo</h1><strong>De l’annonce à la visite.</strong>
+<div class="david"><i aria-hidden="true"></i><div class="parole"><div><p>Je pilote le développement web et mobile. Lancement en préparation.</p></div></div></div></div>
+<div class="stage" data-model="villa" data-eye="9 8 13" data-frame="14 12">
+<div class="model"><canvas role="img" tabindex="0" aria-label="Villa avec piscine en 3D. Utilisez les flèches gauche et droite pour la faire tourner. Entrée pour avancer."></canvas></div>
+<div class="fallback"><figure><img width="506" height="900" src="../../assets/images/villago.webp" alt="Fiche de location d’une villa dans VillaGo"></figure></div>
+<div class="controls" role="group" aria-label="Vues de la maquette"><button data-view="0">Villa</button><button data-view="1">Étage</button><button data-view="2">Toiture</button></div>
+<div class="playback"><button data-preview>Rejouer</button><button data-switch>Voir le résultat</button></div>
+
 </div>
-<div class="steps"><section><small>01</small><h2>Publier</h2><p>Le propriétaire ou l’agence met le logement en ligne.</p></section>
-<section><small>02</small><h2>Choisir</h2><p>Le locataire consulte la fiche et demande une visite du bien.</p></section>
-<section><small>03</small><h2>Suivre</h2><p>Le locataire retrouve sa demande dans son dossier et en consulte l’avancement.</p></section>
 </div>
-<p class="stack">Django REST · Channels · React · React Native · Docker</p>
+<div class="story" id="etude">
+<div><h2>Technologies</h2><ul class="outils"><li>Django REST</li><li>Channels</li><li>React</li><li>React Native</li><li>Docker</li></ul></div></div>
 </main>
 <footer>David Mpungu Fabrizi <a href="../courrier/">Suivi du courrier →</a></footer>
+<script type="module" src="../visite.js"></script>
 </body></html>

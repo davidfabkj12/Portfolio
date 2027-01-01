@@ -163,7 +163,7 @@ header{height:84px}
 .map .webgl{mask-image:linear-gradient(90deg,transparent 0%,#0004 25%,#000 48%),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
 .map:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 31%,#060d1b99 85%,#060d1b);pointer-events:none}
 .map:not(.ready){display:flex;align-items:center}
-.map:not(.ready) canvas:first-child{filter:brightness(.55);opacity:.65}
+.map:not(.ready) canvas.map-fallback{filter:brightness(.55);opacity:.65}
 .map.ready .controls{left:auto;right:9%;transform:none;bottom:6%;background:#0b182dda;border:1px solid #ffffff30;color:white;backdrop-filter:blur(10px)}
 .controls strong,.copy small,article>small,.preuve small{color:#80e6e5}
 .controls button:hover{background:#273753}
