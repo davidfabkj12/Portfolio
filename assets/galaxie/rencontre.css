@@ -8,15 +8,6 @@ header .simple{display:inline-flex;align-items:center}
 #objets,#bulle{visibility:hidden}
 .chez-david :is(#objets,#bulle){visibility:visible}
 
-.objet{position:fixed;left:0;top:0;width:48px;height:48px;padding:0;border:0;background:none;color:#16142a}
-.objet::before,.objet::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#adfff1;box-shadow:0 0 0 3px #0b0a1acc}
-.objet::after{background:none;box-shadow:none;border:2px solid #adfff1;opacity:0}
-.objet span{position:absolute;left:38px;top:50%;translate:0 -50%;padding:7px 12px;white-space:nowrap;font-size:14px;font-weight:600;background:#adfff1;visibility:hidden}
-.objet.gauche span{left:auto;right:38px}
-.objet:is(:hover,:focus-visible,.vise){z-index:1}
-.objet:is(:hover,:focus-visible,.vise) span{visibility:visible}
-.objet:is(:hover,:focus-visible,.vise)::before{background:#fff}
-.objet.vu::before{opacity:.5}
 /* « … » : il a quelque chose à dire. Caché tant qu'il parle. */
 .objet[data-objet=david]::before{width:30px;height:20px;margin:-10px -15px;background:radial-gradient(circle,#1a1530 2px,transparent 2.5px) 50%/8px 8px repeat-x,#fff6ee;background-size:8px 20px,auto;background-position:3px 0,0 0;background-clip:content-box,border-box;padding:0 3px;clip-path:polygon(0 0,100% 0,100% 80%,60% 80%,50% 100%,40% 80%,0 80%);box-shadow:none;opacity:1}
 .objet[data-objet=david]::after{display:none}
@@ -34,11 +25,9 @@ header .simple{display:inline-flex;align-items:center}
 .lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media(prefers-reduced-motion:no-preference){
- .objet:not(.vu)::after{animation:appel 2.6s cubic-bezier(.2,.7,.3,1) infinite}
  [data-objet=reseau]::after{animation-delay:.5s}[data-objet=fenetre]::after{animation-delay:.9s}[data-objet=lampe]::after{animation-delay:1.3s}[data-objet=robot]::after{animation-delay:1.7s}
  .objet[data-objet=david]::before{animation:parole 1.8s steps(3) infinite alternate}
  @keyframes parole{to{translate:0 -6px}}
- @keyframes appel{0%{opacity:.9;scale:1}45%,100%{opacity:0;scale:3.6}}
  #bulle:not([hidden])>div{animation:bulle .22s steps(4)}
  @keyframes bulle{from{opacity:0;translate:0 8px}}
 }

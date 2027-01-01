@@ -108,3 +108,20 @@ nav.orbits a:focus-visible{outline:2px solid white}
  clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 .parole::before{content:"";position:absolute;left:-12px;top:45%;width:12px;height:16px;background:#fff6ee;clip-path:polygon(100% 0,100% 100%,66% 100%,66% 75%,33% 75%,33% 50%,0 50%,0 25%,66% 25%,66% 0)}
 .parole p{margin:0;text-wrap:balance;font-size:16px;line-height:1.42;font-weight:600}
+
+/* Repère posé sur un objet à toucher : chambre et guichet. */
+.objet{position:fixed;left:0;top:0;width:48px;height:48px;padding:0;border:0;background:none;color:#16142a}
+.objet::before,.objet::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#adfff1;box-shadow:0 0 0 3px #0b0a1acc}
+.objet::after{background:none;box-shadow:none;border:2px solid #adfff1;opacity:0}
+.objet span{position:absolute;left:38px;top:50%;translate:0 -50%;padding:7px 12px;white-space:nowrap;font-size:14px;font-weight:600;background:#adfff1;visibility:hidden}
+.objet.gauche span{left:auto;right:38px}
+.objet:is(:hover,:focus-visible,.vise){z-index:1}
+.objet:is(:hover,:focus-visible,.vise) span{visibility:visible}
+.objet:is(:hover,:focus-visible,.vise)::before{background:#fff}
+.objet.vu::before{opacity:.5}
+.objet.nomme span{visibility:visible;left:50%;top:36px;translate:-50% 0}
+.objet.dessus span{top:auto;bottom:36px}
+@media(prefers-reduced-motion:no-preference){
+ .objet:not(.vu)::after{animation:appel 2.6s cubic-bezier(.2,.7,.3,1) infinite}
+ @keyframes appel{0%{opacity:.9;scale:1}45%,100%{opacity:0;scale:3.6}}
+}
