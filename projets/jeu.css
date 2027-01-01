@@ -8,7 +8,7 @@
 .cibles span{font:600 14px/1.5 Sora,system-ui,sans-serif}
 .jeu .fallback{visibility:visible}
 .jeu.ready .fallback{display:none}
-.jeu:not(.ready) :is(.suivi,.cibles){display:none}
+.jeu:not(.ready) :is(.suivi,.cibles,.note){display:none}
 .suivi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:560px;margin:10px auto 0;padding:0;list-style:none;font-size:14px;color:#c0cadf}
 .suivi li{padding-top:9px;border-top:4px solid #ffffff2e;text-align:center}
 .suivi .fait{border-color:var(--accent);color:var(--accent)}
