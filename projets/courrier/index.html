@@ -4,20 +4,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suivi du courrier — David Mpungu Fabrizi</title>
 <link rel="stylesheet" href="../planetes.css">
+<link rel="stylesheet" href="../../assets/galaxie/voyage.css">
+<script defer src="../../assets/galaxie/escales.js"></script>
 <body class="courrier">
-<header><a href="../../#planete-courrier">← Galaxie</a><a href="../../simple/#faq">Tous les projets</a></header>
-<main>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a href="../../#planete-courrier">← Galaxie</a><a href="../../simple/">Version simple</a></header>
+<nav class="orbits" aria-label="Planètes des projets">
+<a href="../../projets/alerte-geo/" style="--tone:#ff928b"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
+<a href="../../projets/villago/" style="--tone:#77e4ce"><i aria-hidden="true"></i><span>VillaGo</span></a>
+<a href="../../projets/courrier/" style="--tone:#f6c77e" aria-current="page"><i aria-hidden="true"></i><span>Courrier</span></a>
+<a href="../../projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
+</nav>
+<main id="contenu">
 <div class="hero">
-<div><small>Planète 03 / 04 · Secrétariat · Application livrée</small>
-<h1>Suivi du courrier</h1><strong>Retrouver un courrier, son service et son état, du dépôt à l’archive.</strong>
-<p>Le secrétariat tenait un registre manuel. J’ai observé le circuit des documents, modélisé les données puis livré une application avec des droits distincts pour la saisie et la consultation.</p></div>
-<figure><div class="paper"><small>Registre / Exemple fictif</small><strong>N° 0042</strong><hr>Service administratif<hr>Demande de document<hr><em>Archivé</em></div></figure>
+<div>
+<h1>Suivi du courrier</h1><strong>Du dépôt aux archives.</strong>
+<a class="more" href="#etude">En coulisses ↓</a></div>
+<div class="stage" data-model="mail" data-eye="8 7 14" data-frame="10 9">
+<div class="model"><canvas role="img" tabindex="0" aria-label="Classeur à tiroirs en 3D. Utilisez les flèches gauche et droite pour la faire tourner. Entrée pour avancer."></canvas></div>
+<div class="fallback"><figure><div class="paper"><small>Registre / Exemple fictif</small><strong>N° 0042</strong><hr>Service administratif<hr>Demande de document<hr><em>Archivé</em></div></figure></div>
+<div class="controls" role="group" aria-label="Vues de la maquette"><button data-view="0">Réception</button><button data-view="1">Classement</button><button data-view="2">Archive</button></div>
+<div class="playback"><button data-preview>Rejouer</button><button data-switch>Voir le résultat</button></div>
+
 </div>
-<div class="steps"><section><small>01</small><h2>Enregistrer</h2><p>À la saisie, le système attribue un numéro au courrier pour le retrouver sans feuilleter le registre.</p></section>
-<section><small>02</small><h2>Transmettre</h2><p>Le classement par département permet de suivre le dossier. Le système envoie des notifications par e-mail et SMS.</p></section>
-<section><small>03</small><h2>Archiver</h2><p>Une fois traité, le dossier rejoint les archives. Les procédures stockées SQL Server gèrent les accès aux données.</p></section>
 </div>
-<p class="stack">Django · htmx · Bootstrap 5 · SQL Server 2016 · Docker</p>
+<div class="story" id="etude">
+<div><h2>Dossier 0042</h2><p>J’ai remplacé le registre papier par un suivi par service, avec notifications par SMS et e-mail.</p><details><summary>Technologies</summary><p>Django · htmx · Bootstrap 5 · SQL Server 2016 · Docker</p></details></div></div>
 </main>
 <footer>David Mpungu Fabrizi <a href="../vision/">IA et vision →</a></footer>
+<script type="module" src="../visite.js"></script>
 </body></html>

@@ -22,6 +22,7 @@ export function chambre() {
   orrery.position.z += .02;
   orrery.scale.z = .44;
   g.add(orrery);
+  g.userData.portal = orrery;
   // Fenêtre : la ville la nuit derrière un store
   m.push(k(1.2, 4.9, -5.88, 8.4, 5.2, .12, '#10162f'));
   for (let i = 0; i < 90; i++) { const b = r() * 8 - 2.8, h = r(); l.push(k(b, 2.7 + h * h * 3.4, -5.8, .1 + r() * .22, .1, .04, ['#7fb7d6', '#adfff1', '#ff9d8a', '#ffd2b0', '#4d6fa8'][Math.floor(r() * 5)])); }

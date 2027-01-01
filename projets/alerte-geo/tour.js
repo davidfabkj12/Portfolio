@@ -1,172 +1,97 @@
-import { relay, passage } from './transitions.js';
-export function tour(container, frames, onStep) {
-  if (!container || !Array.isArray(frames) || !frames.length) return;
+import { countdown } from './countdown.js';
+import { passage } from './transitions.js?v=5';
 
-  // --- DOM refs ---
-  const startBtn = container.querySelector('[data-start]');
-  const intro = container.querySelector('.intro');
-  const viewer = container.querySelector('.viewer');
-  const screen = viewer?.querySelector('.screen');
-  const captionEl = viewer?.querySelector('.caption');
-  const roleEl = viewer?.querySelector('.role');
-  const countEl = viewer?.querySelector('.count');
-  const prevBtn = viewer?.querySelector('[data-prev]');
-  const nextBtn = viewer?.querySelector('[data-next]');
-  const closeBtn = viewer?.querySelector('[data-close]');
-  if (!startBtn || !intro || !viewer || !screen || !captionEl || !roleEl || !countEl || !prevBtn || !nextBtn || !closeBtn) {
-    console.warn('[tour] Missing required DOM elements');
-    return;
-  }
-
-  // --- State ---
-  let index = 0;
-  let isOpen = false;
-  let lastFocused = null;
-  const total = frames.length;
-  const fmt = n => String(n).padStart(2, '0');
-
-  // --- Helpers ---
-  const highlight = reel(viewer, frames, i => {
-    index = i;
-    updateUI();
-  });
-  const relayPanel = container.querySelector('.relay');
-  const ridePanel = container.querySelector('.ride');
-  const resume = i => {
-    container.classList.remove('driving');
-    viewer.hidden = false;
-    index = i;
-    updateUI();
-    nextBtn.focus();
-  };
-  const network = relay(relayPanel, () => resume(2));
-  relayPanel.querySelector('[data-back]').onclick = () => {
-    network.close();
-    resume(1);
-  };
-  const journey = passage(ridePanel, value => {
-    map.dispatchEvent(new CustomEvent('travel', {
-      detail: value
-    }));
-  }, () => resume(4));
-  const updateUI = () => {
-    const frame = frames[index];
-    highlight(index);
-    screen.src = frame.src;
-    screen.alt = frame.alt || '';
-    roleEl.textContent = frame.role || '';
-    captionEl.textContent = frame.title || '';
-    countEl.textContent = `${fmt(index + 1)} / ${fmt(total)}`;
-    prevBtn.disabled = index === 0;
-    nextBtn.textContent = ['Lancer le SOS', 'Simuler la coupure', 'Accepter', 'Suivre le trajet', 'Rétablir le réseau', 'Terminer', 'Rejouer ↻'][index];
-    onStep?.(index);
-  };
-  const open = () => {
-    lastFocused = document.activeElement;
-    intro.hidden = true;
-    viewer.hidden = false;
-    container.classList.add('touring');
-    isOpen = true;
-    index = 0;
-    updateUI();
-    nextBtn.focus();
-    container.addEventListener('keydown', onKeyDown);
-  };
-  const close = () => {
-    viewer.hidden = true;
-    intro.hidden = false;
-    container.classList.remove('touring');
-    network.close();
-    journey.stop();
-    container.classList.remove('driving');
-    isOpen = false;
-    onStep?.(-1);
-    container.removeEventListener('keydown', onKeyDown);
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus();
-    } else {
-      startBtn.focus();
-    }
-  };
-  const go = delta => {
-    if (!isOpen) return;
-    if (delta > 0 && index === 1) {
-      viewer.hidden = true;
-      network.open();
-      relayPanel.querySelector('[data-connect]').focus();
-      return;
-    }
-    if (delta > 0 && index === 3 && map.classList.contains('ready') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      viewer.hidden = true;
-      container.classList.add('driving');
-      journey.start();
-      ridePanel.querySelector('[data-hold]').focus();
-      return;
-    }
-    if (delta > 0 && index === total - 1) {
-      index = 0;
-    } else if (delta < 0 && index === 0) {
-      return;
-    } else {
-      index = Math.max(0, Math.min(total - 1, index + delta));
-    }
-    updateUI();
-  };
-
-  // --- Events ---
-  const onKeyDown = e => {
-    if (!isOpen) return;
-    if (e.key === 'Escape') {
-      close();
-      return;
-    }
-    if (viewer.hidden || !viewer.contains(e.target)) return;
-    if (e.key === 'ArrowRight') {
-      go(1);
-      return;
-    }
-    if (e.key === 'ArrowLeft') {
-      go(-1);
-      return;
-    }
-  };
-  startBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  prevBtn.addEventListener('click', () => go(-1));
-  nextBtn.addEventListener('click', () => go(1));
-}
-const frames = [['2-ouverture2g', 'Citoyenne', 'Choisir le type d’urgence', 'La position est trouvée. Le bouton SOS reste accessible sous les quatre types d’incident.'], ['3-depart', 'Citoyenne', 'Trois secondes pour annuler', 'Le compte à rebours permet d’interrompre l’envoi ou de le déclencher immédiatement.'], ['2-alerte', 'Secouriste', 'Une mission à 1,1 km', 'Le secouriste voit la distance et les précisions avant de décider s’il intervient.'], ['4-mission', 'Secouriste', 'La mission est acceptée', 'La fiche propose l’itinéraire et le bouton « Je pars ». Le départ reste à confirmer.'], ['6-coupure', 'Secouriste', 'Sur place, sans réseau', 'Le téléphone garde la confirmation d’arrivée jusqu’au retour du réseau.'], ['7-place', 'Secouriste', 'Réseau rétabli', 'La fiche affiche « Sur place ». Un rapport sera demandé pour terminer la mission.'], ['10-fini', 'Secouriste', 'Le rapport est reçu', 'L’application confirme la fin de la mission et propose de revenir à l’accueil.']].map(([file, role, title, alt]) => ({
-  src: 'ecrans/' + file + '.png',
-  role,
-  title,
-  alt
-}));
+const dialog = document.querySelector('.experience');
+const get = selector => dialog.querySelector(selector);
 const map = document.querySelector('.map');
-tour(document.querySelector('#projet'), frames, index => {
-  map.dataset.frame = index;
-  map.dispatchEvent(new Event('viewchange'));
-  if (index >= 0) document.querySelector('.note').textContent = frames[index].alt;
-});
-export function reel(viewer, frames, goTo) {
-  const strip = viewer.querySelector('.strip');
-  const buttons = [];
-  frames.forEach((frame, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'still';
-    btn.setAttribute('aria-label', `${i + 1} ${frame.role} ${frame.title}`);
-    btn.addEventListener('click', () => goTo(i));
-    const img = document.createElement('img');
-    img.src = frame.src;
-    img.alt = frame.alt;
-    img.loading = 'lazy';
-    btn.appendChild(img);
-    strip.appendChild(btn);
-    buttons.push(btn);
-  });
-  return index => {
-    buttons.forEach((btn, i) => {
-      btn.setAttribute('aria-current', i === index ? 'step' : 'false');
-    });
-  };
+const origin = document.createComment('emplacement de la carte');
+map.before(origin);
+const phone = get('[data-phone]');
+const image = get('.device img');
+const next = get('[data-next]');
+const prev = get('[data-prev]');
+const hold = get('[data-hold]');
+const trip = get('.trip');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Le signal distingue la mise en attente, la réception serveur et la remise aux secours.
+const scenes = {
+  start: [0, 0, '2-ouverture2g', 'Urgence médicale', 'Appuyez sur SOS sur le téléphone.', 'SOS', 'count'],
+  count: [0, 0, null, 'Envoi dans…', '', null, 'offline'],
+  offline: [0, 1, null, 'Réseau coupé', 'Le SOS reste sur le téléphone.', 'Rétablir le réseau', 'server'],
+  server: [1, 1, null, 'SOS reçu', 'Le serveur cherche un secouriste.', null, 'alert'],
+  alert: [2, 2, '2-alerte', 'À vous d’intervenir', 'Acceptez la mission avec « J’y vais ».', 'J’y vais', 'accepted'],
+  accepted: [2, 3, '4-mission', 'Mission acceptée', 'Appuyez sur « Je pars » pour suivre l’ambulance.', 'Je pars', 'ride'],
+  ride: [2, 3, null, 'En route', ''],
+  arrived: [2, 4, '6-coupure', 'Sur place, hors ligne', 'La confirmation d’arrivée attend le réseau.', 'Rétablir le réseau', 'online'],
+  online: [2, 5, '7-place', 'Arrivée confirmée', 'Appuyez sur « Terminer » pour envoyer le rapport simulé.', 'Terminer', 'done'],
+  done: [2, 6, '10-fini', 'Rapport reçu', 'La mission est terminée.', 'Rejouer', 'start']
+};
+let delivery;
+let state;
+const timer = countdown(get('output'), () => show('offline'));
+const journey = passage(dialog, progress => {
+  map.dispatchEvent(new CustomEvent('travel', { detail: progress }));
+}, () => show('arrived'));
+function restoreMap() {
+  if (trip.contains(map)) origin.after(map);
 }
+function show(id) {
+  if (!dialog.open) return;
+  clearTimeout(delivery);
+  timer.stop();
+  if (state === 'ride') journey.stop();
+  if (id === 'ride' && (!map.classList.contains('ready') || reduced.matches)) id = 'arrived';
+  state = id;
+  const [phase, frame, file, title, hint, action] = scenes[id];
+  const driving = id === 'ride';
+  dialog.dataset.state = id;
+  get('.signal').dataset.phase = phase;
+  get('.signal').hidden = !['start','count','offline','server','alert'].includes(id);
+  get('#scene-title').textContent = title;
+  get('[data-hint]').textContent = hint;
+  image.parentElement.hidden = !file;
+  const onPhone = ['start','alert','accepted','online'].includes(id);
+  phone.hidden = !onPhone;
+  if (file) {
+    image.src = 'ecrans/' + file + '.png';
+    image.alt = title;
+    phone.setAttribute('aria-label', action);
+  }
+  trip.hidden = !driving;
+  get('.offline').hidden = !!file || driving;
+  get('output').textContent = id === 'server' ? '✓' : id === 'offline' ? 'En attente' : '';
+  prev.hidden = id !== 'count';
+  next.hidden = onPhone || !action;
+  next.textContent = action || '';
+  for (const el of [hold,get('[data-skip]'),get('progress')]) el.hidden = !driving;
+  if (driving) trip.append(map);
+  else restoreMap();
+  map.dataset.frame = frame;
+  map.dispatchEvent(new Event('viewchange'));
+  if (id === 'count') timer.start();
+  if (driving) journey.start();
+  if (id === 'server') delivery = setTimeout(() => show('alert'), 1700);
+  const target = driving ? hold : onPhone ? phone : !prev.hidden ? prev : action ? next : get('#scene-title');
+  target.focus({preventScroll:true});
+}
+function openTour() {
+  if (dialog.open) return;
+  dialog.showModal();
+  show('start');
+}
+document.querySelector('[data-start]').onclick = openTour;
+document.querySelector('[data-start]').disabled = false;
+
+get('[data-exit]').onclick = () => dialog.close();
+dialog.addEventListener('close', () => {
+  clearTimeout(delivery);
+  timer.stop();
+  journey.stop();
+  restoreMap();
+  map.dataset.frame = -1;
+  map.dispatchEvent(new Event('viewchange'));
+});
+phone.onclick = next.onclick = () => show(scenes[state][6]);
+prev.onclick = () => show('start');
+if (location.hash === '#parcours') openTour();

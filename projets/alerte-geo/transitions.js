@@ -1,52 +1,3 @@
-export function relay(root, onReady) {
-  const btn = root.querySelector('[data-connect]');
-  const res = root.querySelector('[data-result]');
-  const steps = [...root.querySelectorAll('ol li')];
-  const labels = [{
-    btn: 'Rétablir le réseau',
-    res: 'Le SOS reste sur ce téléphone. Personne ne l’a encore reçu.'
-  }, {
-    btn: 'Transmettre la demande',
-    res: 'Le serveur confirme la réception. Aucun secouriste n’a encore accepté.'
-  }, {
-    btn: 'Voir la proposition',
-    res: 'Le secouriste reçoit une proposition. Il peut encore la refuser.'
-  }];
-  let stage = 0;
-  function render() {
-    root.dataset.stage = stage;
-    root.querySelector('h2').firstChild.nodeValue = ['Le réseau coupe', 'Le SOS est reçu', 'La demande arrive'][stage];
-    steps.forEach((li, i) => {
-      li.dataset.reached = i <= stage;
-      if (i === stage) li.setAttribute('aria-current', 'step');else li.removeAttribute('aria-current');
-    });
-    if (stage < 3) {
-      btn.textContent = labels[stage].btn;
-      res.textContent = labels[stage].res;
-    }
-  }
-  function next() {
-    if (++stage === 3) {
-      close();
-      onReady();
-      return;
-    }
-    render();
-  }
-  function open() {
-    stage = 0;
-    root.hidden = false;
-    render();
-  }
-  function close() {
-    root.hidden = true;
-  }
-  btn.onclick = next;
-  return {
-    open,
-    close
-  };
-}
 export function passage(root, paint, done) {
   const progress = root.querySelector('progress');
   const holdBtn = root.querySelector('[data-hold]');
@@ -72,17 +23,16 @@ export function passage(root, paint, done) {
     cleanup();
     progress.value = 1;
     paint(1);
-    root.hidden = true;
     done();
   };
   const tick = now => {
     if (!running) return;
-    if (!held && !document.hidden) elapsed += Math.max(0, Math.min(100, now - last));
+    if (!held && !document.hidden) elapsed += Math.max(0, now - last);
     last = now;
     const p = Math.min(elapsed / 5600, 1);
     const eased = easing(p);
     progress.value = eased;
-    paint(eased);
+    if (!held) paint(eased);
     if (p >= 1) finish();else raf = requestAnimationFrame(tick);
   };
   visHandler = () => {
@@ -99,7 +49,6 @@ export function passage(root, paint, done) {
     cleanup();
     running = true;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
-    root.hidden = false;
     progress.value = 0;
     paint(0);
     holdBtn.textContent = 'Pause';
@@ -112,7 +61,6 @@ export function passage(root, paint, done) {
   };
   const stop = () => {
     cleanup();
-    root.hidden = true;
   };
   const toggle = () => holdHandler();
   return {

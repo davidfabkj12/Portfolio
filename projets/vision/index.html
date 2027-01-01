@@ -4,19 +4,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA et vision — David Mpungu Fabrizi</title>
 <link rel="stylesheet" href="../planetes.css">
+<link rel="stylesheet" href="../../assets/galaxie/voyage.css">
+<script defer src="../../assets/galaxie/escales.js"></script>
 <body class="vision">
-<header><a href="../../#planete-vision">← Galaxie</a><a href="../../simple/#faq">Tous les projets</a></header>
-<main>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a href="../../#planete-vision">← Galaxie</a><a href="../../simple/">Version simple</a></header>
+<nav class="orbits" aria-label="Planètes des projets">
+<a href="../../projets/alerte-geo/" style="--tone:#ff928b"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
+<a href="../../projets/villago/" style="--tone:#77e4ce"><i aria-hidden="true"></i><span>VillaGo</span></a>
+<a href="../../projets/courrier/" style="--tone:#f6c77e"><i aria-hidden="true"></i><span>Courrier</span></a>
+<a href="../../projets/vision/" style="--tone:#bda6ff" aria-current="page"><i aria-hidden="true"></i><span>Vision</span></a>
+</nav>
+<main id="contenu">
 <div class="hero">
-<div><small>Planète 04 / 04 · Vision artificielle · Python</small>
-<h1>IA et vision</h1><strong>Une image à classer, des objets à suivre.</strong>
-<p>J’ai commencé par un réseau de neurones convolutif qui distingue une photo d’une image générée par IA. Dans un second projet, j’ai utilisé une caméra ordinaire pour reconnaître et suivre des objets en mouvement.</p></div>
-<figure><img src="../../assets/images/detecteur-ia.webp" alt="Interface web du détecteur d’images générées"></figure>
+<div>
+<h1>IA et vision</h1><strong>Classer une image. Suivre un objet.</strong>
+<a class="more" href="#etude">En coulisses ↓</a></div>
+<div class="stage" data-model="optics" data-eye="9 4 14" data-frame="18 12">
+<div class="model"><canvas role="img" tabindex="0" aria-label="Objectif photo en 3D. Utilisez les flèches gauche et droite pour la faire tourner. Entrée pour avancer."></canvas></div>
+<div class="fallback"><figure><img width="900" height="454" src="../../assets/images/detecteur-ia.webp" alt="Interface web du détecteur d’images générées"></figure></div>
+<div class="controls" role="group" aria-label="Vues de la maquette"><button data-view="0">Objectif</button><button data-view="1">Diaphragme</button><button data-view="2">Éclaté</button></div>
+<div class="playback"><button data-preview>Rejouer</button><button data-switch>Voir le résultat</button></div>
+
 </div>
-<div class="steps"><section><small>01</small><h2>Image fixe</h2><p>Une application Flask présente la prédiction du modèle entraîné avec Keras. Cette estimation ne suffit pas à prouver l’origine d’une image. <a href="https://github.com/davidfabkj12/projet-IA">Code du détecteur ↗</a></p></section>
-<section><small>02</small><h2>Vidéo en direct</h2><p>OpenCV lit le flux vidéo et YOLO localise les objets dans les images successives. <a href="https://github.com/davidfabkj12/vision">Code de la reconnaissance ↗</a></p></section>
 </div>
-<p class="stack">TensorFlow · Keras · Flask · Python · OpenCV · YOLO</p>
+<div class="story" id="etude">
+<div><h2>Détection d’images IA</h2><p>Photo ou image générée ? Le modèle donne une estimation.</p><a href="https://github.com/davidfabkj12/projet-IA">Code du détecteur ↗</a> <a href="https://github.com/davidfabkj12/vision">Code de la reconnaissance ↗</a><details><summary>Technologies</summary><p>TensorFlow · Keras · Flask · Python · OpenCV · YOLO</p></details></div></div>
 </main>
 <footer>David Mpungu Fabrizi <a href="../alerte-geo/">Alerte Géo →</a></footer>
+<script type="module" src="../visite.js"></script>
 </body></html>

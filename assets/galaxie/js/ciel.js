@@ -51,7 +51,7 @@ export function spirale() {
   for (let i = 0; i < 3900; i++) {
     const s = r() ** .7, bras = i % 3, a = bras * 2.094 + s * 5.6 + (r() + r() - 1) * .55, R = 18 + s * 430;
     p.push(Math.cos(a) * R, (r() + r() - 1) * (26 * (1 - s) + 5), Math.sin(a) * R);
-    c.set(s < .22 ? '#ffd2b0' : s < .6 ? '#ff6f86' : '#7a5bd0').lerp(d.set('#adfff1'), r() < .1 ? .8 : 0).multiplyScalar(.35 + r() * .6); q.push(c.r, c.g, c.b);
+    c.set(s < .22 ? '#ffd2b0' : s < .6 ? '#a29ad9' : '#587bc0').lerp(d.set('#adfff1'), r() < .1 ? .8 : 0).multiplyScalar(.35 + r() * .6); q.push(c.r, c.g, c.b);
   }
   const s = points(p, q, 1); s.position.set(40, -95, -330); s.rotation.set(.16, 0, -.1);
   return s;

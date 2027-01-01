@@ -14,14 +14,14 @@ export function planeteVillago(rayon) {
     const pose = (x, y, z, t, c, ou) => ou.push({ p: new T.Vector3(x, y, z).applyQuaternion(q).addScaledVector(d, rayon - .1).toArray(), t, q: q.clone(), c });
     if (r() < .3) { pose(0, .5, 0, [.2, 1, .2], '#6b3a3a', murs); pose(0, 1.25, 0, [.9, .8, .9], i & 1 ? '#2f8f86' : '#3fae96', murs); continue; }
     const l = 1.2 + r() * .6, h = .8 + r() * .4;
-    pose(0, h / 2, 0, [l, h, l * .85], ['#ffd2b0', '#ff9d8a', '#f3e6ee', '#ffb27a'][i & 3], murs); pose(0, h + .38, 0, [l * .92, .76, l * .8], i & 1 ? '#a8294a' : '#84203f', toits);
+    pose(0, h / 2, 0, [l, h, l * .85], ['#e0f3e7', '#99d9c7', '#fff0ce', '#c9e9d6'][i & 3], murs); pose(0, h + .38, 0, [l * .92, .76, l * .8], i & 1 ? '#167c7d' : '#20546a', toits);
     pose(0, h * .5, l * .43, [.3, .42, .06], '#fff2c4', lum); pose(l * .5, h * .5, 0, [.06, .36, .3], '#fff2c4', lum);
     if (d.z > .5 && d.y > .4) adresses.push(d.clone().multiplyScalar(rayon + h + 2.3));
   }
   const cone = new T.ConeGeometry(.78, 1, 4); cone.rotateY(Math.PI / 4);
   const toit = cubes(toits); toit.geometry = cone; toit.computeBoundingSphere();
   const repere = new T.Group(); repere.add(cubes([k(0, .5, 0, 1.1, 1.1, 1.1, '#adfff1'), k(0, -.3, 0, .55, .55, .55, '#adfff1'), k(0, -.75, 0, .25, .4, .25, '#adfff1'), k(0, .5, .5, .45, .45, .2, '#0d3b46')], true));
-  monde.add(sol(rayon, '#27707a'), cubes(murs), toit, cubes(lum, true), repere); g.add(monde, halo(rayon, '#5fe0cf'));
+  monde.add(sol(rayon, '#185668'), cubes(murs), toit, cubes(lum, true), repere); g.add(monde, halo(rayon, '#5fe0cf'));
   g.userData.animer = (t, dt, { face }) => {
     if (face === null) monde.rotation.y += dt * .05; else tourner(monde, face, dt);
     const n = Math.floor(t / 2.6), u = Math.min(1, (t / 2.6 - n) * 2.4), a = adresses[n * 3 % adresses.length], b = adresses[(n + 1) * 3 % adresses.length];
@@ -36,11 +36,11 @@ export function planeteCourrier(rayon) {
   const g = new T.Group(), monde = new T.Group(), r = hasard(17), m = [], q = new T.Quaternion(), l = [];
   for (const [d, i] of fibonacci(190)) {
     q.setFromUnitVectors(new T.Vector3(0, 0, 1), d);
-    m.push({ p: d.clone().multiplyScalar(rayon).toArray(), t: [1.9, 1.35, .7], q: q.clone(), c: ['#d98a72', '#c56f68', '#e8a583'][i % 3] });
+    m.push({ p: d.clone().multiplyScalar(rayon).toArray(), t: [1.9, 1.35, .7], q: q.clone(), c: ['#c28857', '#ac6848', '#edb673'][i % 3] });
     l.push({ p: d.clone().multiplyScalar(rayon + .4).toArray(), t: [.7, .18, .12], q: q.clone(), c: '#ffe6cf' });
   }
-  monde.add(sol(rayon * .99, '#7c3550', 3), cubes(m), cubes(l, true)); g.add(monde, halo(rayon, '#ffb27a'));
-  const anneaux = [['#ff5a6e', 1.5], ['#adfff1', 1.74], ['#ffc24a', 1.98]].map(([c, f], a) => {
+  monde.add(sol(rayon * .99, '#643842', 3), cubes(m), cubes(l, true)); g.add(monde, halo(rayon, '#ffb27a'));
+  const anneaux = [['#e6a764', 1.5], ['#ffdb93', 1.74], ['#c18455', 1.98]].map(([c, f], a) => {
     const o = new T.Group(), d = [], n = 30 + a * 6;
     for (let i = 0; i < n; i++) {
       if (r() < .12) continue;
@@ -60,12 +60,12 @@ export function planeteVision(rayon) {
   const g = new T.Group(), oeil = new T.Group(), calotte = (R, a, c, lum) => {
     const m = new T.Mesh(new T.SphereGeometry(R, 28, 8, 0, 6.2832, 0, a), lum ? new T.MeshBasicMaterial({ color: c }) : new T.MeshLambertMaterial({ color: c, flatShading: true })); m.rotation.x = Math.PI / 2; return m;
   };
-  oeil.add(sol(rayon, '#e6d6ee', 5), calotte(rayon * 1.012, .62, '#17445c', true), calotte(rayon * 1.02, .56, '#3fb8b0', true), calotte(rayon * 1.03, .3, '#0d0c1a', true));
+  oeil.add(sol(rayon, '#c0c4fc', 5), calotte(rayon * 1.012, .62, '#33325d', true), calotte(rayon * 1.02, .56, '#9084f1', true), calotte(rayon * 1.03, .3, '#0d0c1a', true));
   const rayons = [];
   for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), a), v = new T.Vector3(Math.cos(a) * Math.sin(.43), Math.sin(a) * Math.sin(.43), Math.cos(.43)).multiplyScalar(rayon * 1.03); rayons.push({ p: v.toArray(), t: [i & 1 ? 2.3 : 1.5, .34, .3], q, c: i & 1 ? '#adfff1' : '#237c86' }); }
   oeil.add(cubes(rayons, true), cubes([k(-rayon * .2, rayon * .24, rayon * 1.0, 1.7, 1.7, .5, '#ffffff')], true));
-  const paupiere = s => { const m = new T.Mesh(new T.SphereGeometry(rayon * 1.11, 24, 10, 0, 6.2832, 0, Math.PI / 2), new T.MeshLambertMaterial({ color: '#a8294a', flatShading: true, side: T.DoubleSide })); if (s < 0) m.rotation.z = Math.PI; const o = new T.Group(); o.add(m); oeil.add(o); return o; };
-  const haut = paupiere(1), bas = paupiere(-1); g.add(oeil, halo(rayon, '#ff5a8a'));
+  const paupiere = s => { const m = new T.Mesh(new T.SphereGeometry(rayon * 1.11, 24, 10, 0, 6.2832, 0, Math.PI / 2), new T.MeshLambertMaterial({ color: '#473f91', flatShading: true, side: T.DoubleSide })); if (s < 0) m.rotation.z = Math.PI; const o = new T.Group(); o.add(m); oeil.add(o); return o; };
+  const haut = paupiere(1), bas = paupiere(-1); g.add(oeil, halo(rayon, '#ae94ff'));
   // Cadre de détection autour du visiteur
   const coins = []; for (const x of [-1, 1]) for (const y of [-1, 1]) coins.push(k(x * 1.75, y * 2.5, 0, .9, .13, .13, '#adfff1'), k(x * 2.14, y * 2.1, 0, .13, .9, .13, '#adfff1'));
   const cadre = cubes(coins, true); cadre.visible = false; g.add(cadre);
