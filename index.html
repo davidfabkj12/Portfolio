@@ -19,6 +19,7 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 <link rel="stylesheet" href="assets/galaxie/style.css">
 <link rel="stylesheet" href="assets/galaxie/orbite.css">
 <link rel="stylesheet" href="assets/galaxie/voyage.css">
+<link rel="stylesheet" href="assets/galaxie/rencontre.css">
 <script src="assets/galaxie/planete-pixel.js"></script>
 <script src="assets/galaxie/atterrissage.js"></script>
 <script defer src="assets/galaxie/escales.js"></script>
@@ -49,17 +50,21 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 <p id="aide" role="status" hidden></p>
 
 <main id="accueil">
-  <div class="surtitre">Développeur web & mobile</div>
-  <h1>David Mpungu<br><em>Fabrizi.</em></h1>
+  <h1>David Mpungu <br>Fabrizi</h1>
+  <p class="metier">Développeur logiciel, web et mobile</p>
 <nav class="orbits" aria-label="Planètes des projets">
 <a href="projets/alerte-geo/" style="--tone:#ff928b"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
 <a href="projets/villago/" style="--tone:#77e4ce"><i aria-hidden="true"></i><span>VillaGo</span></a>
 <a href="projets/courrier/" style="--tone:#f6c77e"><i aria-hidden="true"></i><span>Courrier</span></a>
 <a href="projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
 </nav>
-  <button id="partir" type="button">Vol libre <span>↗</span></button>
+  <button id="partir" type="button">Décoller vers la galaxie</button>
   <p class="commandes" id="commandes"></p>
 </main>
+
+<div id="objets" role="group" aria-label="Objets de la chambre"></div>
+<div id="bulle" class="parole" hidden><div><p aria-hidden="true"></p><div class="suites"></div></div></div>
+<p id="annonce" class="lecteur" role="status"></p>
 
 <dialog id="atlas" class="atlas" aria-labelledby="atlas-titre">
   <button data-dismiss aria-label="Fermer la liste des projets">×</button>
@@ -120,7 +125,7 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 <article data-lieu="apropos" hidden>
   <h2>À propos</h2>
   <p>David Mpungu Fabrizi, développeur logiciel. Je développe des applications web et mobiles. Je conçois les API, je structure les bases de données et j’automatise les déploiements.</p>
-  <p>Sur Lushisûre, j’ai testé l’envoi d’un SOS entre deux téléphones en coupant le réseau pendant dix secondes. Ce qui m’intéressait, c’était de vérifier que le message partirait bien au retour de la connexion.</p>
+  <p>Sur Alerte Géo, j’ai testé l’envoi d’un SOS entre deux téléphones en coupant le réseau pendant dix secondes. Ce qui m’intéressait, c’était de vérifier que le message partirait bien au retour de la connexion.</p>
   <p>Français et swahili courants, anglais niveau B2.</p>
   <p><a class="action" href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf" download>Télécharger mon CV (PDF, 163 Ko)</a></p>
 </article>

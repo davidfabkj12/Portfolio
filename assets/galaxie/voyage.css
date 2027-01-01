@@ -101,3 +101,10 @@ nav.orbits a:focus-visible{outline:2px solid white}
 
 /* Passage en pixels entre la galaxie et un projet (atterrissage.js). */
 .atterrissage{position:fixed;inset:0 auto auto 0;z-index:2147483647;touch-action:none}
+
+/* Ce que dit David : la même bulle dans la chambre et sur les pages projet. */
+.parole{position:relative}
+.parole>div{padding:14px 18px;background:#fff6ee;color:#1a1530;--c:4px;
+ clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.parole::before{content:"";position:absolute;left:-12px;top:45%;width:12px;height:16px;background:#fff6ee;clip-path:polygon(100% 0,100% 100%,66% 100%,66% 75%,33% 75%,33% 50%,0 50%,0 25%,66% 25%,66% 0)}
+.parole p{margin:0;text-wrap:balance;font-size:16px;line-height:1.42;font-weight:600}

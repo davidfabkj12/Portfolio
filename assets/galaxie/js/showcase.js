@@ -18,7 +18,8 @@ export function showcase(T, group, center, links, urls, colors) {
   light.position.copy(screen.position).add(new T.Vector3(0, 0, 0.5));
   group.add(light);
 
-  let active = 0, enabled = true;
+  let active = 0, enabled = true, sos = null, depuis = 0, tic = 0;
+  const fond = document.createElement('canvas'); fond.width = 768; fond.height = 492;
   const images = urls.map(url => {
     if (!url) return null;
     const image = new Image();
@@ -27,7 +28,7 @@ export function showcase(T, group, center, links, urls, colors) {
     return image;
   });
   function draw(i) {
-    if (!enabled) return;
+    if (!enabled || (sos && i)) return;
     active = i;
     const tone = colors[i];
     ctx.fillStyle = '#101631';
@@ -44,11 +45,8 @@ export function showcase(T, group, center, links, urls, colors) {
       ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
     };
     if (i === 0) {
-      photo(0,80,20,244,452);
-      photo(4,444,20,244,452);
-      ctx.fillStyle=tone;
-      ctx.fillRect(333,230,102,32);
-      ctx.fillRect(368,195,32,102);
+      photo(0,30,20,244,452);
+      photo(4,494,20,244,452);
     } else if (i === 1) {
       photo(1,400,16,320,460);
       ctx.fillStyle=tone;
@@ -62,7 +60,30 @@ export function showcase(T, group, center, links, urls, colors) {
       ctx.beginPath();ctx.arc(384,250,46,0,Math.PI*2);ctx.fill();
       ctx.fillStyle='#462407';ctx.font='bold 48px monospace';ctx.fillText('0042',325,364);
     } else photo(3,16,16,736,460);
+    ctx.shadowBlur = 0;
+    fond.getContext('2d').drawImage(canvas, 0, 0);
+    if (!i) liaison(0);
     tex.needsUpdate = true;
+  }
+
+  /** La liaison entre les deux téléphones : elle passe, elle attend, elle repart. */
+  const A = 292, B = 476, Y = 168;
+  function liaison(t) {
+    ctx.drawImage(fond, 0, 0);
+    const u = sos === 'retour' ? Math.min(1, depuis / .7) : 0, recu = sos === 'retour' && u >= 1;
+    if (sos === 'coupe' || (sos === 'retour' && !recu)) { ctx.fillStyle = '#060919e8'; ctx.fillRect(500, 12, 232, 468); }
+    for (let x = A; x <= B; x += 23) {
+      const milieu = Math.abs(x - 384) < 40; if (sos === 'coupe' && milieu) continue;
+      ctx.fillStyle = sos === 'coupe' ? '#7a3348' : '#9ff5e4'; ctx.fillRect(x - 6, Y - 6, 12, 12);
+    }
+    if (sos === 'coupe') {
+      ctx.fillStyle = '#ff5a6e'; for (const d of [-24, -12, 0, 12, 24]) { ctx.fillRect(390 + d - 8, Y + d - 8, 16, 16); ctx.fillRect(390 + d - 8, Y - d - 8, 16, 16); }
+      ctx.font = '700 88px Sora,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(Math.floor(depuis) + ' s', 384, 100); ctx.textAlign = 'start';
+    }
+    if (recu) { ctx.strokeStyle = '#5dffc9'; ctx.lineWidth = 10; ctx.strokeRect(506, 14, 220, 464); ctx.lineWidth = 26; ctx.stroke(new Path2D('M322 168L366 212L446 116')); return; }
+    // Le message : rouge, bien visible, jamais perdu
+    const x = sos === 'coupe' ? A + 14 + (Math.sin(t * 9) * 3) : sos === 'retour' ? A + (B - A) * u * u * (3 - 2 * u) : A + (B - A) * ((t * .55) % 1);
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 30, Y - 30, 60, 60); ctx.fillStyle = '#e3263d'; ctx.fillRect(x - 24, Y - 24, 48, 48); ctx.fillStyle = '#fff'; ctx.fillRect(x - 16, Y - 5, 32, 10); ctx.fillRect(x - 5, Y - 16, 10, 32);
   }
   links.forEach((el, i) => {
     el.addEventListener('pointerenter', () => draw(i));
@@ -71,10 +92,19 @@ export function showcase(T, group, center, links, urls, colors) {
 
   draw(0);
 
-  return (on) => {
+  const ecran = on => {
     enabled = on;
     screen.visible = on;
     light.visible = on;
     if (on) draw(active);
   };
+  ecran.projet = () => active;
+  /** Coupure vécue à l'écran : 'coupe', 'retour', ou null pour la vie normale. */
+  ecran.sos = etape => { sos = null; if (active) draw(0); sos = etape; depuis = 0; tic = 0; if (!etape) draw(0); };
+  ecran.image = (dt, t, calme) => {
+    depuis += dt; if (sos === 'retour' && depuis > 4) ecran.sos(null);   // la fête ne dure pas, quoi que fasse le visiteur
+    if (!enabled || active || (tic -= dt) > 0) return;
+    tic = sos ? .05 : .1; liaison(calme ? .5 : t); tex.needsUpdate = true;
+  };
+  return ecran;
 }

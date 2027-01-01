@@ -1,6 +1,7 @@
 import { showcase } from './showcase.js';
 import {warp} from './espace.js';
 import {atlas} from './atlas.js';
+import { rencontre } from './rencontre.js';
 // Pilotage, caméra et interface.
 import * as T from 'three';
 import { personnage } from './personnage.js';
@@ -49,7 +50,7 @@ catch {
 }
 
 const scene = new T.Scene(), camera = new T.PerspectiveCamera(58, 1, .3, 2000);
-scene.add(new T.HemisphereLight('#b9a5ff', '#40204a', 1.5));
+const ciel0 = new T.HemisphereLight('#b9a5ff', '#40204a', 1.5); scene.add(ciel0);
 const soleil = new T.DirectionalLight('#ffc0a0', 2.6); soleil.position.set(-330, 160, 120); scene.add(soleil);
 const appoint = new T.DirectionalLight('#ffd9e0', 1.5); scene.add(appoint, appoint.target); // éclaire ce que la caméra regarde
 
@@ -60,6 +61,7 @@ const monitor = showcase(T, maison.objet, ECRAN, document.querySelectorAll('#acc
   'assets/images/detecteur-ia.webp', 'projets/alerte-geo/ecrans/2-alerte.png'
 ], projets.map(item => item.color));
 maison.objet.userData.portal.visible = false;
+const chezDavid = rencontre({ T, camera, canvas, piece: maison.objet, ecran: monitor, projets, calme, enChambre: () => etat.phase === 'chambre' });
 function showPortal() {
   monitor(false);
   maison.objet.userData.portal.visible = true;
@@ -115,10 +117,10 @@ addEventListener('keyup', e => touches.delete(e.code));
 let finAide;
 function aider(texte, duree = 7000) { clearTimeout(finAide); $('aide').textContent = texte; $('aide').hidden = false; finAide = setTimeout(() => { $('aide').hidden = true; }, duree); }
 $('partir').addEventListener('click', () => {
-  showPortal(); etat.phase = 'plongee'; $('accueil').classList.add('parti'); $('accueil').inert = true; $('partir').blur();
+  chezDavid.quitter(); showPortal(); etat.phase = 'plongee'; $('accueil').classList.add('parti'); $('accueil').inert = true; $('partir').blur();
 });
 function sortir() {
-  etat.phase = 'vol'; joueur.visible = true; maison.objet.userData.assis.visible = false; $('ouvrir-carte').hidden = false; decalX = decalY = 0;
+  etat.phase = 'vol'; joueur.visible = true; appoint.intensity = ciel0.intensity = 1.5; soleil.intensity = 2.6; maison.objet.userData.assis.visible = false; $('ouvrir-carte').hidden = false; decalX = decalY = 0;
   document.body.classList.add('en-vol');
   if(etat.destination){voyager(etat.destination); etat.destination=null; return;}
   aider('Choisissez une planète', 3200);
@@ -217,7 +219,7 @@ function piloter(dt) {
 const DUREE = 2.1, dansChambre = v => v.add(maison.objet.position);
 function filmerChambre(dt, t) {
   if (etat.phase === 'vol') return false;
-  const portrait = innerWidth <= 760 && innerHeight >= innerWidth, u = etat.plongee, s = u * u * (3 - 2 * u), recul = portrait ? 15.5 : 13.5;
+  const portrait = innerHeight >= innerWidth, u = etat.plongee, s = u * u * (3 - 2 * u), recul = (portrait ? 15.5 : 12.8 + Math.max(0, 1.65 - innerWidth / innerHeight) * 7) - chezDavid.approche();
   if (etat.phase === 'plongee') etat.plongee = calme ? 1 : Math.min(1, u + dt / DUREE);
   const bouge = calme ? 0 : 1 - s, x = bouge * (Math.sin(t * .3) * .5 + (tactile ? 0 : vise.x * .7)), y = bouge * (tactile ? 0 : -vise.y * .35);
   // Courbe qui passe au-dessus de la tête avant d'entrer dans l'écran
@@ -227,7 +229,7 @@ function filmerChambre(dt, t) {
   const cote = calme ? 1 : 1 - s;
   camera.setViewOffset(innerWidth, innerHeight, (portrait ? 0 : -.2) * cote * innerWidth, (portrait ? .22 : 0) * cote * innerHeight, innerWidth, innerHeight);
   camera.up.set(0, 1, 0); camera.lookAt(regard); camera.updateMatrixWorld();
-  ciel.position.copy(camera.position); grains.userData.suivre(camera.position); appoint.position.copy(camera.position); appoint.target.position.copy(regard);
+  ciel.position.copy(camera.position); grains.userData.suivre(camera.position); appoint.position.copy(camera.position); appoint.target.position.copy(regard); appoint.intensity = ciel0.intensity = 1.5 * maison.objet.userData.ambiance(); soleil.intensity = 2.6 * maison.objet.userData.ambiance();
   $('voile').style.opacity = etat.phase === 'plongee' ? borne((u - .65) / .33, 0, 1) : 0;
   if (etat.plongee >= 1) { sortir(); if (calme) return false; }
   return true;
@@ -289,7 +291,7 @@ function surveiller(dt) {
 // Retour d’une page projet, directement devant sa planète.
 const retour = LIEUX.find(l => location.hash === '#planete-' + l.id);
 if (retour) {
-  showPortal();
+  chezDavid.quitter(); showPortal();
   $('accueil').classList.add('parti');
   $('accueil').inert = true;
   sortir();
@@ -298,7 +300,7 @@ if (retour) {
   joueur.position.z += retour.rayon * 2.75;
   ouvrir(retour);
   history.replaceState(null, '', location.pathname + location.search);
-}
+} else chezDavid.accueillir();
 
 /** Disque occupé à l'écran par la planète d'un projet : l'atterrissage part de là et y revient. */
 window.planeteAEcran = nom => {
@@ -325,6 +327,7 @@ function boucle(maintenant) {
     l.objet.userData.animer(calme ? 0 : t, dt, { face: pres ? Math.atan2(joueur.position.x - l.position.x, joueur.position.z - l.position.z) : null, joueur: joueur.position, depart: etat.phase !== 'vol' });
   }
   if (!filmerChambre(dt, t)) cadrer(dt, t);
+  if (etat.phase === 'chambre') chezDavid.image(dt, t);
   $('arriver').hidden = !etat.auto;
   reperer();
   rendu.render(scene, camera); if (brut < .5) surveiller(brut);

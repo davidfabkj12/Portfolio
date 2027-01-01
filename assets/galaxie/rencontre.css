@@ -1,0 +1,59 @@
+/* La chambre où David accueille le visiteur (js/rencontre.js). */
+#accueil{pointer-events:none}
+#accueil :is(a,button){pointer-events:auto}
+@media(min-width:761px){#accueil h1{font-size:clamp(40px,4.7vw,120px)}#accueil .orbits{width:min(38vw,520px)}}
+#accueil h1{letter-spacing:-.045em}
+header .simple{display:inline-flex;align-items:center}
+#accueil .metier{margin:18px 0 0;font-size:clamp(17px,1.5vw,30px);color:#d4d5ed}
+#objets,#bulle{visibility:hidden}
+.chez-david :is(#objets,#bulle){visibility:visible}
+
+.objet{position:fixed;left:0;top:0;width:48px;height:48px;padding:0;border:0;background:none;color:#16142a}
+.objet::before,.objet::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#adfff1;box-shadow:0 0 0 3px #0b0a1acc}
+.objet::after{background:none;box-shadow:none;border:2px solid #adfff1;opacity:0}
+.objet span{position:absolute;left:38px;top:50%;translate:0 -50%;padding:7px 12px;white-space:nowrap;font-size:14px;font-weight:600;background:#adfff1;visibility:hidden}
+.objet.gauche span{left:auto;right:38px}
+.objet:is(:hover,:focus-visible,.vise){z-index:1}
+.objet:is(:hover,:focus-visible,.vise) span{visibility:visible}
+.objet:is(:hover,:focus-visible,.vise)::before{background:#fff}
+.objet.vu::before{opacity:.5}
+/* « … » : il a quelque chose à dire. Caché tant qu'il parle. */
+.objet[data-objet=david]::before{width:30px;height:20px;margin:-10px -15px;background:radial-gradient(circle,#1a1530 2px,transparent 2.5px) 50%/8px 8px repeat-x,#fff6ee;background-size:8px 20px,auto;background-position:3px 0,0 0;background-clip:content-box,border-box;padding:0 3px;clip-path:polygon(0 0,100% 0,100% 80%,60% 80%,50% 100%,40% 80%,0 80%);box-shadow:none;opacity:1}
+.objet[data-objet=david]::after{display:none}
+#objets:has(~ #bulle:not([hidden])) [data-objet=david]::before{opacity:0}
+[data-objet=reseau]::before{background:#ff8a92}
+[data-objet=reseau]::after{border-color:#ff8a92}
+
+#bulle{position:fixed;left:0;top:0;z-index:2;width:max-content;max-width:clamp(200px,22vw,400px);filter:drop-shadow(0 10px 22px #05041499)}
+#bulle.dessous::before{left:50%;top:-12px;width:16px;height:12px;clip-path:polygon(0 100%,100% 100%,100% 66%,75% 66%,75% 33%,50% 33%,50% 0,25% 0,25% 66%,0 66%)}
+#bulle .reste{opacity:0}
+#bulle .suites{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:4px}
+#bulle a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:#a3123a;text-underline-offset:4px}
+#bulle a:hover{color:#1a1530}
+#bulle a:focus-visible{outline-color:#1a1530;box-shadow:none}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(prefers-reduced-motion:no-preference){
+ .objet:not(.vu)::after{animation:appel 2.6s cubic-bezier(.2,.7,.3,1) infinite}
+ [data-objet=reseau]::after{animation-delay:.5s}[data-objet=fenetre]::after{animation-delay:.9s}[data-objet=lampe]::after{animation-delay:1.3s}[data-objet=robot]::after{animation-delay:1.7s}
+ .objet[data-objet=david]::before{animation:parole 1.8s steps(3) infinite alternate}
+ @keyframes parole{to{translate:0 -6px}}
+ @keyframes appel{0%{opacity:.9;scale:1}45%,100%{opacity:0;scale:3.6}}
+ #bulle:not([hidden])>div{animation:bulle .22s steps(4)}
+ @keyframes bulle{from{opacity:0;translate:0 8px}}
+}
+@media(max-width:760px){#accueil .metier{margin-top:10px;font-size:15.5px}#bulle p{font-size:15px}#bulle>div{padding:11px 15px}}
+@media(max-height:610px) and (orientation:landscape){#accueil .metier{margin:6px 0 0;font-size:14px}#bulle p{font-size:14px;line-height:1.3}}
+@media(min-width:1500px){#bulle p{font-size:clamp(16px,1.15vw,24px)}#bulle a{font-size:clamp(15px,1.05vw,21px)}}
+@media(orientation:portrait){#bulle{max-width:min(330px,calc(100vw - 24px))}}
+@media(max-height:610px) and (orientation:landscape){#bulle p{font-size:13px}#bulle>div{padding:9px 12px}#bulle a{font-size:13.5px}}
+/* Tablette debout : la chambre en haut, le texte dessous, comme sur téléphone. */
+@media(min-width:761px) and (orientation:portrait){
+ #accueil{top:auto;bottom:7vh;transform:none;max-width:none;right:6%}
+ #accueil::before{position:absolute;inset:-130px -10vw -8vh;width:120vw;background:linear-gradient(transparent,#080819ed 30%,#080819 95%)}
+ #accueil h1{font-size:8vw}#accueil .orbits{width:min(80vw,600px)}#accueil .metier{font-size:21px}#bulle p{font-size:18px}
+}
+@media(orientation:portrait) and (max-height:620px){
+ #accueil h1{font-size:7.7vw}#accueil h1 br{display:none}#accueil .metier{margin-top:4px;font-size:14px}
+ #bulle p{font-size:13.5px;line-height:1.3}#bulle>div{padding:8px 12px}#bulle .suites{margin-top:0}
+}
