@@ -94,14 +94,15 @@ export function asteroides() {
     [[0, 3.6, 0, 1.8, .5, .5, '#ffc24a'], [0, 2.2, 0, 1.8, .5, .5, '#ffc24a'], [-.75, 2.9, 0, .5, 1.4, .5, '#ffc24a'], [.75, 2.9, 0, .5, 1.4, .5, '#ffc24a'], [0, 1, 0, .5, 2.2, .5, '#ffc24a'], [.55, .4, 0, .7, .4, .5, '#ffb27a'], [.5, 1.1, 0, .6, .4, .5, '#ffb27a']],
     // Cadenas (AES)
     [[0, 1, 0, 2.4, 2, 1, '#3fb8b0'], [-.75, 2.6, 0, .42, 1.4, .42, '#c9c2f0'], [.75, 2.6, 0, .42, 1.4, .42, '#c9c2f0'], [0, 3.4, 0, 1.9, .42, .42, '#c9c2f0'], [0, 1.15, .52, .5, .5, .08, '#0d0c1a'], [0, .75, .52, .24, .6, .08, '#0d0c1a']]];
-  const places = [[0, 5.5, 2], [-9.5, 1.5, 0], [9.5, 2.5, -1], [-5.5, -6.5, 1], [6, -6, 1]];
+  const places = [[0, 4.8, 2], [-10.2, 2.8, -1], [10, 3.2, -1], [-6.6, -6.7, 1], [6.9, -6.4, 1]];
   const morceaux = objets.map((o, i) => {
     const n = new T.Group(), roche = [];
     for (let j = 0; j < 9; j++) roche.push(k((r() - .5) * 3.4, -1 - r() * 1.8, (r() - .5) * 3, 1.6 + r() * 2, 1 + r() * 1.3, 1.6 + r() * 1.8, ['#6b3350', '#80405a', '#4a2f55'][j % 3]));
     roche.push(k(0, -.55, 0, 4.4, 1.1, 3.6, '#8f4a66'));
     n.add(cubes([...roche, ...o.filter(x => !x[7]).map(x => k(...x))])); const lum = o.filter(x => x[7]); if (lum.length) n.add(cubes(lum.map(x => k(...x)), true));
-    n.position.set(...places[i]); g.add(n); return n;
+    n.position.set(...places[i]); Object.assign(n.userData, { pied: 0, milieu: 1.2 }); g.add(n); return n;
   });
+  g.userData.objets = Object.fromEntries(['robot', 'stock', 'dreamcode', 'rsa', 'aes'].map((nom, i) => [nom, morceaux[i]]));
   g.userData.animer = (t, dt, { face }) => {
     if (face !== null) tourner(g, face, dt);
     morceaux.forEach((n, i) => { n.position.y = places[i][1] + Math.sin(t * .7 + i * 1.7) * .5; n.rotation.set(Math.sin(t * .4 + i) * .08, Math.sin(t * .35 + i * 2) * .4, 0); });
@@ -109,17 +110,28 @@ export function asteroides() {
   return g;
 }
 
-/** Compétences : une constellation de huit étoiles, une par domaine. */
+/** Compétences : une constellation de six objets, un par domaine. */
 export function constellation() {
-  const g = new T.Group(), P = [[-15, 4, 0], [-9, 10, 2], [-2, 6, -2], [5, 11, 1], [13, 6, 0], [9, -3, 2], [0, -5, -1], [-9, -6, 1]], liens = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [2, 6]], c = ['#adfff1', '#ff9d8a', '#ff5a6e', '#ffc24a', '#8fb8ff', '#ff8fb0', '#c79bff', '#fff2c4'], traits = [];
-  for (const [a, b] of liens) for (let i = 1; i < 14; i++) { const u = i / 14; traits.push(k(...P[a].map((v, n) => v + (P[b][n] - v) * u), .16, .16, .16, '#8d7bc0')); }
+  const g = new T.Group(), P = { diplome: [-1.2, 8.8, -1], web: [-11.5, 6, 0], mobile: [10, 7.6, 1], donnees: [-9.5, -3.2, 1], serveurs: [1.4, -1.2, -1], ia: [11.5, -2.4, 0] };
+  const liens = [['web', 'diplome'], ['diplome', 'mobile'], ['mobile', 'ia'], ['ia', 'serveurs'], ['serveurs', 'donnees'], ['donnees', 'web'], ['serveurs', 'diplome']], traits = [];
+  const formes = {
+    diplome: [[0, 0, 0, 4, 3, .3, '#a8623c'], [0, 0, .18, 3.4, 2.4, .1, '#fff6ee', 1], [-.2, .65, .26, 2.4, .24, .06, '#b9926b', 1], [-.5, .1, .26, 1.8, .2, .06, '#d9bd96', 1], [-.5, -.35, .26, 1.8, .2, .06, '#d9bd96', 1], [1, -.5, .3, .8, .8, .16, '#ff5a6e', 1], [.78, -1.2, .28, .24, .8, .1, '#d5293e', 1], [1.22, -1.2, .28, .24, .8, .1, '#d5293e', 1]],
+    web: [[0, 0, 0, 4.2, 3.2, .3, '#26233f'], [0, 1.3, .2, 4.2, .6, .12, '#8fb8ff', 1], ...[-1.7, -1.3, -.9].map(x => [x, 1.3, .3, .24, .24, .06, '#16142a', 1]), [-1.05, -.05, .2, 1.5, 1.4, .1, '#adfff1', 1], [.95, .45, .2, 1.6, .32, .1, '#fff6ee', 1], [.95, -.1, .2, 1.6, .24, .1, '#8d86c9', 1], [.7, -.55, .2, 1.1, .24, .1, '#8d86c9', 1], [0, -1.15, .2, 3.5, .36, .1, '#ff9d8a', 1]],
+    mobile: [[0, 0, 0, 2.2, 4, .4, '#4a4570'], [0, .1, .22, 1.8, 3.2, .1, '#1b1830', 1], ...[[-.42, 1.1, '#ff5a6e'], [.42, 1.1, '#ffc24a'], [-.42, .25, '#adfff1'], [.42, .25, '#8fb8ff']].map(([x, y, c]) => [x, y, .3, .6, .6, .08, c, 1]), [0, -.9, .3, 1.44, .44, .08, '#ff9d8a', 1], [0, -1.76, .24, .5, .12, .06, '#c9c2f0', 1]],
+    donnees: [-1.25, 0, 1.25].flatMap(y => [[0, y, 0, 3.2, .9, 2, '#3fb8b0'], [0, y, 0, 2.2, .9, 3, '#3fb8b0'], [0, y + .48, 0, 2.9, .08, 1.8, '#adfff1', 1], [0, y + .48, 0, 2, .08, 2.7, '#adfff1', 1], [.55, y, 1.52, .3, .3, .06, '#fff6ee', 1]]),
+    serveurs: [[0, 0, 0, 3, 4.2, 2, '#5b5584'], ...[-1.3, 0, 1.3].flatMap(y => [[0, y, 1.02, 2.6, 1, .08, '#1b1830', 1], [-.9, y, 1.1, .28, .28, .06, '#adfff1', 1], [-.4, y, 1.1, .28, .28, .06, y ? '#adfff1' : '#ffc24a', 1], [.65, y, 1.1, .9, .16, .05, '#8d86c9', 1]])],
+    ia: [[0, 0, 0, 3.6, 2.6, 1.4, '#c79bff'], [-.9, 1.55, 0, 1, .5, .8, '#8d6bd0'], [0, 0, .78, 2, 2, .3, '#2a2048'], [0, 0, .98, 1.3, 1.3, .2, '#adfff1', 1], [0, 0, 1.1, .6, .6, .1, '#16142a', 1], [.2, .2, 1.18, .2, .2, .06, '#ffffff', 1], [1.35, .9, .74, .32, .32, .1, '#ff5a6e', 1]],
+  };
+  for (const [a, b] of liens) for (let i = 1; i < 14; i++) { const u = i / 14; if (u > .2 && u < .8) traits.push(k(...P[a].map((v, n) => v + (P[b][n] - v) * u), .2, .2, .2, '#a99be0')); }
   g.add(cubes(traits, true));
-  const etoiles = P.map((p, i) => { const e = new T.Group(); e.add(cubes([k(0, 0, 0, 1.5, 1.5, 1.5, c[i]), k(0, 0, 0, .5, 3.6, .5, c[i]), k(0, 0, 0, 3.6, .5, .5, c[i]), k(0, 0, .5, .7, .7, .8, '#ffffff')], true)); e.position.set(...p); g.add(e); return e; });
-  const signal = new T.Mesh(CUBE, new T.MeshBasicMaterial({ color: '#ffffff' })); signal.scale.setScalar(.6); g.add(signal);
+  const noms = Object.keys(P), objets = g.userData.objets = Object.fromEntries(noms.map(nom => {
+    const n = new T.Group(); n.add(cubes(formes[nom].filter(x => !x[7]).map(x => k(...x))), cubes(formes[nom].filter(x => x[7]).map(x => k(...x)), true)); n.position.set(...P[nom]); Object.assign(n.userData, { pied: nom === 'web' || nom === 'diplome' || nom === 'ia' ? 1.6 : 2, milieu: 0 }); g.add(n); return [nom, n];
+  }));
+  const signal = new T.Mesh(CUBE, new T.MeshBasicMaterial({ color: '#ffffff' })); signal.scale.setScalar(.5); g.add(signal);
   g.userData.animer = (t, dt, { face }) => {
     if (face !== null) tourner(g, face, dt);
-    etoiles.forEach((e, i) => e.scale.setScalar(.85 + .18 * Math.sin(t * 2 + i * 1.3)));
-    const u = t * .9 % 8, i = Math.floor(u); signal.position.lerpVectors(etoiles[i].position, etoiles[(i + 1) % 8].position, u - i);
+    noms.forEach((nom, i) => { objets[nom].position.y = P[nom][1] + Math.sin(t * .8 + i * 1.7) * .3; objets[nom].rotation.set(Math.sin(t * .5 + i) * .07, Math.sin(t * .4 + i * 2) * .35, 0); });
+    const u = t * .5 % 6, i = Math.floor(u), [a, b] = liens[i]; signal.position.lerpVectors(objets[a].position, objets[b].position, u - i);
   };
   return g;
 }
