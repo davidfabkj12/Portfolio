@@ -1,70 +1,44 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2242%22%20viewBox%3D%220%200%2040%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23ee3725%22%20d%3D%22M20%2043Q3%2024%203%2018a17%2017%200%201%201%2034%200Q37%2024%2020%2043%22/%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M17%208h6v7h7v6h-7v7h-6v-7h-7v-6h7z%22/%3E%3C/svg%3E">
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alerte Géo — Mpungu Fabrizi David</title>
-<link rel="stylesheet" href="style.css?v=map2"><link rel="stylesheet" href="nuit.css"><link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="experience.css?v=6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2238%22%20height%3D%2242%22%20viewBox%3D%220%200%2040%2044%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23ee3725%22%20d%3D%22M20%2043Q3%2024%203%2018a17%2017%200%201%201%2034%200Q37%2024%2020%2043%22/%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M17%208h6v7h7v6h-7v7h-6v-7h-7v-6h7z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../planetes.css">
+<link rel="stylesheet" href="../jeu.css">
 <link rel="stylesheet" href="../../assets/galaxie/voyage.css">
+<link rel="stylesheet" href="style.css">
 <script src="../../assets/galaxie/planete-pixel.js"></script>
 <script src="../../assets/galaxie/atterrissage.js"></script>
 <script defer src="../../assets/galaxie/escales.js"></script>
-<header class="mast" id="haut"><a class="logo brand" href="#haut"><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#ee3725" d="M20 43Q3 24 3 18a17 17 0 1 1 34 0Q37 24 20 43"/><path fill="white" d="M17 8h6v7h7v6h-7v7h-6v-7h-7v-6h7z"/></svg>Alerte Géo</a>
-
+<script type="importmap">{"imports":{"three":"../../assets/galaxie/lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="../../assets/galaxie/lib/three.module.min.js">
+<link rel="modulepreload" href="ville.js">
+<link rel="modulepreload" href="../jeu.js">
+<link rel="modulepreload" href="../plateau.js">
+<body class="alerte-geo">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><a href="../../#planete-lushisure">← Galaxie</a><a href="../../simple/#alerte-geo">Version simple</a></header>
 <nav class="orbits" aria-label="Planètes des projets">
 <a href="../../projets/alerte-geo/" style="--tone:#ff928b" aria-current="page"><i aria-hidden="true"></i><span>Alerte Géo</span></a>
 <a href="../../projets/villago/" style="--tone:#77e4ce"><i aria-hidden="true"></i><span>VillaGo</span></a>
 <a href="../../projets/courrier/" style="--tone:#f6c77e"><i aria-hidden="true"></i><span>Courrier</span></a>
 <a href="../../projets/vision/" style="--tone:#bda6ff"><i aria-hidden="true"></i><span>Vision</span></a>
 </nav>
-<a class="return" href="../../#planete-lushisure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11.5" ry="3" transform="rotate(-30 12 12)"/></svg>Galaxie</a></header>
-
-<main><section id="projet">
-<div class="copy intro"><small class="kicker"><i></i> Lubumbashi · RD Congo</small>
-<h1>Alerte <br><span>Géo.</span></h1>
-<p>Sans réseau, le téléphone garde le SOS et l’envoie dès la reconnexion.</p>
-<button data-start disabled class="primary"><svg width="15" height="18" viewBox="0 0 15 18"><path fill="currentColor" d="M1 1L14 9 1 17Z"/></svg>Simuler un SOS</button></div>
-<div class="map" role="group" aria-label="Illustration en relief d’un quartier fictif. Un trajet rouge relie un centre de secours au lieu du SOS.">
-<canvas class="map-fallback" aria-hidden="true" width="1600" height="1240"></canvas>
-<svg class="pin" viewBox="0 0 110 146"><defs><linearGradient id="paint" x2=".8" y2="1"><stop stop-color="#ff6446"/><stop offset=".6" stop-color="#f22f1e"/><stop offset="1" stop-color="#ae130d"/></linearGradient></defs><path fill="url(#paint)" d="M55 144C46 126 3 87 3 55a52 52 0 1 1 104 0c0 32-42 74-52 89"/><circle cx="55" cy="55" r="32" fill="#fff"/><path fill="#ed3624" d="M49 34h12v15h15v12H61v15H49V61H34V49h15z"/></svg>
-<div class="controls">
-<button data-expand aria-label="Agrandir la carte"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
-<button data-act="left" aria-label="Tourner à gauche">‹</button>
-<button data-act="right" aria-label="Tourner à droite">›</button>
-<button data-act="zoom" aria-label="Changer le zoom">Zoom</button>
-<button data-act="pause">Pause</button>
-<button data-act="reset" aria-label="Vue initiale">⟲</button>
+<main id="contenu">
+<div class="hero joue">
+<div>
+<h1>Alerte Géo</h1><strong>Le SOS qui attend le réseau.</strong>
+<div class="david"><i aria-hidden="true"></i><div class="parole"><div><p role="status">J’ai conçu ce prototype pour qu’un SOS parte même après une coupure de réseau.</p></div></div></div></div>
+<div class="jeu">
+<div class="plateau"><canvas aria-hidden="true"></canvas><div class="telephone" aria-hidden="true"><img data-de="sos" width="540" height="1200" src="ecrans/sos.webp" alt=""><img data-de="accepter" width="540" height="1200" src="ecrans/mission.webp" alt=""></div><div class="cibles" role="group" aria-label="La ville"></div><div class="fallback"><figure><img width="540" height="1200" src="ecrans/sos.webp" alt="Application Alerte Géo : choix de l’urgence et grand bouton SOS"></figure></div></div>
+<ol class="suivi" aria-label="Parcours du SOS"><li>Lancé</li><li>Gardé</li><li>Reçu</li><li>Secouru</li></ol>
+<p class="note"><span>Simulation, aucun envoi réel</span><button type="button" data-rejouer hidden>Rejouer</button></p>
 </div>
-</div></section>
-<aside><div><small>Conception</small>Mpungu Fabrizi David</div><div><small>Domaine</small>Sécurité civile</div><div><small>Plateformes</small>Mobile & Web</div><div><small>Statut</small><b><i></i>Prototype en test</b></div></aside>
-
-<article class="preuve" id="histoire">
-<div class="phones"><img loading="lazy" src="ecrans/2-ouverture2g.png" alt="Citoyenne, choix de l’urgence et bouton SOS"><img loading="lazy" src="ecrans/2-alerte.png" alt="Secouriste, proposition de mission médicale"></div>
-<div><small>Transmission · 30 essais sur deux téléphones</small><h2>210 ms<span>.</span></h2>
-<p>Délai médian entre l’envoi et la réception du SOS, hors temps d’intervention.</p></div></article>
-<article id="evolution"><small>Évolution</small><h2>Du SOS aux proches<span>.</span></h2>
-<details><summary>Le premier SOS sur Android</summary><p>Deux applications Kotlin séparent les rôles. L’une conserve l’alerte pendant une coupure. L’autre permet d’accepter ou de refuser une intervention. Les essais ont couvert la reconnexion et le redémarrage du téléphone.</p></details>
-<details><summary>Un socle mobile partagé</summary><p>La migration vers React Native et Expo permet de partager les règles entre Citoyenne et Secouriste. La version de test propose un exercice local sans serveur. Les essais Android ne suffisent pas à valider le comportement sur iPhone.</p></details>
-<details><summary>Les disparitions à l’échelle de la ville</summary><p>Le signalement et la consultation des disparitions ont rejoint l’application mobile. En décembre 2026, le projet a intégré la notification à l’échelle de la ville, y compris lorsque l’application est fermée.</p></details>
-<details><summary>Les proches · en développement</summary><p>Deux personnes peuvent accepter de se prévenir mutuellement. Les essais sur émulateur Android en 2G simulée ont couvert une invitation sans réseau, un retrait et une notification silencieuse côté victime en cas d’agression. Les notifications rapprochées peuvent perdre leur son sur Android. Les modifications ont été proposées pour intégration fin décembre 2026.</p></details></article>
-<article id="tech"><small>Fiche technique</small><details><summary>Architecture et tests</summary>
-<div class="cols"><div><h3>Sur le téléphone</h3><p>Android natif en Kotlin, puis migration vers React Native, Expo et TypeScript. Le téléphone garde la demande en attente si la connexion manque.</p></div><div><h3>Entre les appareils</h3><p>Le serveur recherche un secouriste disponible. MQTT transporte les événements en temps réel. L’application peut relire l’état de l’alerte par HTTP après une interruption.</p></div></div>
-<p>Lors des essais de décembre 2026, 267 tests de l’application et 326 tests du serveur ont réussi. Ces tests portent sur le fonctionnement du logiciel.</p></details></article></main>
-<dialog class="experience" aria-labelledby="scene-title">
-  <div class="demo-bar"><span>Simulation · Aucun envoi réel</span><button data-exit aria-label="Fermer la simulation">×</button></div>
-  <div class="demo-body">
-    <div class="visual">
-      <div class="device"><img alt="" width="1080" height="2400"><button data-phone></button></div>
-      <div class="offline" hidden><span>SOS</span><output></output></div>
-      <div class="trip" hidden></div>
-    </div>
-    <div class="brief">
-      <div class="signal" data-phase="0" aria-hidden="true"><span>Mobile</span><span>Serveur</span><span>Secours</span></div>
-      <div aria-live="polite"><h2 id="scene-title" tabindex="-1"></h2><p data-hint></p></div>
-      <progress aria-label="Trajet" max="1" value="0" hidden></progress>
-      <div class="choices"><button data-prev hidden>Annuler</button><button data-next></button>
-      <button data-hold hidden>Pause</button><button data-skip hidden>Passer</button></div>
-    </div>
-  </div>
-</dialog>
-
-<footer><a href="../../simple/#faq">Tous les projets</a> <a href="#haut">Retour en haut ↑</a></footer>
-<script src="city.js"></script><script type="module" src="tour.js?v=6"></script><script type="module" src="visite.js"></script></html>
+</div>
+<div class="story" id="etude">
+<div><h2>Technologies</h2><ul class="outils"><li>Kotlin</li><li>React Native</li><li>Node.js</li><li>MQTT</li><li>PostGIS</li></ul><p>SOS reçu en 210 ms : délai médian sur 30 essais entre deux téléphones. En décembre 2026, 593 tests automatisés réussis.</p></div></div>
+</main>
+<footer>Mpungu Fabrizi David <a href="../villago/">VillaGo →</a></footer>
+<script type="module" src="partie.js"></script>
+</body></html>

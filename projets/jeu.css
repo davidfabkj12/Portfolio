@@ -6,6 +6,8 @@
 .cibles .objet{position:absolute;min-width:0;min-height:0;border-radius:0}
 .cibles .objet:hover{color:#16142a;text-decoration:none}
 .cibles span{font:600 14px/1.5 Sora,system-ui,sans-serif}
+/* Le nom est déjà dessiné dessous : il ne reste que pour les lecteurs d’écran. */
+.cibles .lisible span{visibility:visible;left:0;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .jeu .fallback{visibility:visible}
 .jeu.ready .fallback{display:none}
 .jeu:not(.ready) :is(.suivi,.cibles,.note){display:none}
