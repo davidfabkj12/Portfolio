@@ -50,10 +50,13 @@ function dehors(t, coupure) {
 }
 
 /* ---------- La pièce prend la couleur du dehors ---------- */
+function multiplier(c, couleur) {
+  if (!couleur) return; const { width: l, height: h } = c.canvas; c.setTransform(1, 0, 0, 1, 0, 0); forme.clearRect(0, 0, l, h); forme.drawImage(c.canvas, 0, 0);
+  c.globalCompositeOperation = 'multiply'; c.fillStyle = couleur; c.fillRect(0, 0, l, h); c.globalCompositeOperation = 'destination-in'; c.drawImage(forme.canvas, 0, 0, l, h, 0, 0, l, h); c.globalCompositeOperation = 'source-over';
+}
 function teinter(couleur, peint) {
   x = calque; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, calque.canvas.width, calque.canvas.height); x.setTransform(1, 0, 0, 1, gauche, haut); peint();
-  if (couleur) { const { width: l, height: h } = calque.canvas; forme.clearRect(0, 0, l, h); forme.drawImage(calque.canvas, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = couleur; x.fillRect(-gauche, -haut, l, h); x.globalCompositeOperation = 'destination-in'; x.drawImage(forme.canvas, -gauche, -haut); x.globalCompositeOperation = 'source-over'; }
-  x = vue; x.drawImage(calque.canvas, -gauche, -haut);
+  multiplier(calque, couleur); x = vue; x.drawImage(calque.canvas, -gauche, -haut);
 }
 function objets() {
   // Une lampe, des livres et une plante grasse sur le bureau qui se prolonge sous le texte
@@ -63,6 +66,27 @@ function objets() {
   if (large > 176) { r('#3f9e72', 158, 88, 3, 14); r('#56b98a', 152, 84, 7, 4); r('#56b98a', 161, 80, 7, 4); r('#3f9e72', 154, 92, 6, 3); r('#3f9e72', 161, 90, 7, 3); r('#56b98a', 157, 78, 4, 6); r('#e0503f', 153, 102, 13, 9); r('#b83a2c', 153, 102, 13, 2); r('#b83a2c', 155, 111, 9, 1); }
 }
 function eclairer() { r('#fff3c4', -14, 97, 8, 2); for (let j = 0; j < 24; j++) { const l = 10 + Math.floor(j / 2) * 2; r('rgba(255,210,120,.2)', -10 - l / 2, 99 + j, l, 1); } for (const [b, l, h] of [[115, 50, 9], [117, 62, 5]]) r('rgba(255,196,110,.22)', -10 - l / 2, b, l, h); }
+
+/* ---------- L'étagère : des objets de 18 × 15 pixels, montrés en double sur l'écran ---------- */
+const caisse = (a, b) => { r('#c98a45', a, b, 8, 6); r('#e8ad66', a, b, 8, 2); r('#fff3d6', a + 3, b, 2, 3); };
+const cle = (a, c) => { r(c, a + 1, 0, 4, 1); r(c, a, 1, 2, 4); r(c, a + 4, 1, 2, 4); r(c, a + 1, 5, 4, 1); r(c, a + 2, 6, 2, 9); r(c, a + 4, 10, 2, 2); r(c, a + 4, 13, 2, 2); };
+const livre = (c, dos, signe, a, b) => () => { r(c, 3, 0, 12, 15); r(dos, 3, 0, 2, 15); r('#fffdf7', 5, 12, 10, 2); r(dos, 3, 14, 12, 1); dessin(signe, { w: '#ffffff', s: '#ffd257' }, a, b); };
+const OBJETS = {
+  robot(u) { const p = Math.floor(u * 6) % 2; r('#1b1733', 4, 0, 10, 10); r('#acfff1', 5, 1, 8, 8); r('#1b1733', 7, 3, 1, 2); r('#1b1733', 10, 3, 1, 2); r('#1b1733', 6, 5, 1, 1); r('#1b1733', 11, 5, 1, 1); r('#1b1733', 7, 6, 4, 1); r('#9aa6c9', 8, 10, 2, 1); r('#ff586d', 2, 11, 14, 2); r('#1b1733', 3, 12, 4, 3); r('#1b1733', 11, 12, 4, 3); r('#9aa6c9', 4 + p, 13, 1, 1); r('#9aa6c9', 12 + p, 13, 1, 1); },
+  stock(u) { const n = u ? Math.floor(u * 1.5) % 5 : 3; if (n > 0) caisse(1, 9); if (n > 1) caisse(9, 9); if (n > 2) caisse(5, 3); },
+  dreamcode(u) { r('#4a5484', 1, 0, 16, 12); r('#fffdf7', 2, 1, 14, 10); ['#7b5cc0', '#17a673', '#ff586d'].forEach((c, i) => { const n = Math.round((3 + i * 2) * (u ? entre(u % 5, i * .5, i * .5 + 1) : 1)); r(c, 4 + i * 4, 10 - n, 3, n); }); r('#4a5484', 8, 12, 2, 2); r('#4a5484', 5, 14, 8, 1); },
+  rsa(u) { const e = Math.floor(u) % 2; cle(e ? 10 : 2, '#f2b632'); cle(e ? 2 : 10, '#2fa890'); },
+  aes(u) { const o = Math.floor(u) % 2 * 2; r('#8b97bd', 6, 0, 6, 2); r('#8b97bd', 4, 1, 2, 5); r('#8b97bd', 12, 1, 2, 5 - o); r('#6f50b8', 2, 6, 14, 9); r('#9a80d8', 2, 6, 14, 1); r('#1b1733', 8, 8, 2, 2); r('#1b1733', 8, 10, 2, 3); },
+  diplome() { r('#a5622e', 0, 0, 18, 15); r('#d99a4e', 0, 0, 18, 1); r('#fffdf7', 2, 2, 14, 11); r('#9a93bd', 5, 4, 8, 1); r('#cfc9e0', 4, 6, 10, 1); r('#cfc9e0', 4, 8, 6, 1); r('#e0344f', 12, 8, 3, 3); r('#a91a37', 12, 11, 1, 2); r('#a91a37', 14, 11, 1, 2); },
+  web: livre('#2f74c9', '#1f5299', ['wwwwwwww', 'wswswwww', 'wwwwwwww', 'w......w', 'w.www..w', 'w......w', 'wwwwwwww'], 6, 3),
+  mobile: livre('#1f9a78', '#14705a', ['wwwwww', 'w....w', 'w....w', 'w....w', 'w....w', 'w....w', 'wwssww', 'wwwwww'], 7, 2),
+  donnees: livre('#d9662b', '#a84817', ['.wwww.', 'wwwwww', 'w....w', 'wwwwww', 'w....w', '.wwww.'], 7, 3),
+  serveurs: livre('#5b4bb0', '#41348a', ['wwwwww', 'wwwwsw', '......', 'wwwwww', 'wwwwsw'], 7, 4),
+  ia: livre('#c42f5b', '#951d41', ['..wwww..', '.w.ss.w.', 'w.ssss.w', 'w.ssss.w', '.w.ss.w.', '..wwww..'], 6, 3)
+};
+const choix = { autres: 'robot', competences: 'diplome' }, objetsPoses = [...document.querySelectorAll('[data-objet]')];
+function montrer(u) { raye(); const o = choix[scene], a = o === 'robot' ? Math.round(Math.sin(u * 1.6) * 7) : 0; x.save(); x.translate(78 + a, 64); x.scale(2, 2); OBJETS[o](u); x.restore(); }
+function garnir() { for (const b of objetsPoses) { x = b.querySelector('canvas').getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 18, 15); OBJETS[b.dataset.objet](0); multiplier(x, M.david); } x = vue; }
 
 /* ---------- L'écran : 52 × 34 pixels ---------- */
 const fondEcran = c => r(c, 70, 62, 52, 34);
@@ -102,16 +126,12 @@ const SCENES = {
   vision: { duree: 12, fin: 2.5, ecran(u) {
     fondEcran('#3a2c66'); r('#8a5744', 70, 88, 52, 8); const p = pasChat(Math.floor(u * 9) / 9), a = 72 + (p.a - 71) * .42; dessin(CHAT[p.marche ? Math.floor(u * 5) % 2 : 0], ROUX, a, 73, 2, p.gauche); cadrer(a - 2, 70, 36, 23, '#acfff1'); r('#acfff1', a - 2, 63, 18, 8); ecrire('CHAT', a, 64, '#1b1733');
   }, devant(u) { const p = pasChat(u), q = pasChat(Math.floor(u * 9) / 9), s = Math.round(Math.sin(saut * Math.PI) * 12); dessin(CHAT[p.marche ? Math.floor(u * 5) % 2 : 0], ROUX, p.a, 49 - s, 1, p.gauche); cadrer(q.a - 3, 46 - s, 22, 14, M.encre); } },
-  autres: { duree: 10, fin: 2, ecran(u) { code(u, 1.4); }, devant(u) {          // le robot piloté par un vieux téléphone
-    const d = u % 10, a = 72 + (d < 5 ? entre(d, .3, 4.5) : 1 - entre(d, 5.5, 9.5)) * 36; r('#1b1733', a + 3, 42, 8, 11); r('#acfff1', a + 4, 43, 6, 8); r('#1b1733', a + 5 + (d < 5 ? 1 : 0), 46, 1, 2); r('#1b1733', a + 8 + (d < 5 ? 0 : -1), 46, 1, 2); r('#ff586d', a, 53, 14, 3); r('#1b1733', a + 1, 55, 4, 3); r('#1b1733', a + 9, 55, 4, 3); r('#9aa6c9', a + 2 + Math.floor(u * 6) % 2, 56, 1, 1); r('#9aa6c9', a + 10 + Math.floor(u * 6) % 2, 56, 1, 1);
-  } },
-  competences: { fin: 6, ecran(u) { code(u, 3); } },
+  autres: { fin: 2, ecran: montrer },
+  competences: { fin: 3.2, ecran: montrer },
   contact: { fin: 1.2, mot: 'MERCI !', ecran(u) {
     raye(); const o = u > 1.4; r('#ffffff', 84, 70, 25, 17); for (let i = 0; i < 8; i++) { if (o) r(i ? '#dfe7f5' : '#ffffff', 84 + i * 1.5, 69 - i, 25 - i * 3, 1); else { r('#9fb0cc', 84 + i * 1.5, 70 + i, 2, 1); r('#9fb0cc', 107 - i * 1.5, 70 + i, 2, 1); } } r('#ff586d', 95, 77, 3, 3); if (u % 1 < .6) r('#ff586d', 112, 89, 6, 3);
   }, devant(u) { const v = entre(u, 1.5, 5); if (!v || v === 1) return; const a = 92 + v * 66, b = 66 - v * 74 - Math.sin(v * 7) * 4; dessin(['.........w', '......www.', '...wwwsw..', 'wwwwssww..', '..sssww...', '...s.w....'], { w: '#ffffff', s: '#a9bcd8' }, a, b); } }
 };
-const LIGNES = [[2, 14, '#ff7d8c'], [6, 20, '#ffd3a1'], [6, 12, '#7fe0ee'], [10, 24, '#8f86c9'], [10, 9, '#ff7d8c'], [6, 7, '#ffd3a1'], [2, 18, '#7fe0ee'], [2, 30, '#8f86c9'], [6, 16, '#acfff1'], [10, 21, '#ffd3a1'], [6, 11, '#ff7d8c'], [2, 8, '#7fe0ee']];
-function code(u, vite) { fondEcran('#20264a'); const n = u * vite, pas = Math.max(0, Math.floor(n) - 9); for (let j = 0; j < 10; j++) { const i = j + pas; if (i > n) break; const [a, l, c] = LIGNES[i % LIGNES.length], f = Math.min(1, n - i); r(c, 72 + a, 64 + j * 3, Math.max(1, Math.round(l * f)), 1); } }
 
 /* ---------- David se retourne vers le visiteur pour l'accueillir et le remercier ---------- */
 function deFace(t, u) {
@@ -160,7 +180,7 @@ function mesurer() {
   for (const c of [toile, calque.canvas, forme.canvas, avant.canvas]) { c.width = gauche + large; c.height = lignes; } rebord.width = Math.max(1, gauche); rebord.height = 42; fondu = 0;
   for (const c of [vue, calque, forme, avant, planche]) c.imageSmoothingEnabled = false;
   toile.style.width = px(gauche + large); toile.style.height = px(lignes); rebord.style.width = px(gauche); rebord.style.height = px(42); racine.style.setProperty('--rebord', gauche && rebord.offsetHeight ? px(Math.min(42, lignes - haut - 102)) : '0px');
-  placer(); peindre(calme.matches ? 8 : temps(), calme.matches ? SCENES[scene].fin : temps() - debut);
+  racine.style.setProperty('--case', Math.max(k, Math.round(3.6 * d)) / d + 'px'); placer(); garnir(); peindre(calme.matches ? 8 : temps(), calme.matches ? SCENES[scene].fin : temps() - debut);
 }
 
 /* ---------- L'heure : celle du visiteur, ou la nuit s'il préfère le thème sombre ; toucher l'astre en change ---------- */
@@ -171,7 +191,7 @@ function placer() {
 }
 function eclairage(moment) {
   if (moment === racine.dataset.moment) return; if (!calme.matches) { avant.setTransform(1, 0, 0, 1, 0, 0); avant.drawImage(toile, 0, 0); fondu = 1; }
-  racine.dataset.moment = moment; M = LUMIERES[moment]; placer(); reveiller();
+  racine.dataset.moment = moment; M = LUMIERES[moment]; placer(); garnir(); reveiller();
 }
 astre.addEventListener('click', () => { const m = ORDRE[(ORDRE.indexOf(racine.dataset.moment) + 1) % 4]; try { sessionStorage.moment = m; } catch { /* le choix vaut pour cette page */ } choisi = true; if (SCENES[scene].mot) debut = temps(); eclairage(m); });
 let choisi = false; try { choisi = !!sessionStorage.moment; } catch { /* stockage refusé */ }
@@ -186,6 +206,12 @@ function choisir() {
   for (const q of etapes) q.classList.toggle('lu', q === e); if (e.dataset.scene !== scene) { scene = e.dataset.scene; debut = temps(); } reveiller();
 }
 for (const e of document.querySelectorAll('article')) { e.addEventListener('pointerenter', p => { if (p.pointerType === 'mouse') { survol = e; choisir(); } }); e.addEventListener('pointerleave', () => { if (survol) { survol = null; choisir(); } }); }
+
+/* ---------- Toucher un objet de l'étagère l'ouvre et le montre à l'écran ---------- */
+for (const b of objetsPoses) b.addEventListener('click', () => {
+  const rayon = b.closest('[data-scene]'); for (const q of rayon.querySelectorAll('[data-objet]')) { q.setAttribute('aria-expanded', q === b); q.parentElement.classList.toggle('choisi', q === b); }
+  choix[rayon.dataset.scene] = b.dataset.objet; scene = rayon.dataset.scene; debut = temps(); reveiller();
+});
 
 /* ---------- Le chat saute, le café fume ---------- */
 const sous = p => { const b = toile.getBoundingClientRect(), a = (p.clientX - b.x) / b.width * toile.width - gauche, c = (p.clientY - b.y) / b.height * toile.height - haut; return a > 119 && a < 140 && c > 106 && c < 124 ? 'tasse' : scene === 'vision' && a > 68 && a < 126 && c > 44 && c < 60 ? 'chat' : ''; };

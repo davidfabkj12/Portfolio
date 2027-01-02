@@ -1,10 +1,10 @@
 /* Une seule image : le ciel de Lubumbashi, le bureau de David en bas, et le texte posé dans le ciel.
    La lumière suit l'heure du visiteur, ou la nuit avec le thème sombre (data-moment, posé dans l'en-tête). */
 @font-face{font-family:Sora;src:url(../assets/fonts/sora/sora-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{--encre:#1b1733;--doux:#39355a;--trait:#c21f3e;--bouton:#c21f3e;--bouton-texte:#fff;--ombre:#ffd257;--page:#eff9f4;--ciel:#8ad4ec,#a8e0f0,#c6ecf2,#e0f5ef,#f3f9ea;--zone:47;--colonne:calc(100vw - var(--zone)*1vw);--rebord:0px}
-[data-moment=matin]{--ombre:#ffb65e;--page:#fdf0f2;--ciel:#bfd2f5,#dbd2f0,#f5d3e0,#ffdccf,#fff0d8}
-[data-moment=soir]{--doux:#352c52;--trait:#a8123a;--bouton:#a8123a;--ombre:#624e91;--page:#ffe4dd;--ciel:#b0a9e6,#d3abe0,#f3b0c9,#ffbda3,#ffdba3}
-[data-moment=nuit]{color-scheme:dark;--encre:#f4f1ff;--doux:#d3cdf0;--trait:#ff8a97;--bouton:#ff7082;--bouton-texte:#17173d;--ombre:#5a48a0;--page:#232154;--ciel:#17173d,#201f4f,#2b2964,#3a3277,#4b3b87}
+:root{--encre:#1b1733;--doux:#39355a;--trait:#c21f3e;--bouton:#c21f3e;--bouton-texte:#fff;--ombre:#ffd257;--page:#eff9f4;--ciel:#8ad4ec,#a8e0f0,#c6ecf2,#e0f5ef,#f3f9ea;--zone:47;--colonne:calc(100vw - var(--zone)*1vw);--rebord:0px;--case:4px;--bois:#f4bd78;--bois-ombre:#cf8442}
+[data-moment=matin]{--ombre:#ffb65e;--page:#fdf0f2;--ciel:#bfd2f5,#dbd2f0,#f5d3e0,#ffdccf,#fff0d8;--bois:#f4ad6b;--bois-ombre:#cf793b}
+[data-moment=soir]{--bois:#e69160;--bois-ombre:#c36535;--doux:#352c52;--trait:#a8123a;--bouton:#a8123a;--ombre:#624e91;--page:#ffe4dd;--ciel:#b0a9e6,#d3abe0,#f3b0c9,#ffbda3,#ffdba3}
+[data-moment=nuit]{color-scheme:dark;--bois:#8a5f68;--bois-ombre:#5c3a4a;--encre:#f4f1ff;--doux:#d3cdf0;--trait:#ff8a97;--bouton:#ff7082;--bouton-texte:#17173d;--ombre:#5a48a0;--page:#232154;--ciel:#17173d,#201f4f,#2b2964,#3a3277,#4b3b87}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--page) linear-gradient(var(--ciel)) fixed;color:var(--encre);font:400 clamp(17px,10px + .56vw,26px)/1.6 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(var(--rebord) + 16px)}
 ul{list-style:none}
@@ -12,7 +12,7 @@ a{color:inherit;font-weight:600;text-underline-offset:6px;text-decoration-thickn
 a:hover{text-decoration-thickness:5px}
 :focus-visible{outline:3px solid var(--encre);outline-offset:4px}
 h1,h2,h3{line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
-p,dd{text-wrap:pretty}
+p{text-wrap:pretty}
 .saut{position:fixed;left:-9999px;z-index:5;background:var(--encre);color:var(--page);padding:12px 18px}
 .saut:focus{left:16px;top:12px}
 
@@ -55,16 +55,25 @@ article:hover a{text-decoration-thickness:5px}
 article a:focus-visible{outline:0}
 article:has(a:focus-visible){outline:3px solid var(--encre);outline-offset:-4px}
 
-main>section:nth-child(n+3){padding:clamp(40px,7svh,80px) 0}
-li{padding:8px 0;color:var(--doux);font-size:.9rem}
-li b{display:block;color:var(--encre);font-size:1.06rem;font-weight:600;line-height:1.35}
-ul,dl{margin-top:18px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px}
-dt{font-weight:600}
-dd{color:var(--doux)}
-li a,dd a{padding:8px 0;font-weight:400;text-decoration-thickness:2px}
+/* L'étagère : un objet touché s'ouvre, une seule ligne de texte à la fois */
+.rayon{display:flex;flex-direction:column;justify-content:center;min-height:67svh;padding:24px 0}
+.rayon h2{font-size:clamp(42px,5vw,104px);letter-spacing:-.05em;color:var(--encre)}
+.etagere{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(18px,4svh,48px)}
+#features .etagere{grid-template-columns:repeat(6,1fr)}
+.etagere li{display:contents}
+.etagere button{grid-row:1;min-width:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.case{display:flex;align-items:flex-end;justify-content:center;height:clamp(66px,5.8vw,156px);border-bottom:clamp(8px,.6vw,16px) solid var(--bois);box-shadow:0 clamp(4px,.3vw,8px) 0 var(--bois-ombre)}
+.case canvas{width:calc(18*var(--case));height:calc(15*var(--case));image-rendering:pixelated;transition:transform .16s steps(3)}
+button:hover canvas{transform:translateY(calc(-1*var(--case)))}
+.choisi canvas,.choisi button:hover canvas{transform:translateY(calc(-2*var(--case)))}
+.nom{display:inline-block;margin-top:14px;padding-bottom:3px;border-bottom:3px solid transparent;font-size:.85rem;line-height:1.5}
+.choisi .nom{border-color:var(--trait);font-weight:700}
+.etagere p{grid-row:2;grid-column:1/-1;min-height:4.6em;margin-top:22px;max-width:30em;font-size:1.1rem;line-height:1.5;color:var(--doux)}
+.etagere b{display:block;color:var(--encre);font-weight:600}
+.etagere p a{font-weight:400;text-decoration-thickness:2px}
+[data-moment] .etagere li:not(.choisi) p{display:none}
 main>.contact{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:78svh}
-.contact h2{font-size:clamp(36px,4.2vw,88px);line-height:1.02;letter-spacing:-.045em;color:var(--encre)}
+.contact h2{font-size:clamp(36px,4.2vw,88px);letter-spacing:-.045em;color:var(--encre)}
 .mail{margin-top:16px;padding:8px 0;font-size:clamp(19px,2vw,36px);letter-spacing:-.02em}
 .contact .invite{margin-top:18px;font-size:1.25rem}
 .avis{min-height:1.7em;color:var(--doux);font-size:.9rem}
@@ -84,6 +93,8 @@ main>.contact{display:flex;flex-direction:column;justify-content:center;align-it
   .intro .role{margin-top:12px}.intro .role+p{margin-top:12px;font-size:1.12rem}.actions{margin-top:24px;gap:10px 26px}
   article,h2+article{min-height:46svh;justify-content:flex-start;padding:26px 0;scroll-margin-top:0}
   article p{font-size:1.12rem;margin-top:14px}
+  /* Trois objets par planche */
+  .rayon{min-height:0;padding:34px 0}.etagere,#features .etagere{grid-template-columns:repeat(3,1fr);row-gap:18px}.etagere button{grid-row:auto}.etagere p{grid-row:auto;order:1;margin-top:0;font-size:1.05rem}
   main>.contact{min-height:58svh;justify-content:flex-start}
   .contact .liens{gap:0 18px}.contact p a{font-size:15px}
 }
@@ -91,8 +102,8 @@ main>.contact{display:flex;flex-direction:column;justify-content:center;align-it
 @media (max-height:480px) and (orientation:landscape){
   html{font-size:16px}main,header{background:var(--page)}main{min-height:100vh}.rebord{display:none}
   h1{font-size:42px}.intro{padding-top:60px}.intro .role{margin-top:8px}.intro .role+p{margin-top:8px;font-size:1rem}.actions{margin-top:16px}
+  .etagere,#features .etagere{grid-template-columns:repeat(3,1fr);row-gap:14px}.etagere button{grid-row:auto}.etagere p{grid-row:auto;order:1;margin-top:0}
 }
-@media (max-width:360px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:12px}}
 
 /* Sans script : une image fixe à côté du texte */
 html:not([data-moment]) .fenetre{left:auto;width:calc(var(--zone)*1vw);background:url(apercu.png) 0 100%/cover no-repeat;image-rendering:pixelated}
