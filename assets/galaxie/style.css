@@ -53,6 +53,6 @@ nav{position:relative;pointer-events:auto}
 #fiche ul+p{margin-top:14px}
 #suivant{position:sticky;bottom:0;box-shadow:0 26px 0 var(--panneau),0 -8px 0 var(--panneau);margin-top:22px;width:100%;min-height:46px;background:var(--panneau);border:2px solid var(--menthe);font-weight:600;padding:9px 14px;font-size:15px}#suivant:hover{background:var(--menthe);color:#0d0c1a}
 #voile{position:fixed;inset:0;background:#cfeee6;opacity:0;pointer-events:none}
-@media (max-width:760px){#fiche h2{font-size:25px}header{gap:8px}.nom,.simple,#ouvrir-carte{white-space:nowrap;font-size:14px}.simple,#ouvrir-carte{padding:9px 10px}#carte{right:-60px;width:220px}}
+@media (max-width:760px){#fiche h2{font-size:25px}header{gap:8px}.nom,.simple,#ouvrir-carte{white-space:nowrap;font-size:14px}.simple,#ouvrir-carte{padding:9px 10px}#carte{width:220px}}
 @media (max-width:360px){.nom{display:none}nav{margin-left:auto}}
 .direct{display:block;width:fit-content;color:var(--menthe);font-size:15px;padding:12px 0;margin-top:12px;text-underline-offset:5px}

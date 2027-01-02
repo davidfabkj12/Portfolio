@@ -30,7 +30,6 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 
 <header>
   <a class="nom" href="./" aria-label="DF · Mpungu Fabrizi David · Accueil"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle fill="#ff7b81" cx="22" cy="22" r="13"/><ellipse cx="22" cy="22" rx="22" ry="6" fill="none" stroke="#aeffed" stroke-width="2" transform="rotate(-32 22 22)"/></svg>DF</a>
-  <button class="ouvrir-atlas" type="button">Liste des projets</button>
   <nav aria-label="Destinations">
     <button id="ouvrir-carte" type="button" aria-expanded="false" aria-controls="carte" hidden>Carte du ciel</button>
     <ul id="carte" hidden></ul>
@@ -66,79 +65,64 @@ if (['#features', '#faq', '#team', '#contact'].includes(location.hash)) location
 <div id="bulle" class="parole" hidden><div><p aria-hidden="true"></p><div class="suites"></div></div></div>
 <p id="annonce" class="lecteur" role="status"></p>
 
-<dialog id="atlas" class="atlas" aria-labelledby="atlas-titre">
-  <button data-dismiss aria-label="Fermer la liste des projets">×</button>
-  <h2 id="atlas-titre">Les projets</h2>
-  <p class="guide">Ouvrez un projet ou rejoignez sa planète en 3D.</p>
-  <div class="destinations"></div>
-</dialog>
+<section id="trouvailles" aria-label="Objets à toucher" hidden></section>
 <section id="fiche" aria-live="polite" tabindex="-1" hidden>
 <button id="fermer" type="button">Fermer</button>
 <article data-lieu="lushisure" hidden>
   <h2>Alerte Géo</h2>
-  <p><a class="action" href="projets/alerte-geo/">Suivre un SOS →</a></p>
+  <p><a class="action" href="projets/alerte-geo/">Simuler un SOS</a></p>
 </article>
 <article data-lieu="villago" hidden>
   <h2>VillaGo</h2>
-  <p><a class="action" href="projets/villago/">Visiter la villa →</a></p>
+  <p><a class="action" href="projets/villago/">Chercher une maison</a></p>
 </article>
 <article data-lieu="courrier" hidden>
   <h2>Courrier</h2>
-  <p><a class="action" href="projets/courrier/">Suivre une lettre →</a></p>
+  <p><a class="action" href="projets/courrier/">Tenir le guichet</a></p>
 </article>
 <article data-lieu="vision" hidden>
-  <h2>IA et vision</h2>
-  <p><a class="action" href="projets/vision/">Explorer l’objectif →</a></p>
+  <h2>Vision</h2>
+  <p><a class="action" href="projets/vision/">Trouver la fausse image</a></p>
 </article>
 <article data-lieu="autres" hidden>
   <h2>Autres projets</h2>
-  <h3>Robot piloté par un smartphone recyclé</h3>
-  <p>Un ancien téléphone sert d’unité de calcul et de caméra, et commande les moteurs par Bluetooth. <span class="outils">Android, Arduino</span></p>
-  <h3>Gestion d’articles sur Android</h3>
-  <p>Gestion de stock hors ligne : articles, catégories, alertes de seuil. <span class="outils">Kotlin, SQLite</span></p>
-  <h3>Dreamcode Hub</h3>
-  <p>Outil de gestion interne : clients, projets, finances, stock, réunions et journal d’audit. <span class="outils">React, API Python</span></p>
-  <h3>Poignée de main RSA</h3>
-  <p>Un client et un serveur échangent leurs clés RSA, puis chiffrent leurs messages en AES-256-GCM. <a href="https://github.com/davidfabkj12/RSA-Handshake">Code RSA sur GitHub</a></p>
-  <h3>Chiffrement AES</h3>
-  <p>Application Windows qui chiffre et déchiffre du texte ou des fichiers, et affiche la matrice d’état. <a href="https://github.com/davidfabkj12/AES">Code AES sur GitHub</a></p>
+  <p class="invite">Touchez un objet.</p>
+  <div class="details">
+    <p data-detail="robot" data-nom="Robot"><b>Un robot piloté par un vieux smartphone.</b> Android, Arduino</p>
+    <p data-detail="stock" data-nom="Stock"><b>Une gestion de stock qui marche hors ligne.</b> Kotlin, SQLite</p>
+    <p data-detail="dreamcode" data-nom="Dreamcode"><b>La gestion interne de Dreamcode Hub.</b> React, Python</p>
+    <p data-detail="rsa" data-nom="RSA"><b>Un échange de clés RSA.</b> Python, FastAPI, <a href="https://github.com/davidfabkj12/RSA-Handshake" aria-label="code sur GitHub, échange de clés RSA">code sur GitHub</a></p>
+    <p data-detail="aes" data-nom="AES"><b>Un outil de chiffrement AES.</b> C#, .NET&nbsp;8, <a href="https://github.com/davidfabkj12/AES" aria-label="code sur GitHub, chiffrement AES">code sur GitHub</a></p>
+  </div>
 </article>
 <article data-lieu="competences" hidden>
   <h2>Compétences</h2>
-  <h3>Développement web</h3>
-  <p class="outils">React, TypeScript, Node.js, Express, PHP, htmx, Bootstrap</p>
-  <h3>Backend Python</h3>
-  <p class="outils">Django, DRF, Channels, FastAPI, Flask</p>
-  <h3>Mobile et objets connectés</h3>
-  <p class="outils">Kotlin, Java, React Native, Flutter, Arduino, GPS</p>
-  <h3>Bases de données</h3>
-  <p class="outils">PostgreSQL, PostGIS, SQL Server, MySQL, SQLite, MongoDB, procédures stockées</p>
-  <h3>DevOps et infrastructure</h3>
-  <p class="outils">Docker, Compose, GitHub Actions, Linux, VPS, MQTT</p>
-  <h3>Sécurité</h3>
-  <p class="outils">AES, RSA, JWT, permissions</p>
-  <h3>IA et vision</h3>
-  <p class="outils">TensorFlow, Keras, OpenCV, YOLO</p>
-  <h3>Conception</h3>
-  <p class="outils">Analyse du besoin, UML, modèle physique de données, documentation, tests automatisés</p>
+  <p class="invite">Touchez un objet.</p>
+  <div class="details">
+    <p data-detail="diplome" data-nom="Diplôme"><b>Licence en génie logiciel, grande distinction.</b> Certificats SoloLearn&nbsp;: <a href="assets/images/certificat-web.jpg" aria-label="certificat de développement web">web</a> et <a href="assets/images/certificat-python.jpg" aria-label="certificat Python">Python</a></p>
+    <p data-detail="web" data-nom="Web"><b>Le web, des deux côtés.</b> React, TypeScript, Node.js, Express, Django, FastAPI, Flask, PHP, htmx</p>
+    <p data-detail="mobile" data-nom="Mobile"><b>Les applications mobiles.</b> Kotlin, Java, React Native, Flutter</p>
+    <p data-detail="donnees" data-nom="Données"><b>Les bases de données.</b> PostgreSQL, PostGIS, SQL Server, MySQL, SQLite, MongoDB</p>
+    <p data-detail="serveurs" data-nom="Serveurs"><b>La mise en ligne.</b> Docker, GitHub Actions, Linux, MQTT</p>
+    <p data-detail="ia" data-nom="IA"><b>L’image et l’IA.</b> TensorFlow, Keras, OpenCV, YOLO</p>
+  </div>
 </article>
 <article data-lieu="apropos" hidden>
   <h2>À propos</h2>
-  <p>Mpungu Fabrizi David, développeur logiciel. Je développe des applications web et mobiles. Je conçois les API, je structure les bases de données et j’automatise les déploiements.</p>
-  <p>Sur Alerte Géo, j’ai testé l’envoi d’un SOS entre deux téléphones en coupant le réseau pendant dix secondes. Ce qui m’intéressait, c’était de vérifier que le message partirait bien au retour de la connexion.</p>
-  <p>Français et swahili courants, anglais niveau B2.</p>
-  <p><a class="action" href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf" download>Télécharger mon CV (PDF, 163 Ko)</a></p>
+  <p>Je développe des applications web et mobiles, de l’analyse à la mise en ligne. J’ai étudié le génie logiciel ici, à Lubumbashi.</p>
+  <p>Français, swahili et anglais (B2).</p>
+  <p><a class="action" href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf">Voir mon CV (PDF, 163 Ko)</a></p>
 </article>
 <article data-lieu="contact" hidden>
   <h2>Contact</h2>
-  <p>Vous avez un projet en tête ? Écrivez-moi pour en discuter.</p>
+  <p>Un poste ou un projet à me proposer&nbsp;? Écrivez-moi.</p>
   <p><a class="action" href="mailto:davidfabrizi.dev@gmail.com">davidfabrizi.dev@gmail.com</a></p>
   <ul class="liens">
-    <li><a href="https://github.com/davidfabkj12">GitHub</a></li>
+    <li><a href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf">Mon CV</a></li>
     <li><a href="https://www.linkedin.com/in/david-fabrizi-99b759353">LinkedIn</a></li>
+    <li><a href="https://github.com/davidfabkj12">GitHub</a></li>
     <li><a href="https://www.instagram.com/david__fabz_">Instagram</a></li>
     <li><a href="https://www.facebook.com/share/19As3YRvzL/">Facebook</a></li>
-    <li><a href="assets/cv/CV_MPUNGU_FABRIZI_David.pdf" download>CV (PDF, 163 Ko)</a></li>
   </ul>
 </article>
 <button id="suivant" type="button"></button>

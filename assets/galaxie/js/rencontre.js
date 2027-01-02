@@ -17,11 +17,11 @@ export function rencontre({ T, camera, canvas, piece, ecran, projets, calme, enC
     minuteurs.forEach(clearTimeout); minuteurs = []; cancelAnimationFrame(frappe); bulle.hidden = true;
     if (retourner) face = false;
   }
-  /** Affiche une phrase lettre par lettre. liens : [[texte, adresse, téléchargement ?]]. Sans lien, elle s'efface seule. */
+  /** Affiche une phrase lettre par lettre. liens : [[texte, adresse]]. Sans lien, elle s'efface seule. */
   function dire(phrase, liens = [], duree = 5200) {
     cancelAnimationFrame(frappe); annonce.textContent = phrase;
     const vu = document.createElement('span'), reste = document.createElement('span'); reste.className = 'reste'; texte.replaceChildren(vu, reste);
-    suites.replaceChildren(...liens.map(([nom, href, fichier]) => { const a = document.createElement('a'); a.href = href; a.textContent = nom; if (fichier) a.download = ''; return a; }));
+    suites.replaceChildren(...liens.map(([nom, href]) => { const a = document.createElement('a'); a.href = href; a.textContent = nom; return a; }));
     suites.hidden = !liens.length; bulle.hidden = false;
     const debut = performance.now();
     (function lettre(t) {
@@ -37,7 +37,7 @@ export function rencontre({ T, camera, canvas, piece, ecran, projets, calme, enC
   const objets = {
     david: { nom: () => 'Parler à David', point: [1.05, 1.75, 0], zone: boite([-1.1, -1.9, -1.5], [1.1, 2.1, 1.2]), action() {
       face = true; salut = propos ? 0 : 1.6;
-      dire(['Je développe des applications web et mobiles.', 'J’ai une licence en génie logiciel, faite ici à Lubumbashi.', 'Je parle français et swahili. En anglais, j’ai le niveau B2.'][propos++ % 3], [['M’écrire', MAIL], ['Mon CV', CV, true]]);
+      dire(['Je développe des applications web et mobiles.', 'J’ai une licence en génie logiciel, faite ici à Lubumbashi.', 'Je parle français et swahili. En anglais, j’ai le niveau B2.'][propos++ % 3], [['M’écrire', MAIL], ['Mon CV', CV]]);
     } },
     reseau: { nom: () => etat.reseau ? 'Couper le réseau' : 'Rétablir le réseau', point: [-5.8, 2.35, -4.4], zone: boite([-7.8, .3, -5.8], [-3.8, 4.4, -4.3]), action() { etat.reseau ? couper() : retablir(); } },
     fenetre: { nom: () => etat.store ? 'Baisser le store' : 'Lever le store', point: [3.4, 5.6, -5.6], zone: boite([-3.2, 2.3, -5.9], [5.6, 7.6, -5.5]), action() {
