@@ -1,9 +1,9 @@
 // La partie commune aux projets à jouer : ce que dit David, les objets à toucher, les étapes, le clavier.
 /**
  * creer(canvas, calme) construit la scène ; noms donne l'étiquette de chaque objet, dans l'ordre affiché ;
- * dessus liste ceux dont l'étiquette se place au-dessus ; debut(outils) raconte la partie.
+ * dessus liste ceux dont l'étiquette se place au-dessus ; lisibles, ceux qui portent déjà leur nom à l'écran ; debut(outils) raconte la partie.
  */
-export function jeu({ creer, noms, dessus = [], debut }) {
+export function jeu({ creer, noms, dessus = [], lisibles = [], debut }) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, hote = document.querySelector('.jeu');
   const canvas = hote.querySelector('canvas'), cibles = hote.querySelector('.cibles'), suivi = [...hote.querySelectorAll('.suivi li')], dit = document.querySelector('.david p'), final = [...hote.querySelectorAll('.note button')], rejouer = hote.querySelector('[data-rejouer]');
   let scene;
@@ -13,7 +13,7 @@ export function jeu({ creer, noms, dessus = [], debut }) {
 
   let choix = {}, occupe = false, garde = false;      // garde : le clavier était sur la scène
   const boutons = Object.fromEntries(Object.entries(noms).map(([id, nom]) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'objet nomme' + (dessus.includes(id) ? ' dessus' : ''); b.hidden = true; b.dataset.objet = id;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'objet ' + (lisibles.includes(id) ? 'lisible' : 'nomme') + (dessus.includes(id) ? ' dessus' : ''); b.hidden = true; b.dataset.objet = id;
     const s = document.createElement('span'); s.textContent = nom; b.append(s); b.addEventListener('click', () => choisir(id)); cibles.append(b); return [id, b];
   }));
   const visibles = () => Object.values(boutons).filter(b => !b.hidden);

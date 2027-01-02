@@ -57,8 +57,8 @@ const appoint = new T.DirectionalLight('#ffd9e0', 1.5); scene.add(appoint, appoi
 const vitesse = warp(T); camera.add(vitesse); scene.add(camera);
 const maison = LIEUX.find(l => l.id === 'apropos');
 const monitor = showcase(T, maison.objet, ECRAN, document.querySelectorAll('#accueil .orbits a'), [
-  'projets/alerte-geo/ecrans/2-ouverture2g.png', 'assets/images/villago.webp', null,
-  'assets/images/detecteur-ia.webp', 'projets/alerte-geo/ecrans/2-alerte.png'
+  'projets/alerte-geo/ecrans/sos.webp', 'assets/images/villago.webp', null,
+  'assets/images/detecteur-ia.webp', 'projets/alerte-geo/ecrans/mission.webp'
 ], projets.map(item => item.color));
 maison.objet.userData.portal.visible = false;
 const chezDavid = rencontre({ T, camera, canvas, piece: maison.objet, ecran: monitor, projets, calme, enChambre: () => etat.phase === 'chambre' });

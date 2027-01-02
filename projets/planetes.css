@@ -58,6 +58,7 @@ button{min-width:48px;min-height:48px}
 
 /* Le ciel reste visible d'une escale à l'autre. */
 body{--bg:#080c1b;--ink:#f2f5ff;--accent:#77e4ce;--glow:#16444d}
+body.alerte-geo{--accent:#ff928b;--glow:#4d2138}
 body.courrier{--accent:#f6c77e;--glow:#574038}
 body.vision{--accent:#bda6ff;--glow:#343369}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;
