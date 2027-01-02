@@ -55,7 +55,7 @@ export function rencontre({ T, camera, canvas, piece, ecran, projets, calme, enC
     const b = document.createElement('button'); b.type = 'button'; b.className = 'objet'; b.dataset.objet = id; b.append(document.createElement('span'));
     b.addEventListener('click', () => agir(id)); boutons.append(b); o.bouton = b;
   }
-  const nommer = () => { for (const o of Object.values(objets)) { const n = o.nom(), s = o.bouton.firstChild; if (s.textContent !== n) s.textContent = n; } };
+  const nommer = () => { for (const o of Object.values(objets)) { const n = o.nom(), s = o.bouton.firstChild; if (s.textContent !== n) { s.textContent = n; o.bouton.setAttribute('aria-label', n); } } };
   function agir(id) { taire(); objets[id].bouton.classList.add('vu'); objets[id].action(); nommer(); }
 
   // ---------- La coupure de réseau ----------
