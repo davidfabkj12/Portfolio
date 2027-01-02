@@ -69,35 +69,43 @@ try { if (/^(matin|jour|soir|nuit)$/.test(sessionStorage.moment)) document.docum
   </article>
 </section>
 
-<section data-scene="autres">
+<section class="rayon" data-scene="autres">
   <h2>Et aussi</h2>
-  <ul>
-    <li><b>Robot piloté par un smartphone</b> Android, Arduino</li>
-    <li><b>Gestion de stock hors ligne</b> Kotlin, SQLite</li>
-    <li><b>Dreamcode Hub, gestion interne</b> React, Python</li>
-    <li><b>Échange de clés RSA</b> Python, FastAPI, <a href="https://github.com/davidfabkj12/RSA-Handshake" aria-label="code sur GitHub de l’échange de clés RSA">code sur GitHub</a></li>
-    <li><b>Chiffrement AES</b> C#, .NET&nbsp;8, <a href="https://github.com/davidfabkj12/AES" aria-label="code sur GitHub du chiffrement AES">code sur GitHub</a></li>
+  <ul class="etagere">
+    <li class="choisi"><button type="button" data-objet="robot" aria-expanded="true"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Robot</span></button>
+      <p><b>Un robot piloté par un vieux smartphone.</b> Android, Arduino</p></li>
+    <li><button type="button" data-objet="stock" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Stock</span></button>
+      <p><b>Une gestion de stock qui marche hors ligne.</b> Kotlin, SQLite</p></li>
+    <li><button type="button" data-objet="dreamcode" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Dreamcode</span></button>
+      <p><b>La gestion interne de Dreamcode Hub.</b> React, Python</p></li>
+    <li><button type="button" data-objet="rsa" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">RSA</span></button>
+      <p><b>Un échange de clés RSA.</b> Python, FastAPI, <a href="https://github.com/davidfabkj12/RSA-Handshake" aria-label="code sur GitHub, échange de clés RSA">code sur GitHub</a></p></li>
+    <li><button type="button" data-objet="aes" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">AES</span></button>
+      <p><b>Un outil de chiffrement AES.</b> C#, .NET&nbsp;8, <a href="https://github.com/davidfabkj12/AES" aria-label="code sur GitHub, chiffrement AES">code sur GitHub</a></p></li>
   </ul>
 </section>
 
-<section id="features" data-scene="competences">
-  <h2>Compétences</h2>
-  <dl>
-    <dt>Web</dt><dd>React, TypeScript, Node.js, Express, Django, FastAPI, Flask, PHP, htmx</dd>
-    <dt>Mobile</dt><dd>Kotlin, Java, React Native, Flutter</dd>
-    <dt>Données</dt><dd>PostgreSQL, PostGIS, SQL Server, MySQL, SQLite, MongoDB</dd>
-    <dt>Serveurs</dt><dd>Docker, GitHub Actions, Linux, MQTT</dd>
-    <dt>IA</dt><dd>TensorFlow, Keras, OpenCV, YOLO</dd>
-    <dt>Méthode</dt><dd>Analyse du besoin, UML, tests automatisés</dd>
-    <dt>Diplôme</dt><dd>Licence en génie logiciel, grande distinction</dd>
-    <dt>Certificats</dt><dd><a href="../assets/images/certificat-web.jpg">Développement web</a> et <a href="../assets/images/certificat-python.jpg">Python</a>, SoloLearn</dd>
-    <dt>Langues</dt><dd>Français et swahili courants, anglais B2</dd>
-  </dl>
+<section class="rayon" id="features" data-scene="competences">
+  <h2>Mon bagage</h2>
+  <ul class="etagere">
+    <li class="choisi"><button type="button" data-objet="diplome" aria-expanded="true"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Diplôme</span></button>
+      <p><b>Licence en génie logiciel, grande distinction.</b> Certificats SoloLearn&nbsp;: <a href="../assets/images/certificat-web.jpg" aria-label="certificat de développement web">web</a> et <a href="../assets/images/certificat-python.jpg" aria-label="certificat Python">Python</a></p></li>
+    <li><button type="button" data-objet="web" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Web</span></button>
+      <p>React, TypeScript, Node.js, Express, Django, FastAPI, Flask, PHP, htmx</p></li>
+    <li><button type="button" data-objet="mobile" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Mobile</span></button>
+      <p>Kotlin, Java, React Native, Flutter</p></li>
+    <li><button type="button" data-objet="donnees" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Données</span></button>
+      <p>PostgreSQL, PostGIS, SQL Server, MySQL, SQLite, MongoDB</p></li>
+    <li><button type="button" data-objet="serveurs" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">Serveurs</span></button>
+      <p>Docker, GitHub Actions, Linux, MQTT</p></li>
+    <li><button type="button" data-objet="ia" aria-expanded="false"><span class="case"><canvas width="18" height="15" aria-hidden="true"></canvas></span><span class="nom">IA</span></button>
+      <p>TensorFlow, Keras, OpenCV, YOLO</p></li>
+  </ul>
 </section>
 
 <section class="contact" id="contact" data-scene="contact">
   <h2>Un poste ou un projet à me proposer&nbsp;?</h2>
-  <p class="invite">Écrivez-moi en français ou en anglais.</p>
+  <p class="invite">Écrivez-moi en français, en swahili ou en anglais.</p>
   <a class="mail" href="mailto:davidfabrizi.dev@gmail.com">davidfabrizi.dev@gmail.com</a>
   <span class="avis" role="status"></span>
   <p class="liens">
