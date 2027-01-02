@@ -1,11 +1,13 @@
 // Le bureau de David devant Lubumbashi. L'heure du visiteur fait la lumière, ce qu'il lit fait la scène.
 // Tout est dessiné sur la grille de 144 pixels de l'avatar, sans bibliothèque.
 const cadre = document.querySelector('.fenetre'), rebord = document.querySelector('.rebord'), astre = document.querySelector('.astre'), racine = document.documentElement;
-const toile = document.createElement('canvas'), vue = toile.getContext('2d'), calque = document.createElement('canvas').getContext('2d'), forme = document.createElement('canvas').getContext('2d'), avant = document.createElement('canvas').getContext('2d'), planche = rebord.getContext('2d');
+const toile = document.createElement('canvas'), vue = toile.getContext('2d'), calque = document.createElement('canvas').getContext('2d'), forme = document.createElement('canvas').getContext('2d'), avant = document.createElement('canvas').getContext('2d'), planche = rebord.getContext('2d'), trame = document.createElement('canvas').getContext('2d');
 const calme = matchMedia('(prefers-reduced-motion: reduce)'), sombre = matchMedia('(prefers-color-scheme: dark)'), etapes = [...document.querySelectorAll('[data-scene]')];
 const image = src => { const i = new Image(); i.src = src; return i; };
 const bureau = image('bureau.png'), face = image('../assets/galaxie/david.png');
 let x = vue, large = 144, gauche = 0, haut = 0, scene = 'accueil', debut = 0, derniere = 0, actif = 0, vapeur = 0, saut = 0, regard = 0, fondu = 0;
+// Sur un écran étroit, le texte occupe le ciel au-dessus de David : le décor se resserre, et le texte s'efface dans une brume (lignes 24 à 30)
+const BRUME = 24, BAS = 132; let debout = false, ax = 102, ay = 0, largeurVue = 0, hauteurVue = 0;
 
 /* ---------- Quatre lumières ---------- */
 const ORDRE = ['matin', 'jour', 'soir', 'nuit'];
@@ -28,19 +30,20 @@ function dessin(lignes, couleurs, a, b, e = 1, miroir = false) { lignes.forEach(
 const coche = (a, b, c) => { r(c, a, b + 2, 1, 2); r(c, a + 1, b + 3, 1, 2); r(c, a + 2, b + 2, 1, 2); r(c, a + 3, b + 1, 1, 2); r(c, a + 4, b, 1, 2); };
 
 /* ---------- Dehors ---------- */
-const NUAGES = [[20, -26, 1.1], [96, -12, .8], [150, 12, 1.4], [58, 6, .6], [210, -34, 1], [270, 20, .7]];
+const NUAGES = [[20, -26, 1.1], [96, -12, .8], [150, 12, 1.4], [58, 6, .6], [210, -34, 1], [270, 20, .7]], NUAGES_HAUTS = [[20, -104, 1], [130, -72, .7]];
 const VITRES = [[17, 44], [21, 44], [17, 49], [80, 54], [83, 54], [98, 48], [101, 48], [104, 52], [98, 55], [110, 50], [125, 59], [128, 59], [125, 72], [128, 72], [125, 78]], VITRES_LARGE = [[153, 65], [158, 65], [153, 71], [158, 77], [169, 78], [175, 78], [181, 78], [169, 85], [187, 85]];
 function dehors(t, coupure) {
   const H = 102 + haut, tout = gauche + large, [v1, v2, v3] = M.ville, vitre = coupure && M.lune ? v1 : M.vitre;
   for (let j = 0; j < H; j++) r(M.bandes[Math.floor(j / H * 13)], -gauche, j - haut, tout, 1);
-  if (M.etoile) for (let i = 0; i < 90; i++) { const a = (i * 89 + i * i * 7) % tout - gauche, b = (i * 53 + i * i * 3) % Math.max(20, H - 34) - haut; if (Math.hypot(a - 102, b - M.y) > 17 && (a > 2 || b + haut < 24) && (i % 9 || Math.sin(t * 1.3 + i) > -.4)) r(M.etoile[a < 4 || i % 3 ? 1 : 0], a, b, 1, 1); }
-  if (M.lune) { for (let j = -13; j <= 13; j++) { const l = Math.round(Math.sqrt(13.5 * 13.5 - j * j)); r(M.lune[0], 102 - l, M.y + j, l * 2, 1); } for (const [a, b, l, h] of [[95, -5, 5, 4], [104, 2, 6, 5], [98, 6, 3, 2], [106, -8, 3, 2]]) r(M.lune[1], a, M.y + b, l, h); }
-  else { for (let j = -23; j <= 23; j++) { const l = Math.round(Math.sqrt(23.5 * 23.5 - j * j)); r(M.soleil[0], 102 - l, M.y + j, l * 2, 1); } for (const [b, l] of [[-2, 44], [3, 42], [8, 36]]) r(M.soleil[1], 103 - l / 2, M.y + b, l, b > 3 ? 2 : 1); }
-  for (const [a, b, v] of NUAGES) { const n = (a + t * v) % (tout + 40) - 30 - gauche; x.globalAlpha = .3 + .7 * entre(n, -50, 0); r(M.nuage[0], n, b + 3, 26, 3); r(M.nuage[0], n + 5, b, 11, 3); r(M.nuage[0], n + 9, b - 2, 5, 2); r(M.nuage[1], n + 3, b + 6, 20, 1); } x.globalAlpha = 1;
+  if (M.etoile) for (let i = 0; i < 90; i++) { const a = (i * 89 + i * i * 7) % tout - gauche, b = (i * 53 + i * i * 3) % Math.max(20, H - 34) - haut; if (Math.hypot(a - ax, b - ay) > 17 && (a > 2 || b + haut < 24) && (i % 9 || Math.sin(t * 1.3 + i) > -.4)) r(M.etoile[a < 4 || debout && b < BRUME || i % 3 ? 1 : 0], a, b, 1, 1); }
+  if (M.lune) { for (let j = -13; j <= 13; j++) { const l = Math.round(Math.sqrt(13.5 * 13.5 - j * j)); r(M.lune[0], ax - l, ay + j, l * 2, 1); } for (const [a, b, l, h] of [[-7, -5, 5, 4], [2, 2, 6, 5], [-4, 6, 3, 2], [4, -8, 3, 2]]) r(M.lune[1], ax + a, ay + b, l, h); }
+  else { for (let j = -23; j <= 23; j++) { const l = Math.round(Math.sqrt(23.5 * 23.5 - j * j)); r(M.soleil[0], ax - l, ay + j, l * 2, 1); } for (const [b, l] of [[-2, 44], [3, 42], [8, 36]]) r(M.soleil[1], ax + 1 - l / 2, ay + b, l, b > 3 ? 2 : 1); }
+  for (const [a, b, v] of debout ? [...NUAGES, ...NUAGES_HAUTS] : NUAGES) { const n = (a + t * v) % (tout + 40) - 30 - gauche; x.globalAlpha = debout ? b < BRUME ? .35 : 1 : .3 + .7 * entre(n, -50, 0); r(M.nuage[0], n, b + 3, 26, 3); r(M.nuage[0], n + 5, b, 11, 3); r(M.nuage[0], n + 9, b - 2, 5, 2); r(M.nuage[1], n + 3, b + 6, 20, 1); } x.globalAlpha = 1;
   // Les collines au loin, le terril et la cheminée de Lubumbashi, puis la ville
   for (let i = -gauche; i < 15; i++) { const h = Math.round(8 + 3 * Math.sin(i * .07) + 2 * Math.sin(i * .19 + 1)); r(M.loin, i, 102 - h, 1, h); }
-  for (let j = 0; j < 78; j++) { const l = Math.min(j, 30); r(M.terril[0], 46 - l * .9, 24 + j, l * 1.9 + 3, 1); r(M.terril[1], 46 - l * .9, 24 + j, l * .7 + 1, 1); }
-  r(M.cheminee[0], 54, 12, 4, 90); r(M.cheminee[1], 54, 12, 1, 90); r(M.nuage[0], 54, 15, 4, 2); r(M.nuage[0], 54, 20, 4, 2);
+  const mont = debout ? 34 : 24, tour = debout ? 33 : 12;
+  for (let j = 0; j < 102 - mont; j++) { const l = Math.min(j, 30); r(M.terril[0], 46 - l * .9, mont + j, l * 1.9 + 3, 1); r(M.terril[1], 46 - l * .9, mont + j, l * .7 + 1, 1); }
+  r(M.cheminee[0], 54, tour, 4, 102 - tour); r(M.cheminee[1], 54, tour, 1, 102 - tour); r(M.nuage[0], 54, tour + 3, 4, 2); r(M.nuage[0], 54, tour + 8, 4, 2);
   r(v1, 15, 40, 10, 62); r(v3, 18, 35, 1, 5); r(v1, 78, 51, 10, 51); r(v3, 81, 45, 1, 6);
   r(v2, 88, 47, 8, 55); r(v2, 96, 45, 19, 57); r(v3, 99, 40, 1, 5); r(v3, 108, 41, 1, 4); r(v1, 123, 55, 10, 47); r(v3, 126, 50, 1, 5);
   for (const [a, b] of VITRES) r(vitre, a, b, 2, 1);
@@ -145,7 +148,7 @@ function deFace(t, u) {
 // Le bon salut à la bonne heure ; un mot neutre quand la lumière choisie n'est pas celle de l'heure
 function saluer() { const h = new Date().getHours(), jour = h >= 5 && h < 18, clair = racine.dataset.moment === 'matin' || racine.dataset.moment === 'jour'; return racine.dataset.moment === momentDeLHeure() || jour === clair ? jour ? 'BONJOUR !' : 'BONSOIR !' : 'BIENVENUE !'; }
 function bulle(u, mot) {
-  if (mot && u > .4 && u < 7) { const l = mot.length * 4 + 7; r('#1b1733', 76, 30, l + 2, 14); r('#1b1733', 75, 31, l + 4, 12); r('#ffffff', 76, 31, l + 2, 12); dessin(['.....wwwww', '....nwwwwn', '..nnwwwnn.', 'nnwwnnn...', 'nnnn......'], { n: '#1b1733', w: '#ffffff' }, 74, 43); ecrire(mot, 81, 34, '#1b1733'); }
+  if (mot && u > .4 && u < 7) { const l = mot.length * 4 + 7, b = debout ? 37 : 30; r('#1b1733', 76, b, l + 2, 14); r('#1b1733', 75, b + 1, l + 4, 12); r('#ffffff', 76, b + 1, l + 2, 12); dessin(['.....wwwww', '....nwwwwn', '..nnwwwnn.', 'nnwwnnn...', 'nnnn......'], { n: '#1b1733', w: '#ffffff' }, 74, b + 13); ecrire(mot, 81, b + 4, '#1b1733'); }
 }
 
 /* ---------- Une image ---------- */
@@ -162,7 +165,8 @@ function peindre(t, u) {
   if (s.mot) { teinter(M.david, () => deFace(t, u)); bulle(u, s.mot); }
   else teinter(M.david, () => { image144(144); const tape = !calme.matches && Math.floor(t * 6) % 3 === 0 ? 1 : 0; r('#8a4239', 90, 115 - tape, 6, 4); r('#72332a', 96, 117 - tape, 3, 2); x.drawImage(bureau, 0, 288, 144, 144, 0, !calme.matches && t % 1.2 < .4 ? 1 : 0, 144, 144); });
   if (fondu > 0) { x.globalAlpha = fondu; x.drawImage(avant.canvas, -gauche, -haut); x.globalAlpha = 1; }
-  if (gauche) planche.drawImage(toile, 0, haut + 102, gauche, 42, 0, 0, gauche, 42);
+  if (debout) { const l = toile.width, n = rebord.height; planche.clearRect(0, 0, l, n); planche.drawImage(toile, 0, haut + BRUME, l, n, 0, 0, l, n); planche.globalCompositeOperation = 'destination-out'; planche.drawImage(trame.canvas, 0, 0); planche.globalCompositeOperation = 'source-over'; }
+  else if (gauche) planche.drawImage(toile, 0, haut + 102, gauche, 42, 0, 0, gauche, 42);
 }
 
 /* ---------- Rythme : douze images par seconde, repos quand plus personne ne bouge ---------- */
@@ -175,18 +179,22 @@ function tourner() {
 let boucle = 0; function reveiller() { actif = temps(); if (calme.matches) figer(); else if (!boucle) boucle = requestAnimationFrame(tourner); }
 function mesurer() {
   const d = devicePixelRatio || 1, zone = cadre.clientWidth * getComputedStyle(cadre).getPropertyValue('--zone') / 100, W = cadre.clientWidth * d, L = zone * d, H = cadre.clientHeight * d;
-  const k = Math.max(1, Math.min(Math.floor(L / 144), Math.floor(H / 100))), lignes = Math.ceil(H / k), tout = Math.ceil(W / k), px = n => n * k / d + 'px';
-  large = Math.ceil(L / k); gauche = Math.max(0, tout - large); haut = lignes - (lignes < 130 ? 128 : 144);
-  for (const c of [toile, calque.canvas, forme.canvas, avant.canvas]) { c.width = gauche + large; c.height = lignes; } rebord.width = Math.max(1, gauche); rebord.height = 42; fondu = 0;
+  // Debout, l'échelle se règle sur la plus petite hauteur vue : la barre du navigateur qui se replie ne fait pas grandir David
+  debout = zone === cadre.clientWidth; hauteurVue = W === largeurVue ? Math.min(hauteurVue, H) : H; largeurVue = W;
+  const k = Math.max(1, Math.min(Math.floor(L / 144), Math.floor(debout ? hauteurVue * .42 / 96 : H / 100))), lignes = Math.ceil(H / k), tout = Math.ceil(W / k), px = n => n * k / d + 'px';
+  large = Math.ceil(L / k); gauche = Math.max(0, tout - large); haut = lignes - (debout ? BAS : lignes < 130 ? 128 : 144);
+  for (const c of [toile, calque.canvas, forme.canvas, avant.canvas]) { c.width = gauche + large; c.height = lignes; } rebord.width = debout ? large : Math.max(1, gauche); rebord.height = debout ? BAS - BRUME : 42; fondu = 0;
+  if (debout) { trame.canvas.width = large; trame.canvas.height = 6; x = trame; for (let j = 0; j < 6; j++) for (let i = 0; i < large; i++) if ([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][j % 4 * 4 + i % 4] >= (j + 1) * 16 / 7) r('#000000', i, j, 1, 1); x = vue; }
   for (const c of [vue, calque, forme, avant, planche]) c.imageSmoothingEnabled = false;
-  toile.style.width = px(gauche + large); toile.style.height = px(lignes); rebord.style.width = px(gauche); rebord.style.height = px(42); racine.style.setProperty('--rebord', gauche && rebord.offsetHeight ? px(Math.min(42, lignes - haut - 102)) : '0px');
-  racine.style.setProperty('--case', Math.max(k, Math.round(3.6 * d)) / d + 'px'); placer(); garnir(); peindre(calme.matches ? 8 : temps(), calme.matches ? SCENES[scene].fin : temps() - debut);
+  toile.style.width = px(gauche + large); toile.style.height = px(lignes); rebord.style.width = px(rebord.width); rebord.style.height = px(rebord.height); racine.style.setProperty('--rebord', debout ? px(BAS - BRUME) : gauche && rebord.offsetHeight ? px(Math.min(42, lignes - haut - 102)) : '0px');
+  racine.style.setProperty('--case', Math.max(debout ? 0 : k, Math.round((debout ? 3.3 : 3.6) * d)) / d + 'px'); placer(); garnir(); peindre(calme.matches ? 8 : temps(), calme.matches ? SCENES[scene].fin : temps() - debut);
 }
 
 /* ---------- L'heure : celle du visiteur, ou la nuit s'il préfère le thème sombre ; toucher l'astre en change ---------- */
 function placer() {
-  const k = parseFloat(toile.style.width) / toile.width, n = Math.max(M.lune ? 15 : 24, Math.ceil(22 / k)), b = Math.max(0, haut + M.y - n), suivant = ORDRE[(ORDRE.indexOf(racine.dataset.moment) + 1) % 4];
-  astre.style.cssText = `left:${(gauche + 102 - n) * k}px;top:${b * k}px;width:${n * 2 * k}px;height:${Math.max(44, (haut + M.y + n - b) * k)}px`; astre.setAttribute('aria-label', LUMIERES[suivant].vers); astre.title = LUMIERES[suivant].vers;
+  ax = debout ? M.lune ? 131 : 120 : 102; ay = debout ? M.lune ? 46 : 55 : M.y;
+  const k = parseFloat(toile.style.width) / toile.width, n = Math.max(M.lune ? 15 : 24, Math.ceil(22 / k)), b = Math.max(0, haut + ay - n), suivant = ORDRE[(ORDRE.indexOf(racine.dataset.moment) + 1) % 4];
+  astre.style.cssText = `left:${(gauche + ax - n) * k}px;top:${b * k}px;width:${n * 2 * k}px;height:${Math.max(44, (haut + ay + n - b) * k)}px`; astre.setAttribute('aria-label', LUMIERES[suivant].vers); astre.title = LUMIERES[suivant].vers;
   toile.setAttribute('aria-label', `David à son bureau ${M.dire}, casque sur les oreilles, devant la ville de Lubumbashi`); document.querySelector('meta[name=theme-color]').content = M.ciel[0];
 }
 function eclairage(moment) {
@@ -201,7 +209,7 @@ setInterval(() => { if (!choisi) eclairage(momentDuVisiteur()); }, 30000);
 /* ---------- Ce qu'on lit choisit la scène ---------- */
 let survol = null;
 function choisir() {
-  const enHaut = !gauche, ligne = enHaut ? (cadre.getBoundingClientRect().bottom + innerHeight) / 2 - innerHeight * .08 : innerHeight * .42;
+  const ligne = innerHeight * (debout ? .28 : .42);
   let e = survol; if (!e) { const fini = innerHeight + scrollY >= document.documentElement.scrollHeight - 4; e = fini && scrollY > 0 ? etapes.at(-1) : etapes.reduce((m, q) => { const b = q.getBoundingClientRect(), v = ligne < b.top ? b.top - ligne : ligne > b.bottom ? ligne - b.bottom : 0; return v < m[1] ? [q, v] : m; }, [etapes[0], 1e9])[0]; }
   for (const q of etapes) q.classList.toggle('lu', q === e); if (e.dataset.scene !== scene) { scene = e.dataset.scene; debut = temps(); } reveiller();
 }
@@ -218,8 +226,8 @@ const sous = p => { const b = toile.getBoundingClientRect(), a = (p.clientX - b.
 // Ses yeux suivent le visiteur ; envoyer un message fait partir l'avion
 addEventListener('pointermove', p => { const b = toile.getBoundingClientRect(), d = p.clientX - (b.x + b.width * (gauche + 48) / toile.width); regard = Math.abs(d) < b.width * .12 ? 0 : Math.sign(d); }, { passive: true });
 document.addEventListener('envoi', () => { debut = temps() - 1.4; reveiller(); });
-cadre.addEventListener('pointermove', p => { cadre.style.cursor = sous(p) ? 'pointer' : ''; reveiller(); });
-cadre.addEventListener('click', p => { const q = sous(p); if (q === 'chat') saut = 1; if (q === 'tasse') vapeur = 30; reveiller(); });
+for (const c of [cadre, rebord]) c.addEventListener('pointermove', p => { c.style.cursor = sous(p) ? 'pointer' : ''; reveiller(); });
+for (const c of [cadre, rebord]) c.addEventListener('click', p => { const q = sous(p); if (q === 'chat') saut = 1; if (q === 'tasse') vapeur = 30; reveiller(); });
 
 // La toile prend sa taille avant d'entrer dans la page, pour que rien ne bouge au chargement
 toile.setAttribute('role', 'img'); debut = temps(); mesurer(); cadre.prepend(toile);
